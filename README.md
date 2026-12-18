@@ -38,6 +38,7 @@
 ## 배포 메모
 
 - GitHub Pages `gh-pages` 브랜치 루트에서 빌드 (legacy build). `main`과 `gh-pages`를 같은 커밋으로 함께 푸시합니다. (Pages API는 GitHub App 권한 403이지만 `gh-pages` 푸시로 자동 게시됩니다.)
-- 라이브(임시): https://ecoceo32-coder.github.io/3ksoft/
+- 라이브: https://3ksoft.kr/ (GitHub Pages 커스텀 도메인 연결·HTTPS 인증서 발급 완료, 2026-12-18). 임시 주소: https://ecoceo32-coder.github.io/3ksoft/
+- 검색 등록(2026-12-18): 구글 서치콘솔(`https://3ksoft.kr/` 속성·HTML 파일 `google71d4176460fa91ba.html` 소유확인·`sitemap.xml` 성공·색인 요청), Bing 웹마스터(`BingSiteAuth.xml`·`sitemap.xml` 제출). 네이버 서치어드바이저는 로그인 보안확인으로 보류.
 - 2026-12-18 v2: 안랩 스타일 3D 보안 비주얼 16종 보강 + 공식 3K소프트 로고(헤더·푸터) 적용, 노트북(1280~1440) 히어로 1화면 최적화·모바일(390) 반응형 검증. 적용 분야 5종을 조사 순서(제조·협력사 / 중소·전문병원 / 대학·교육기관 / 공공·산하기관 / 법무·세무·프랜차이즈)로 정리.
-- `3ksoft.kr` DNS 연결 후 저장소 루트에 `CNAME` 파일(내용: `3ksoft.kr`)을 추가하고 Pages 사용자 지정 도메인을 설정하면 HTTPS 인증서가 발급됩니다. (2026-12-18 기준 도메인 DNS는 아직 미개통)
+- `3ksoft.kr` DNS: 가비아 DNS에 A 4개(`@` 185.199.108~111.153) + CNAME `www` → `ecoceo32-coder.github.io.` 설정(19:18:45). 저장소 루트 `CNAME` 파일(`3ksoft.kr`)로 Pages 사용자 지정 도메인 연결, HTTPS 인증서 만료 2027-03-18. `Enforce HTTPS`는 GitHub Pages 설정 페이지에서 체크 필요.
