@@ -25,6 +25,7 @@
   `https://script.google.com/macros/s/AKfycbzUdCHz-QzJ_j--yq1klr6GLsvODcN6lSFvLZ2AtEyr4Tjj36pgZISmFRJFI0fgggoC/exec`
 - payload: `{"site": "3ksoft", "form": "도입 상담 신청", "page": <url>, "fields": {"이름", "이메일", "연락처", "문의 내용", ...}}`
 - 통합 시트 `홈페이지_통합_접수_DB`에 누적되며, 관리자·신청자 한글 확인 메일이 발송됩니다.
+- Apps Script(`홈페이지 통합 접수 웹앱`, 프로젝트 ID `1RSwXgGFWoUVRazE0QnTEyFBiO2foYRWwkYog7Ilc2O_RVq71asHDT6dn`)의 `SITES` 표에 2026-12-18 `3ksoft` 항목을 추가했습니다: `{ name: '3K소프트 AutoXML Security', mail: ADMIN, site: '3ksoft.kr', confirm: true, reply: '...' }`. 배포 버전 5로 게시(같은 `/exec` URL).
 - `intake.js`의 `PHONE_RE`에 `전번`을 추가해 폼 라벨 `전번`이 시트의 `연락처` 열로 매핑되도록 했습니다. (다른 사이트와 같은 엔드포인트·형식)
 - `회사명`은 문의내용 요약에 섞이지 않도록 별도 필드(`fields.회사명` → 시트 `기타 항목`)로 보냅니다.
 
@@ -36,5 +37,6 @@
 
 ## 배포 메모
 
-- GitHub Pages `main` 브랜치 루트에서 빌드 (legacy build).
-- `3ksoft.kr` DNS 연결 후 저장소 루트에 `CNAME` 파일(내용: `3ksoft.kr`)을 추가하고 Pages 사용자 지정 도메인을 설정하면 HTTPS 인증서가 발급됩니다.
+- GitHub Pages `gh-pages` 브랜치 루트에서 빌드 (legacy build). `main`과 `gh-pages`를 같은 커밋으로 함께 푸시합니다. (Pages API는 GitHub App 권한 403이지만 `gh-pages` 푸시로 자동 게시됩니다.)
+- 라이브(임시): https://ecoceo32-coder.github.io/3ksoft/
+- `3ksoft.kr` DNS 연결 후 저장소 루트에 `CNAME` 파일(내용: `3ksoft.kr`)을 추가하고 Pages 사용자 지정 도메인을 설정하면 HTTPS 인증서가 발급됩니다. (2026-12-18 기준 도메인 DNS는 아직 미개통)
