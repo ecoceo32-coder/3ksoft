@@ -68,7 +68,7 @@
       if (sending) return;
       if (!form.checkValidity()) { form.reportValidity(); return; }
       if (!window.Intake) {
-        setStatus("err", "전송 기능을 불러오지 못했습니다. ecoceo32@gmail.com 으로 메일을 보내 주세요.");
+        setStatus("err", "전송 기능을 불러오지 못했습니다. info@3ksoft.kr 으로 메일을 보내 주세요.");
         return;
       }
       sending = true;
@@ -86,7 +86,7 @@
           throw new Error("failed");
         })
         .catch(function () {
-          setStatus("err", "전송이 완료되지 않았습니다. ecoceo32@gmail.com 으로 메일을 보내 주세요.");
+          setStatus("err", "전송이 완료되지 않았습니다. info@3ksoft.kr 으로 메일을 보내 주세요.");
           return false;
         })
         .then(function () {

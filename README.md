@@ -32,7 +32,7 @@
 ## 규칙
 
 - 이모지 금지 (모든 콘텐츠·버튼·메타데이터)
-- 공개 전화번호·카카오톡 문의 노출 금지. 이메일(ecoceo32@gmail.com)과 문의 폼만 둔다.
+- 공개 전화번호·카카오톡 문의 노출 금지. 이메일(info@3ksoft.kr)과 문의 폼만 둔다.
 - 확인되지 않은 인증·고객사·성능 수치를 지어내지 않는다. 레퍼런스는 3K소프트 공개 구축사례(3ksoftware.com) 기준.
 
 ## 배포 메모
@@ -42,3 +42,4 @@
 - 검색 등록(2026-12-18): 구글 서치콘솔(`https://3ksoft.kr/` 속성·HTML 파일 `google71d4176460fa91ba.html` 소유확인·`sitemap.xml` 성공·색인 요청), Bing 웹마스터(`BingSiteAuth.xml`·`sitemap.xml` 제출). 네이버 서치어드바이저는 로그인 보안확인으로 보류.
 - 2026-12-18 v2: 안랩 스타일 3D 보안 비주얼 16종 보강 + 공식 3K소프트 로고(헤더·푸터) 적용, 노트북(1280~1440) 히어로 1화면 최적화·모바일(390) 반응형 검증. 적용 분야 5종을 조사 순서(제조·협력사 / 중소·전문병원 / 대학·교육기관 / 공공·산하기관 / 법무·세무·프랜차이즈)로 정리.
 - `3ksoft.kr` DNS: 가비아 DNS에 A 4개(`@` 185.199.108~111.153) + CNAME `www` → `ecoceo32-coder.github.io.` 설정(19:18:45). 저장소 루트 `CNAME` 파일(`3ksoft.kr`)로 Pages 사용자 지정 도메인 연결, HTTPS 인증서 만료 2027-03-18. `Enforce HTTPS`는 GitHub Pages 설정 페이지에서 체크 필요.
+- 이메일(2026-12-18): `info@3ksoft.kr` → `ecoceo32@gmail.com` Forward Email 무료 플랜 포워딩. 가비아 DNS에 MX `@` 0 `mx1.forwardemail.net.` / `mx2.forwardemail.net.`, TXT `@` `forward-email=ecoceo32@gmail.com` 추가(레코드 8개). 사이트·개인정보처리방침·llms.txt의 문의 이메일은 `info@3ksoft.kr`.
