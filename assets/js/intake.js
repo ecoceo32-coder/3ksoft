@@ -76,6 +76,13 @@
     if (name) out["이름"] = name;
     if (email) out["이메일"] = email;
     if (phone) out["연락처"] = phone;
+    // 회사명은 문의 내용 요약에 섞지 않고 별도 항목으로 남긴다 (3ksoft, 2026-12-18)
+    for (var ci = 0; ci < items.length; ci++) {
+      if (!used[ci] && /^회사명$/.test(items[ci][0])) {
+        used[ci] = 1;
+        out["회사명"] = items[ci][1];
+      }
+    }
     if (!message) {
       // 문의 항목이 따로 없는 폼은 나머지 입력값을 한 줄로 요약해 문의내용 자리에 남긴다
       var summary = [];
