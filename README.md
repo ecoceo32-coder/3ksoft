@@ -15,7 +15,7 @@
 | `assets/css/style.css` | 디자인 시스템. 팔레트는 ahnlab.com 실제 CSS에서 확인한 #2970ff · #102d68 · #1e54bf · #2ca8fc · #f4f5f6 계열 |
 | `assets/js/intake.js` | 홈페이지 통합 접수 헬퍼(공용 Google Apps Script 웹앱, 10개 사이트 공용) |
 | `assets/js/main.js` | 헤더·모바일 메뉴·스크롤 등장·도입 상담 폼 전송·FAQ |
-| `assets/img/` | 로고 심볼, 파비콘, OG 대표 이미지(1200x630) |
+| `assets/img/` | 3K소프트 공식 로고(헤더 `logo-3ksoft.png` · 다크 푸터 `logo-3ksoft-light.png`), 생성 비주얼 16종 WebP(`hero-security`·`issue-01~04`·`band-encrypt`·`tech-tag`·`five-layers`·`deploy-addon`·`ind-manufacturing/hospital/education/public/legal`·`ref-trust`·`contact-consult`), 파비콘, OG 대표 이미지(1200x630) |
 | `robots.txt` · `sitemap.xml` · `llms.txt` | SEO·GEO 파일 (`https://3ksoft.kr` 기준) |
 
 ## 문의 폼
@@ -39,4 +39,5 @@
 
 - GitHub Pages `gh-pages` 브랜치 루트에서 빌드 (legacy build). `main`과 `gh-pages`를 같은 커밋으로 함께 푸시합니다. (Pages API는 GitHub App 권한 403이지만 `gh-pages` 푸시로 자동 게시됩니다.)
 - 라이브(임시): https://ecoceo32-coder.github.io/3ksoft/
+- 2026-12-18 v2: 안랩 스타일 3D 보안 비주얼 16종 보강 + 공식 3K소프트 로고(헤더·푸터) 적용, 노트북(1280~1440) 히어로 1화면 최적화·모바일(390) 반응형 검증. 적용 분야 5종을 조사 순서(제조·협력사 / 중소·전문병원 / 대학·교육기관 / 공공·산하기관 / 법무·세무·프랜차이즈)로 정리.
 - `3ksoft.kr` DNS 연결 후 저장소 루트에 `CNAME` 파일(내용: `3ksoft.kr`)을 추가하고 Pages 사용자 지정 도메인을 설정하면 HTTPS 인증서가 발급됩니다. (2026-12-18 기준 도메인 DNS는 아직 미개통)
