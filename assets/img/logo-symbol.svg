@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="3K소프트 AutoXML Security">
+  <defs>
+    <linearGradient id="ks-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b86ff"/>
+      <stop offset="0.55" stop-color="#1e54bf"/>
+      <stop offset="1" stop-color="#0f2f6e"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#ks-grad)"/>
+  <path d="M22.5 20.5 12.5 32l10 11.5" fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41.5 20.5 51.5 32l-10 11.5" fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="25.6" y="30.4" width="12.8" height="10.4" rx="2.6" fill="#ffffff"/>
+  <path d="M28.4 30.4v-3.1a3.6 3.6 0 0 1 7.2 0v3.1" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

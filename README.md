@@ -1,0 +1,39 @@
+# 3ksoft.kr — 3K소프트 AutoXML Security 보안 랜딩페이지
+
+3K소프트(주)의 문서·데이터 보안 솔루션 **AutoXML Security** 도입 상담을 접수하는 랜딩페이지입니다. (주)에이비비가 운영합니다.
+
+- 도메인: https://3ksoft.kr
+- 저장소: https://github.com/ecoceo32-coder/3ksoft (GitHub Pages, `main` 브랜치 루트)
+- 제작일: 2026-12-18
+
+## 구성
+
+| 경로 | 내용 |
+|---|---|
+| `index.html` | 랜딩페이지 (히어로·보안 이슈·작동 방식·5단계 보안·Add-on 도입 방식·적용 분야·레퍼런스·FAQ·도입 상담 폼) |
+| `privacy/index.html` | 개인정보처리방침 |
+| `assets/css/style.css` | 디자인 시스템. 팔레트는 ahnlab.com 실제 CSS에서 확인한 #2970ff · #102d68 · #1e54bf · #2ca8fc · #f4f5f6 계열 |
+| `assets/js/intake.js` | 홈페이지 통합 접수 헬퍼(공용 Google Apps Script 웹앱, 10개 사이트 공용) |
+| `assets/js/main.js` | 헤더·모바일 메뉴·스크롤 등장·도입 상담 폼 전송·FAQ |
+| `assets/img/` | 로고 심볼, 파비콘, OG 대표 이미지(1200x630) |
+| `robots.txt` · `sitemap.xml` · `llms.txt` | SEO·GEO 파일 (`https://3ksoft.kr` 기준) |
+
+## 문의 폼
+
+- 항목: 이름, 회사명, 전번, 이메일 (4개 필수) + 개인정보 수집·이용 동의 체크
+- 전송: 공용 Google Apps Script 웹앱
+  `https://script.google.com/macros/s/AKfycbzUdCHz-QzJ_j--yq1klr6GLsvODcN6lSFvLZ2AtEyr4Tjj36pgZISmFRJFI0fgggoC/exec`
+- payload: `{"site": "3ksoft", "form": "도입 상담 신청", "page": <url>, "fields": {"이름", "이메일", "연락처", "문의 내용", ...}}`
+- 통합 시트 `홈페이지_통합_접수_DB`에 누적되며, 관리자·신청자 한글 확인 메일이 발송됩니다.
+- `intake.js`의 `PHONE_RE`에 `전번`을 추가해 폼 라벨 `전번`이 시트의 `연락처` 열로 매핑되도록 했습니다. (다른 사이트와 같은 엔드포인트·형식)
+
+## 규칙
+
+- 이모지 금지 (모든 콘텐츠·버튼·메타데이터)
+- 공개 전화번호·카카오톡 문의 노출 금지. 이메일(ecoceo32@gmail.com)과 문의 폼만 둔다.
+- 확인되지 않은 인증·고객사·성능 수치를 지어내지 않는다. 레퍼런스는 3K소프트 공개 구축사례(3ksoftware.com) 기준.
+
+## 배포 메모
+
+- GitHub Pages `main` 브랜치 루트에서 빌드 (legacy build).
+- `3ksoft.kr` DNS 연결 후 저장소 루트에 `CNAME` 파일(내용: `3ksoft.kr`)을 추가하고 Pages 사용자 지정 도메인을 설정하면 HTTPS 인증서가 발급됩니다.

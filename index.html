@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3K소프트 AutoXML Security | 태그 단위 문서 암호화·열람 통제</title>
+<meta name="description" content="중앙 DB가 뚫려도 문서 안의 민감정보는 지켜집니다. 3K소프트 AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화는 사용자 브라우저에서 처리합니다. 기존 시스템은 그대로 두는 Add-on 방식. 도입 상담 접수.">
+<meta name="keywords" content="AutoXML Security, 3K소프트, 3Ksoft, 문서 보안, 태그 단위 암호화, 데이터 유출, 개인정보 보호, 랜섬웨어, 문서 암호화, ACL, PKI, AutoXML, 3ksoft.kr">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://3ksoft.kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="중앙 DB가 뚫려도 문서는 지켜집니다 | 3K소프트 AutoXML Security">
+<meta property="og:description" content="문서 전체가 아닌 민감한 태그만 골라 암호화. 암·복호화는 사용자 브라우저에서, 서버·DB에는 암호문만. 기존 시스템은 그대로 두는 Add-on 문서 보안.">
+<meta property="og:url" content="https://3ksoft.kr/">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="중앙 DB가 뚫려도 문서는 지켜집니다 | 3K소프트 AutoXML Security">
+<meta name="twitter:description" content="민감한 태그만 골라 암호화하고 브라우저에서 복호화합니다. 서버와 DB에는 암호문만 남습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<meta name="theme-color" content="#2970ff">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261218a">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://3ksoft.kr/#operator",
+      "name": "(주)에이비비",
+      "legalName": "(주)에이비비",
+      "alternateName": ["(주)ABB", "3ksoft.kr"],
+      "url": "https://3ksoft.kr/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/logo-symbol.svg",
+        "width": 64,
+        "height": 64
+      },
+      "email": "ecoceo32@gmail.com",
+      "vatID": "817-86-02211",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "서울특별시 서초구 강남대로 365, 17층",
+        "addressLocality": "서울특별시",
+        "addressRegion": "서초구",
+        "addressCountry": "KR"
+      },
+      "founder": { "@type": "Person", "name": "정주필" },
+      "description": "3K소프트 AutoXML Security의 도입 상담 접수를 운영하는 파트너사. 미디어 운영과 B2B 영업·PR을 수행합니다."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://3ksoft.kr/#autoxml-security",
+      "name": "AutoXML Security",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "웹 브라우저 기반 (HTTP)",
+      "description": "AutoXML 문서의 태그 단위 선택 암호화, 브라우저 기반 암·복호화, PKI 인증, 인증 서버 사용자 인증 옵션, ACL 권한 제어로 구성된 5단계 문서 보안 솔루션.",
+      "manufacturer": { "@type": "Organization", "name": "(주)쓰리케이소프트", "url": "https://www.3ksoftware.com/" },
+      "url": "https://3ksoft.kr/",
+      "featureList": [
+        "태그 단위 선택 암호화",
+        "브라우저에서의 암·복호화",
+        "PKI 인증 기반 보안",
+        "ACL 사용자 분류 제한",
+        "기존 시스템 Add-on 연동"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "기존 시스템을 전부 새로 만들어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 기존 ERP·EMR·그룹웨어·전자결재는 그대로 두고, 문서를 변환·생성하는 지점에 AutoXML Security를 덧댑니다. 기존 PDF·오피스·RDB 문서를 AutoXML 보안문서로 변환하거나 매핑 엔진으로 기존 DB와 연동할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "문서 전체를 암호화하면 검색이나 통계가 안 되지 않나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "그래서 태그 단위로 암호화합니다. 주민등록번호·진단명처럼 민감한 태그만 잠그고 나머지 태그는 그대로 두므로 검색·분석·시스템 연동에 영향을 주지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "암호화 키와 복호화는 어디에서 처리되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "사용자가 키값으로 문서를 생성할 때 태그별로 암호화되며, 암·복호화는 웹 브라우저에서 이루어집니다. 서버와 저장소에는 암호화된 태그만 남고, 열람 권한은 ACL로 제한합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 문서에 적용할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환할 수 있고, 웹 폼에서 새 AutoXML 문서를 만들 때 즉시 태그별 암호화를 적용할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "도입 기간과 비용은 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "대상 문서의 종류와 양, 연동할 시스템, 사용자 수에 따라 달라집니다. 상담 신청을 남겨 주시면 범위를 정리한 뒤 일정과 견적을 제시합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "라이브 데모를 받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 상담 신청 후 기술 미팅에서 태그 단위 암호화와 열람 통제를 직접 시연합니다. 검토 중인 문서가 있으면 같은 시나리오로 보여드릴 수 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="3K소프트 AutoXML Security 홈">
+      <img src="assets/img/logo-symbol.svg" alt="" width="36" height="36">
+      <span class="brand__txt"><strong>3KSOFT</strong><span>AutoXML Security</span></span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="#issue">보안 이슈</a>
+      <a href="#tech">작동 방식</a>
+      <a href="#deploy">도입 방식</a>
+      <a href="#industries">적용 분야</a>
+      <a href="#references">레퍼런스</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <svg class="hero-lines" viewBox="0 0 1440 860" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 560 H1440" stroke="rgba(255,255,255,.55)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <path d="M1085 0 V860" stroke="rgba(255,255,255,.55)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <path d="M1085 560 H1440" stroke="rgba(255,255,255,.0)" stroke-width="1"/>
+      <path d="M1180 860 L1290 640 L1440 560" fill="none" stroke="rgba(255,255,255,.50)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <circle cx="1085" cy="560" r="5" fill="#ffffff" opacity=".85"/>
+    </svg>
+
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>AutoXML Security · 문서·데이터 보안</p>
+        <h1 id="heroTitle">중앙 DB가 뚫려도,<br><span class="hero-accent">문서</span>는 지켜집니다</h1>
+        <p class="hero-lead">AutoXML Security는 문서 전체를 잠그지 않습니다. 주민등록번호·진단명·계좌번호처럼 민감한 태그만 골라 암호화하고, 암·복호화는 사용자의 브라우저에서 이루어집니다. 서버와 DB에는 암호문만 남고, 검색·통계·기존 업무 시스템은 그대로 작동합니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn--white btn--lg" href="#contact">도입 상담 신청</a>
+          <a class="hero-link" href="#tech">작동 방식 보기<span class="chev" aria-hidden="true"></span></a>
+        </div>
+        <ul class="hero-points" aria-label="핵심 요약">
+          <li>기존 시스템 변경 없이 Add-on</li>
+          <li>브라우저 단 암·복호화</li>
+          <li>ACL 권한 통제</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="doc-window">
+          <div class="doc-window__bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="doc-window__name">AutoXML 보안문서</span>
+            <span class="doc-window__chip">
+              <svg viewBox="0 0 16 16" width="13" height="13" focusable="false"><rect x="3" y="7" width="10" height="7" rx="1.8" fill="currentColor"/><path d="M5.4 7V5.1a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              태그 단위 암호화
+            </span>
+          </div>
+          <div class="doc-rows">
+            <div class="doc-row">
+              <span class="tag">&lt;name&gt;</span><span class="val">김서연</span>
+            </div>
+            <div class="doc-row">
+              <span class="tag">&lt;dept&gt;</span><span class="val">심장내과</span>
+            </div>
+            <div class="doc-row is-enc">
+              <span class="tag">&lt;rrn&gt;</span><span class="locked"><svg viewBox="0 0 16 16" width="12" height="12" focusable="false"><rect x="3" y="7" width="10" height="7" rx="1.8" fill="currentColor"/><path d="M5.4 7V5.1a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>암호화된 태그</span>
+            </div>
+            <div class="doc-row is-enc">
+              <span class="tag">&lt;diagnosis&gt;</span><span class="locked"><svg viewBox="0 0 16 16" width="12" height="12" focusable="false"><rect x="3" y="7" width="10" height="7" rx="1.8" fill="currentColor"/><path d="M5.4 7V5.1a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>암호화된 태그</span>
+            </div>
+            <div class="doc-row is-enc">
+              <span class="tag">&lt;phone&gt;</span><span class="locked"><svg viewBox="0 0 16 16" width="12" height="12" focusable="false"><rect x="3" y="7" width="10" height="7" rx="1.8" fill="currentColor"/><path d="M5.4 7V5.1a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>암호화된 태그</span>
+            </div>
+            <div class="doc-row">
+              <span class="tag">&lt;result&gt;</span><span class="val">재검 필요</span>
+            </div>
+          </div>
+          <div class="doc-legend">
+            <span><i class="lg lg--open"></i>열람 가능 태그</span>
+            <span><i class="lg lg--lock"></i>암호화 태그</span>
+          </div>
+        </div>
+
+        <div class="float-chip float-chip--a">
+          <span class="float-chip__ic">
+            <svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+          <span><b>브라우저 암·복호화</b><small>서버에는 암호문만 저장</small></span>
+        </div>
+        <div class="float-chip float-chip--b">
+          <span class="float-chip__ic">
+            <svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span><b>ACL 권한 통제</b><small>사용자마다 보이는 태그가 다름</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST STRIP ============ -->
+  <section class="trust" aria-label="AutoXML 공개 구축사례">
+    <div class="wrap">
+      <p class="trust-label">AutoXML 공개 구축사례</p>
+      <ul class="trust-list">
+        <li>국민권익위원회</li>
+        <li>경찰청</li>
+        <li>국방부</li>
+        <li>현대자동차</li>
+        <li>신한금융지주</li>
+        <li>인천국제공항공사</li>
+        <li>경찰병원</li>
+        <li>만도</li>
+        <li>충청북도교육청</li>
+        <li>한국의약품안전관리원</li>
+      </ul>
+      <p class="trust-note">3K소프트 공개 구축사례 기준 · 제품과 적용 범위는 사업별로 다릅니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ ISSUE ============ -->
+  <section class="section section--gray" id="issue" aria-labelledby="issueTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">SECURITY ISSUE</span>
+        <h2 class="h2" id="issueTitle">방화벽은 이미 뚫렸습니다.<br>남은 건 문서 그 자체입니다.</h2>
+        <p class="lead">해킹·랜섬웨어·내부자 유출·공급망 침해가 이어지면서 보안 예산은 경계(방화벽·백신)에서 문서와 데이터로 옮겨가고 있습니다. 그런데 대부분의 문서는 여전히 중앙 저장소에 평문으로 모여 있습니다.</p>
+      </div>
+
+      <div class="issue-grid">
+        <article class="issue-card reveal">
+          <span class="issue-num">01</span>
+          <h3>중앙 저장소는 한 번만 뚫리면 전부 나갑니다</h3>
+          <p>문서와 DB가 한 서버에 평문으로 모여 있으면, 계정 하나가 탈취되는 순간 전 직원·고객의 문서가 한 번에 유출됩니다.</p>
+        </article>
+        <article class="issue-card reveal">
+          <span class="issue-num">02</span>
+          <h3>권한은 문서 단위로만 통제됩니다</h3>
+          <p>같은 문서 안에 공개해도 되는 내용과 민감한 내용이 섞여 있어도, 문서를 열 수 있는 사람은 전부 보게 됩니다.</p>
+        </article>
+        <article class="issue-card reveal">
+          <span class="issue-num">03</span>
+          <h3>외부 위탁·협력사·퇴직자 계정이 남아 있습니다</h3>
+          <p>협력사 공유 계정과 재택·외주 근무가 늘면서 문서가 방화벽 밖으로 나가는 경로가 넓어졌습니다.</p>
+        </article>
+        <article class="issue-card reveal">
+          <span class="issue-num">04</span>
+          <h3>감사 대응은 아직 수작업입니다</h3>
+          <p>개인정보·의료정보 규제는 누가, 언제, 어떤 항목을 열람했는지를 묻습니다. 로그가 흩어져 있으면 증빙이 늦어집니다.</p>
+        </article>
+      </div>
+
+      <div class="chain reveal" role="group" aria-label="전형적인 문서 유출 경로">
+        <p class="chain-label">전형적인 유출 경로</p>
+        <ol class="chain-list">
+          <li class="chain-item">
+            <span class="chain-step">STEP 1</span>
+            <strong>계정 탈취</strong>
+            <span>피싱 · 외주 계정 · 퇴직자 계정</span>
+          </li>
+          <li class="chain-item">
+            <span class="chain-step">STEP 2</span>
+            <strong>중앙 저장소 접근</strong>
+            <span>방화벽 안쪽, 문서는 평문</span>
+          </li>
+          <li class="chain-item">
+            <span class="chain-step">STEP 3</span>
+            <strong>문서 통째로 반출</strong>
+            <span>민감 항목까지 한 번에</span>
+          </li>
+          <li class="chain-item">
+            <span class="chain-step">STEP 4</span>
+            <strong>신고 · 과태료 · 신뢰 상실</strong>
+            <span>피해는 문서 전체</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATEMENT BAND ============ -->
+  <section class="band" aria-label="핵심 메시지">
+    <div class="wrap band-inner reveal">
+      <p class="band-small">THE THIRD WAY</p>
+      <h2 class="band-title">문서를 통째로 잠그면 업무가 멈춥니다.<br>아무것도 잠그지 않으면 사고가 납니다.</h2>
+      <p class="band-sub">AutoXML Security는 세 번째 길을 씁니다. 민감한 태그만, 필요한 사람에게만, 필요한 순간에만.</p>
+    </div>
+  </section>
+
+  <!-- ============ TECH ============ -->
+  <section class="section" id="tech" aria-labelledby="techTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">HOW IT WORKS</span>
+        <h2 class="h2" id="techTitle">문서 안의 민감한 태그에만<br>자물쇠를 겁니다</h2>
+        <p class="lead">AutoXML은 문서를 태그 단위의 XML 구조로 만듭니다. AutoXML Security는 그중 민감한 항목에만 사용자 키로 암호를 걸고, 나머지 항목은 그대로 둡니다. 그래서 보안을 걸어도 검색·통계·연동이 살아 있습니다.</p>
+      </div>
+
+      <figure class="diagram reveal">
+        <div class="diagram-scroll" tabindex="0" role="group" aria-label="기존 방식과 AutoXML Security 태그 단위 보안 비교 다이어그램">
+          <svg class="diagram-svg" viewBox="0 0 1120 580" role="img" aria-labelledby="d1title d1desc">
+            <title id="d1title">기존 방식과 AutoXML Security 태그 단위 보안 비교</title>
+            <desc id="d1desc">왼쪽은 문서 원문이 중앙 DB에 그대로 저장되어 DB가 뚫리면 전체가 유출되는 기존 방식입니다. 오른쪽은 주민등록번호, 진단명, 전화번호 같은 민감 태그만 암호화해 저장하고 권한 있는 사용자가 브라우저에서 복호화하는 AutoXML Security 방식입니다.</desc>
+            <defs>
+              <g id="d1-lock">
+                <rect x="0" y="4.2" width="10.5" height="8" rx="1.8" fill="#ffffff"/>
+                <path d="M2.5 4.2V2.2a2.75 2.75 0 0 1 5.5 0v2" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+              </g>
+            </defs>
+
+            <!-- Left panel -->
+            <rect x="0" y="0" width="540" height="580" rx="22" fill="#f6f7f9" stroke="#e0e5ec"/>
+            <text x="32" y="52" font-size="20" font-weight="800" fill="#171a21" letter-spacing="-0.03em">기존 — 평문 저장 또는 문서 전체 잠금</text>
+            <text x="32" y="82" font-size="14.5" fill="#5b5b5b">민감 항목을 가려도, 통째로 잠그거나 그대로 둡니다</text>
+            <rect x="32" y="102" width="476" height="232" rx="14" fill="#ffffff" stroke="#dfe4eb"/>
+            <circle cx="54" cy="124" r="4" fill="#d7dce3"/>
+            <circle cx="67" cy="124" r="4" fill="#d7dce3"/>
+            <circle cx="80" cy="124" r="4" fill="#d7dce3"/>
+            <text x="96" y="129" font-size="13" fill="#7e7e7e">업무 문서 (평문)</text>
+            <line x1="48" y1="142" x2="492" y2="142" stroke="#e9edf2"/>
+            <text x="52" y="173" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="#8a94a6">&lt;name&gt;</text>
+            <text x="186" y="173" font-size="14.5" fill="#171a21">김서연</text>
+            <text x="52" y="207" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="#8a94a6">&lt;rrn&gt;</text>
+            <text x="186" y="207" font-size="14.5" fill="#171a21">900101-2345678</text>
+            <rect x="432" y="189" width="60" height="23" rx="11.5" fill="#ffe3e3"/>
+            <text x="462" y="205" font-size="12" font-weight="700" fill="#c92a2a" text-anchor="middle">노출</text>
+            <text x="52" y="241" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="#8a94a6">&lt;diagnosis&gt;</text>
+            <text x="186" y="241" font-size="14.5" fill="#171a21">당뇨병성 망막병증</text>
+            <text x="52" y="275" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="#8a94a6">&lt;phone&gt;</text>
+            <text x="186" y="275" font-size="14.5" fill="#171a21">010-0000-0000</text>
+            <rect x="432" y="257" width="60" height="23" rx="11.5" fill="#ffe3e3"/>
+            <text x="462" y="273" font-size="12" font-weight="700" fill="#c92a2a" text-anchor="middle">노출</text>
+            <text x="52" y="309" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="#8a94a6">&lt;result&gt;</text>
+            <text x="186" y="309" font-size="14.5" fill="#171a21">재검 필요</text>
+
+            <line x1="270" y1="334" x2="270" y2="354" stroke="#9aa4b2" stroke-width="2"/>
+            <path d="M270 362 l-6 -10 h12 z" fill="#9aa4b2"/>
+
+            <rect x="92" y="364" width="356" height="62" rx="12" fill="#ffffff" stroke="#cfd6df"/>
+            <text x="270" y="389" font-size="15" font-weight="700" fill="#171a21" text-anchor="middle">중앙 DB · 저장소</text>
+            <text x="270" y="411" font-size="13.5" fill="#5b5b5b" text-anchor="middle">문서 원문 그대로 저장</text>
+
+            <rect x="32" y="452" width="476" height="58" rx="12" fill="#fff2f2" stroke="#ffc9c9"/>
+            <text x="270" y="487" font-size="15.5" font-weight="700" fill="#c92a2a" text-anchor="middle">DB가 한 번 뚫리면 문서 전체가 그대로 유출</text>
+            <text x="32" y="546" font-size="13.5" fill="#5b5b5b">반대로 전체를 암호화하면 검색·통계·연동이 모두 막힙니다.</text>
+
+            <!-- VS badge -->
+            <circle cx="560" cy="290" r="27" fill="#0a1b3d"/>
+            <text x="560" y="296" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">VS</text>
+
+            <!-- Right panel -->
+            <rect x="580" y="0" width="540" height="580" rx="22" fill="#f1f7ff" stroke="#bfd6ff"/>
+            <text x="612" y="52" font-size="20" font-weight="800" fill="#154087" letter-spacing="-0.03em">AutoXML Security — 태그 단위 암호화</text>
+            <text x="612" y="82" font-size="14.5" fill="#42587a">민감한 태그만 잠그고, 나머지는 그대로 씁니다</text>
+            <rect x="612" y="102" width="476" height="232" rx="14" fill="#ffffff" stroke="#c7dcff"/>
+            <g transform="translate(630 113)" fill="#1e54bf">
+              <rect x="0" y="4.2" width="10.5" height="8" rx="1.8" fill="#1e54bf"/>
+              <path d="M2.5 4.2V2.2a2.75 2.75 0 0 1 5.5 0v2" fill="none" stroke="#1e54bf" stroke-width="1.7" stroke-linecap="round"/>
+            </g>
+            <text x="648" y="129" font-size="13" font-weight="700" fill="#1e54bf">AutoXML 보안문서 (tag-level encrypted)</text>
+            <line x1="628" y1="142" x2="1072" y2="142" stroke="#e3edfc"/>
+
+            <text x="632" y="173" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="#8a94a6">&lt;name&gt;</text>
+            <text x="766" y="173" font-size="14.5" fill="#171a21">김서연</text>
+            <text x="632" y="207" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="#6d7c94">&lt;rrn&gt;</text>
+            <rect x="766" y="188" width="166" height="26" rx="7" fill="#102d68"/>
+            <use href="#d1-lock" x="778" y="195"/>
+            <text x="795" y="206" font-size="12.5" fill="#ffffff">암호화된 태그</text>
+            <text x="632" y="241" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="#6d7c94">&lt;diagnosis&gt;</text>
+            <rect x="766" y="222" width="166" height="26" rx="7" fill="#102d68"/>
+            <use href="#d1-lock" x="778" y="229"/>
+            <text x="795" y="240" font-size="12.5" fill="#ffffff">암호화된 태그</text>
+            <text x="632" y="275" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="#6d7c94">&lt;phone&gt;</text>
+            <rect x="766" y="256" width="166" height="26" rx="7" fill="#102d68"/>
+            <use href="#d1-lock" x="778" y="263"/>
+            <text x="795" y="274" font-size="12.5" fill="#ffffff">암호화된 태그</text>
+            <text x="632" y="309" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="#8a94a6">&lt;result&gt;</text>
+            <text x="766" y="309" font-size="14.5" fill="#171a21">재검 필요</text>
+            <text x="952" y="270" font-size="12" fill="#1e54bf">권한 있는 사용자만</text>
+            <text x="952" y="286" font-size="12" fill="#1e54bf">복호화 가능</text>
+
+            <line x1="850" y1="334" x2="850" y2="354" stroke="#2970ff" stroke-width="2"/>
+            <path d="M850 362 l-6 -10 h12 z" fill="#2970ff"/>
+
+            <rect x="672" y="364" width="356" height="62" rx="12" fill="#ffffff" stroke="#c7dcff"/>
+            <text x="850" y="389" font-size="15" font-weight="700" fill="#154087" text-anchor="middle">AutoXML Repository</text>
+            <text x="850" y="411" font-size="13.5" fill="#5b5b5b" text-anchor="middle">암호문 태그만 저장 · 비민감 태그는 원문</text>
+
+            <rect x="612" y="452" width="476" height="58" rx="12" fill="#e7f0ff" stroke="#b9d0ff"/>
+            <text x="850" y="487" font-size="15.5" font-weight="700" fill="#154087" text-anchor="middle">서버·DB가 유출돼도 민감 태그는 판독 불가</text>
+            <text x="612" y="546" font-size="13.5" fill="#42587a">브라우저에서 사용자 키로 복호화 · ACL로 열람 범위 제한</text>
+          </svg>
+        </div>
+        <figcaption>그림 1. 기존 저장 방식과 AutoXML Security 태그 단위 보안 비교 <span class="diagram-hint">모바일에서는 좌우로 밀어서 볼 수 있습니다.</span></figcaption>
+      </figure>
+
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <span class="feature-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M8.5 8.5L4 12l4.5 3.5M15.5 8.5L20 12l-4.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9.5" y="14" width="5" height="4.2" rx="1" fill="currentColor"/></svg>
+          </span>
+          <h3>태그 단위 선택 암호화</h3>
+          <p>문서 전체 또는 선택한 태그만 암호화합니다. 주민등록번호·진단명·계좌번호처럼 꼭 보호해야 할 항목만 잠급니다.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.5 12l3-3 3 3-3 3z" fill="currentColor"/></svg>
+          </span>
+          <h3>브라우저에서 암·복호화</h3>
+          <p>암호화 키값을 가진 사용자가 웹 브라우저에서 문서를 열 때 태그별로 복호화합니다. 서버와 DB에는 암호문 상태로 저장됩니다.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 20c.4-3.4 2.6-5.2 5.5-5.2s5.1 1.8 5.5 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 9.5l1.8 1.8 3.2-3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>ACL 권한 통제</h3>
+          <p>접근제어목록(ACL)으로 사용자를 분류해 열람 범위를 제한합니다. 같은 문서라도 사람마다 볼 수 있는 태그가 다릅니다.</p>
+        </article>
+      </div>
+
+      <figure class="diagram reveal">
+        <div class="diagram-scroll" tabindex="0" role="group" aria-label="태그 단위 암호화와 복호화 데이터 흐름 다이어그램">
+          <svg class="diagram-svg" viewBox="0 0 1120 330" role="img" aria-labelledby="d2title d2desc">
+            <title id="d2title">태그 단위 암·복호화 흐름</title>
+            <desc id="d2desc">사용자 브라우저에서 태그를 복호화하고 암호문 상태로 AutoXML 서버와 저장소에 전송합니다. 1~4단계 보안이 인증과 열람 권한을 통제하고 5단계 문서 보안이 태그를 잠급니다.</desc>
+            <defs>
+              <marker id="d2-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#2970ff"/>
+              </marker>
+            </defs>
+
+            <rect x="0" y="60" width="290" height="170" rx="18" fill="#ffffff" stroke="#c7d7ee"/>
+            <text x="24" y="96" font-size="17" font-weight="800" fill="#171a21">사용자 브라우저</text>
+            <text x="24" y="128" font-size="13.2" fill="#44587a">태그별 암·복호화</text>
+            <text x="24" y="154" font-size="13.2" fill="#44587a">복호화된 값은 화면에만 표시</text>
+            <text x="24" y="180" font-size="13.2" fill="#44587a">암호화 키값은 사용자 측에서 적용</text>
+
+            <line x1="300" y1="145" x2="400" y2="145" stroke="#2970ff" stroke-width="2.2" marker-end="url(#d2-arrow)"/>
+            <text x="357" y="128" font-size="12" font-weight="700" fill="#1e54bf" text-anchor="middle">HTTPS</text>
+            <text x="357" y="168" font-size="12" fill="#1e54bf" text-anchor="middle">암호문 전송</text>
+
+            <rect x="415" y="60" width="290" height="170" rx="18" fill="#f2f7ff" stroke="#9cc0ff" stroke-width="2"/>
+            <text x="439" y="96" font-size="17" font-weight="800" fill="#154087">AutoXML 서버</text>
+            <text x="439" y="128" font-size="13.2" fill="#31496f">인증 서버 · 사용자 인증 옵션</text>
+            <text x="439" y="154" font-size="13.2" fill="#31496f">ACL 권한 확인</text>
+            <text x="439" y="180" font-size="13.2" fill="#31496f">문서 생성·변환·저장</text>
+
+            <line x1="715" y1="145" x2="815" y2="145" stroke="#2970ff" stroke-width="2.2" marker-end="url(#d2-arrow)"/>
+            <text x="772" y="128" font-size="12" font-weight="700" fill="#1e54bf" text-anchor="middle">암호문 저장</text>
+            <text x="772" y="168" font-size="12" fill="#1e54bf" text-anchor="middle">태그 단위</text>
+
+            <rect x="830" y="60" width="290" height="170" rx="18" fill="#ffffff" stroke="#c7d7ee"/>
+            <text x="854" y="94" font-size="16" font-weight="800" fill="#171a21">AutoXML Repository</text>
+            <text x="854" y="126" font-size="13.2" fill="#44587a">민감 태그 : 암호문 저장</text>
+            <text x="854" y="152" font-size="13.2" fill="#44587a">비민감 태그 : 원문 유지(검색용)</text>
+            <text x="854" y="178" font-size="13.2" fill="#44587a">기존 DB와 하이브리드 연동</text>
+
+            <line x1="560" y1="262" x2="560" y2="234" stroke="#0a1b3d" stroke-width="1.6" stroke-dasharray="4 5"/>
+            <rect x="0" y="262" width="1120" height="56" rx="12" fill="#0a1b3d"/>
+            <text x="560" y="295" font-size="13.5" fill="#dbe7ff" text-anchor="middle">1~4단계(PKI 인증 · 애플리케이션 암호 · 인증 서버 옵션 · ACL)가 신원과 열람 권한을 통제한 뒤, 5단계 AutoXML 문서 보안이 태그를 잠급니다.</text>
+          </svg>
+        </div>
+        <figcaption>그림 2. 태그 단위 암·복호화와 저장 흐름</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ FIVE LAYERS ============ -->
+  <section class="section section--gray" id="five" aria-labelledby="fiveTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">5-LAYER SECURITY</span>
+        <h2 class="h2" id="fiveTitle">인증에서 문서 내부까지,<br>다섯 겹으로 지킵니다</h2>
+        <p class="lead">AutoXML Security는 신원 확인부터 문서 안의 태그 보안까지 5단계를 겹쳐 적용합니다.</p>
+      </div>
+
+      <ol class="layers">
+        <li class="layer reveal">
+          <span class="layer-no">1</span>
+          <span class="layer-tag">1단계</span>
+          <h3>PKI 인증 기반 보안</h3>
+          <p>PKI(공개키 기반) 인증으로 사용자와 시스템의 신원을 확인합니다.</p>
+        </li>
+        <li class="layer reveal">
+          <span class="layer-no">2</span>
+          <span class="layer-tag">2단계</span>
+          <h3>애플리케이션 기반 암호 보안</h3>
+          <p>업무 애플리케이션 수준에서 적용되는 암호 보안 계층입니다.</p>
+        </li>
+        <li class="layer reveal">
+          <span class="layer-no">3</span>
+          <span class="layer-tag">3단계</span>
+          <h3>인증 서버 기반 사용자 인증 옵션</h3>
+          <p>기관의 인증 서버 정책에 맞춰 사용자 인증 옵션을 선택합니다.</p>
+        </li>
+        <li class="layer reveal">
+          <span class="layer-no">4</span>
+          <span class="layer-tag">4단계</span>
+          <h3>ACL 사용자 분류 제한</h3>
+          <p>ACL(Access Control List)로 사용자를 분류하고 열람 범위를 제한합니다.</p>
+        </li>
+        <li class="layer layer--key reveal">
+          <span class="layer-no">5</span>
+          <span class="layer-tag">5단계</span>
+          <h3>AutoXML 문서 기반 보안</h3>
+          <p>문서 자체에 적용되는 보안으로, 태그 단위 암호화가 여기에 해당합니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ DEPLOY / ADD-ON ============ -->
+  <section class="section" id="deploy" aria-labelledby="deployTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">ADD-ON ARCHITECTURE</span>
+        <h2 class="h2" id="deployTitle">갈아엎지 않습니다.<br>문서가 만들어지는 순간에만 보안을 얹습니다.</h2>
+        <p class="lead">기존 ERP·EMR·그룹웨어·전자결재는 그대로 둡니다. 3K소프트 AutoXML은 기존 PDF·오피스 문서와 RDB 데이터를 XML 구조로 변환하거나 새 문서를 생성할 때 태그 보안을 적용하고, 매핑 엔진으로 기존 DB와의 하이브리드 연동을 지원합니다.</p>
+      </div>
+
+      <figure class="diagram reveal">
+        <div class="diagram-scroll" tabindex="0" role="group" aria-label="기존 시스템 위에 AutoXML Security를 얹는 Add-on 구조 다이어그램">
+          <svg class="diagram-svg" viewBox="0 0 1120 470" role="img" aria-labelledby="d3title d3desc">
+            <title id="d3title">AutoXML Security Add-on 연동 구조</title>
+            <desc id="d3desc">ERP, EMR, 그룹웨어, PDF와 RDB 같은 기존 시스템은 그대로 두고 AutoXML 변환·생성 엔진과 AutoXML Security를 추가해 암호문 문서를 Repository에 저장합니다.</desc>
+            <defs>
+              <marker id="d3-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#2970ff"/>
+              </marker>
+            </defs>
+
+            <!-- left region -->
+            <text x="24" y="32" font-size="14" font-weight="800" fill="#5b5b5b">기존 시스템 — 변경 없음</text>
+            <rect x="16" y="46" width="236" height="336" rx="16" fill="#f7f8fa" stroke="#c3ccd8" stroke-dasharray="6 6"/>
+            <rect x="32" y="70" width="204" height="56" rx="10" fill="#ffffff" stroke="#d5dbe4"/>
+            <text x="134" y="103" font-size="14.5" font-weight="700" fill="#171a21" text-anchor="middle">ERP · 회계</text>
+            <rect x="32" y="144" width="204" height="56" rx="10" fill="#ffffff" stroke="#d5dbe4"/>
+            <text x="134" y="177" font-size="14.5" font-weight="700" fill="#171a21" text-anchor="middle">EMR · 병원정보</text>
+            <rect x="32" y="218" width="204" height="56" rx="10" fill="#ffffff" stroke="#d5dbe4"/>
+            <text x="134" y="251" font-size="14.5" font-weight="700" fill="#171a21" text-anchor="middle">그룹웨어 · 전자결재</text>
+            <rect x="32" y="292" width="204" height="56" rx="10" fill="#ffffff" stroke="#d5dbe4"/>
+            <text x="134" y="315" font-size="13" font-weight="700" fill="#171a21" text-anchor="middle">PDF · 오피스 · RDB</text>
+            <text x="134" y="335" font-size="12.5" fill="#5b5b5b" text-anchor="middle">기존 문서</text>
+
+            <!-- collector lines -->
+            <path d="M236 98 H272 M236 172 H272 M236 246 H272 M236 320 H272 M272 98 V320" fill="none" stroke="#2970ff" stroke-width="2"/>
+            <line x1="272" y1="126" x2="300" y2="126" stroke="#2970ff" stroke-width="2.2" marker-end="url(#d3-arrow)"/>
+
+            <!-- center region -->
+            <text x="300" y="32" font-size="14" font-weight="800" fill="#1e54bf">AutoXML 레이어 — 추가 설치</text>
+            <rect x="292" y="46" width="540" height="336" rx="16" fill="#f2f7ff" stroke="#9cc0ff"/>
+
+            <rect x="312" y="70" width="500" height="112" rx="14" fill="#ffffff" stroke="#b9d0ff"/>
+            <text x="332" y="100" font-size="17" font-weight="800" fill="#154087">AutoXML 변환·생성 엔진</text>
+            <text x="332" y="126" font-size="13.5" fill="#44587a">기존 문서 변환 · 웹폼 기반 문서 생성</text>
+            <text x="332" y="150" font-size="13.5" fill="#44587a">AutoXML Repository · Registry · Mapping</text>
+
+            <line x1="562" y1="182" x2="562" y2="228" stroke="#2970ff" stroke-width="2.2" marker-end="url(#d3-arrow)"/>
+            <text x="574" y="212" font-size="12.5" font-weight="700" fill="#1e54bf">태그 구조 + 키</text>
+
+            <rect x="312" y="236" width="500" height="112" rx="14" fill="#102d68"/>
+            <text x="332" y="268" font-size="17" font-weight="800" fill="#ffffff">AutoXML Security</text>
+            <text x="332" y="296" font-size="13.5" fill="#c9dcff">태그 단위 암호화 · ACL 권한 통제 · PKI 인증</text>
+            <text x="332" y="322" font-size="13.5" fill="#c9dcff">브라우저에서 태그별 암·복호화</text>
+
+            <!-- right region -->
+            <text x="860" y="32" font-size="14" font-weight="800" fill="#5b5b5b">보안 저장 · 연계</text>
+            <rect x="852" y="46" width="252" height="336" rx="16" fill="#f7f8fa" stroke="#c3ccd8" stroke-dasharray="6 6"/>
+            <rect x="868" y="142" width="220" height="140" rx="14" fill="#ffffff" stroke="#d5dbe4"/>
+            <text x="978" y="176" font-size="15" font-weight="800" fill="#171a21" text-anchor="middle">AutoXML Repository</text>
+            <text x="978" y="204" font-size="13" fill="#5b5b5b" text-anchor="middle">암호문 문서 저장</text>
+            <text x="978" y="228" font-size="13" fill="#5b5b5b" text-anchor="middle">비민감 태그 원문 유지</text>
+            <text x="978" y="252" font-size="13" fill="#5b5b5b" text-anchor="middle">기존 DB와 하이브리드 연계</text>
+
+            <path d="M812 292 H834 V212 H858" fill="none" stroke="#2970ff" stroke-width="2.2" marker-end="url(#d3-arrow)"/>
+
+            <text x="560" y="440" font-size="14.5" fill="#44587a" text-anchor="middle">기존 시스템은 그대로 두고, 문서를 변환·생성하는 지점에 AutoXML Security를 적용합니다.</text>
+          </svg>
+        </div>
+        <figcaption>그림 3. 기존 시스템 위에 AutoXML Security를 얹는 Add-on 구조</figcaption>
+      </figure>
+
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <span class="feature-tag">CONVERT</span>
+          <h3>변환 — 기존 문서를 보안문서로</h3>
+          <p>PDF, 오피스 문서, RDB 데이터를 AutoXML 보안문서로 변환합니다. 이미 쓰는 문서를 그대로 출발점으로 삼습니다.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-tag">GENERATE</span>
+          <h3>생성 — 만들 때 즉시 암호화</h3>
+          <p>웹 브라우저에서 AutoXML 문서를 생성하는 즉시 태그별로 암호화합니다. 별도 프로그래밍 없이 웹 폼에서 처리됩니다.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-tag">INTEGRATE</span>
+          <h3>연계 — 기존 시스템과 하이브리드</h3>
+          <p>매핑 엔진과 EAI 연계로 기존 RDB·업무 시스템을 그대로 두고 AutoXML 문서와 함께 운영합니다.</p>
+        </article>
+      </div>
+
+      <p class="note-line reveal">AutoXML은 W3C XML 표준을 기반으로 정형·비정형 데이터를 하나의 문서로 다룹니다. HL7, XBRL, ebXML, RosettaNet 등 350여 산업별 표준 영역에 적용됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ INDUSTRIES ============ -->
+  <section class="section section--gray" id="industries" aria-labelledby="indTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">WHERE IT FITS</span>
+        <h2 class="h2" id="indTitle">민감한 문서를 다루는 곳이라면<br>어디든 같은 문제를 겪습니다</h2>
+        <p class="lead">도입이 많은 다섯 분야입니다. 대상 문서와 민감 항목만 정하면 적용 범위는 금방 좁혀집니다.</p>
+      </div>
+
+      <div class="industry-grid">
+        <article class="industry-card reveal">
+          <span class="industry-kicker">병원 · 의료기관</span>
+          <h3>진료·검사 기록과 연구 데이터</h3>
+          <p class="industry-docs">진료·검사 기록, 연구 데이터, 제휴 병원 간 자료</p>
+          <p class="industry-point">환자 식별 항목만 잠그고, 연구·통계 활용은 그대로</p>
+        </article>
+        <article class="industry-card reveal">
+          <span class="industry-kicker">대학 · 교육기관</span>
+          <h3>학적·인사기록과 증명서</h3>
+          <p class="industry-docs">학적·인사기록, 학내 증명서, 연구비 문서</p>
+          <p class="industry-point">개인정보 항목만 암호화해 학내 검색·통계는 유지</p>
+        </article>
+        <article class="industry-card reveal">
+          <span class="industry-kicker">공공 · 산하기관</span>
+          <h3>민원·인사·계약 문서</h3>
+          <p class="industry-docs">민원·인사·계약 문서, 위탁 사업 자료</p>
+          <p class="industry-point">외부 위탁과 감사 대응을 위한 열람 권한 관리</p>
+        </article>
+        <article class="industry-card reveal">
+          <span class="industry-kicker">제조 · 협력사</span>
+          <h3>도면·단가·발주서</h3>
+          <p class="industry-docs">도면·단가·발주서, 품질·납품 문서</p>
+          <p class="industry-point">협력사별 열람 범위를 권한으로 제한</p>
+        </article>
+        <article class="industry-card reveal">
+          <span class="industry-kicker">금융 · 보험</span>
+          <h3>고객 상담 기록과 계약 서류</h3>
+          <p class="industry-docs">고객 상담 기록, 계약·심사 서류</p>
+          <p class="industry-point">부서 단위 열람 권한과 열람 기간 통제</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REFERENCES ============ -->
+  <section class="section" id="references" aria-labelledby="refTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">REFERENCES</span>
+        <h2 class="h2" id="refTitle">공공·국방·금융·산업·의료,<br>이미 검증된 플랫폼 위에 올라갑니다</h2>
+        <p class="lead">3K소프트 AutoXML 플랫폼의 공개 구축사례입니다. AutoXML Security는 같은 플랫폼의 보안 모듈입니다.</p>
+      </div>
+
+      <ul class="ref-grid">
+        <li class="ref-card reveal"><span class="ref-cat">공공</span><strong>국민권익위원회</strong><span>행정심판 허브시스템 3·4단계 변환 솔루션</span></li>
+        <li class="ref-card reveal"><span class="ref-cat">공공</span><strong>경찰청</strong><span>112 매뉴얼 구축용 플랫폼·툴킷 납품</span></li>
+        <li class="ref-card reveal"><span class="ref-cat">공공</span><strong>충청북도교육청</strong><span>AutoXML Platform·Products 납품</span></li>
+        <li class="ref-card reveal"><span class="ref-cat">공공</span><strong>한국의약품안전관리원</strong><span>의약품 유해사례(E2B) 접수관리 XML 플랫폼</span></li>
+        <li class="ref-card reveal"><span class="ref-cat">공공</span><strong>인천국제공항공사</strong><span>AutoXML EDI · XML 매뉴얼 시스템</span></li>
+        <li class="ref-card reveal"><span class="ref-cat">국방</span><strong>국방부</strong><span>육군사관학교 AutoXML 플랫폼 납품</span></li>
+        <li class="ref-card reveal"><span class="ref-cat">금융</span><strong>신한금융지주</strong><span>시스템 통합·연동, 웹 서비스 폼, 검색</span></li>
+        <li class="ref-card reveal"><span class="ref-cat">산업</span><strong>현대자동차</strong><span>SCM 정보망 구축 · AutoXML EDI, 60개 부품 협력사</span></li>
+        <li class="ref-card reveal"><span class="ref-cat">산업</span><strong>만도</strong><span>그룹웨어 전자결재·ECM 통합 검색</span></li>
+        <li class="ref-card reveal"><span class="ref-cat">의료</span><strong>경찰병원</strong><span>EHR/HL7 기반 EMR·CCM 연계</span></li>
+        <li class="ref-card reveal"><span class="ref-cat">산업</span><strong>엠텍비젼</strong><span>AutoXML 기반 그룹웨어·EAI·EDI·RosettaNet</span></li>
+        <li class="ref-card reveal"><span class="ref-cat">공공</span><strong>교통안전공단</strong><span>XCMS Platform 납품</span></li>
+      </ul>
+
+      <p class="ref-foot reveal">출처: 3K소프트 공개 구축사례. 구축 범위와 적용 제품은 사업별로 다르며, 최근 도입 실적과 라이브 데모 환경은 상담 시 확인해 드립니다.</p>
+
+      <div class="facts reveal" aria-label="기술 기반 요약">
+        <div class="fact">
+          <strong>W3C XML 표준</strong>
+          <span>AutoXML은 W3C가 제정한 XML 표준을 기반으로 한 3K소프트의 원천기술입니다.</span>
+        </div>
+        <div class="fact">
+          <strong>CMU 공동연구</strong>
+          <span>미국 카네기멜론대(CMU) 언어공학연구소와 공동연구를 진행하고 AutoXML 플랫폼을 기증했습니다.</span>
+        </div>
+        <div class="fact">
+          <strong>Cylab Affiliate Member</strong>
+          <span>2005년 12월 카네기멜론 CyLab의 Affiliate Member가 되었습니다.</span>
+        </div>
+        <div class="fact">
+          <strong>9개국 특허 출원</strong>
+          <span>AutoXML 원천기술은 전 세계 주요 9개국에 특허를 출원했습니다.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section--gray" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap wrap--narrow">
+      <div class="section-head reveal">
+        <span class="kicker">FAQ</span>
+        <h2 class="h2" id="faqTitle">도입 전에 가장 많이 묻는 질문</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>기존 시스템을 전부 새로 만들어야 하나요?</summary>
+          <div class="faq-body"><p>아닙니다. 기존 ERP·EMR·그룹웨어·전자결재는 그대로 두고, 문서를 변환·생성하는 지점에 AutoXML Security를 덧댑니다. 기존 PDF·오피스·RDB 문서를 AutoXML 보안문서로 변환하거나 매핑 엔진으로 기존 DB와 연동할 수 있습니다.</p></div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>문서 전체를 암호화하면 검색이나 통계가 안 되지 않나요?</summary>
+          <div class="faq-body"><p>그래서 태그 단위로 암호화합니다. 주민등록번호·진단명처럼 민감한 태그만 잠그고 나머지 태그는 그대로 두므로 검색·분석·시스템 연동에 영향을 주지 않습니다.</p></div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>암호화 키와 복호화는 어디에서 처리되나요?</summary>
+          <div class="faq-body"><p>사용자가 키값으로 문서를 생성할 때 태그별로 암호화되며, 암·복호화는 웹 브라우저에서 이루어집니다. 서버와 저장소에는 암호화된 태그만 남고, 열람 권한은 ACL로 제한합니다.</p></div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>어떤 문서에 적용할 수 있나요?</summary>
+          <div class="faq-body"><p>PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환할 수 있고, 웹 폼에서 새 AutoXML 문서를 만들 때 즉시 태그별 암호화를 적용할 수 있습니다.</p></div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>도입 기간과 비용은 어떻게 되나요?</summary>
+          <div class="faq-body"><p>대상 문서의 종류와 양, 연동할 시스템, 사용자 수에 따라 달라집니다. 상담 신청을 남겨 주시면 범위를 정리한 뒤 일정과 견적을 제시합니다.</p></div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>라이브 데모를 받을 수 있나요?</summary>
+          <div class="faq-body"><p>네. 상담 신청 후 기술 미팅에서 태그 단위 암호화와 열람 통제를 직접 시연합니다. 검토 중인 문서가 있으면 같은 시나리오로 보여드릴 수 있습니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap contact-grid">
+      <div class="contact-copy reveal">
+        <span class="kicker">GET IN TOUCH</span>
+        <h2 class="h2" id="contactTitle">우리 문서에 어떻게 적용되는지,<br>먼저 보여드립니다</h2>
+        <p class="lead">이름, 회사명, 전번, 이메일만 남겨 주시면 담당자가 연락드려 기술 상담을 잡습니다. 상담은 비용이 없고, 검토 자료가 없어도 신청할 수 있습니다.</p>
+        <ul class="contact-list">
+          <li>대상 문서와 민감 항목 정리</li>
+          <li>기존 시스템 연동 방식 검토</li>
+          <li>태그 단위 암호화 라이브 데모</li>
+          <li>도입 범위·일정·견적 안내</li>
+        </ul>
+        <p class="contact-mail">이메일 문의 <a href="mailto:ecoceo32@gmail.com">ecoceo32@gmail.com</a></p>
+      </div>
+
+      <div class="form-card reveal">
+        <h3 class="form-title">도입 상담 신청</h3>
+        <p class="form-sub">아래 네 가지 항목만 입력해 주세요.</p>
+        <form id="consultForm" class="consult-form" action="https://script.google.com/macros/s/AKfycbzUdCHz-QzJ_j--yq1klr6GLsvODcN6lSFvLZ2AtEyr4Tjj36pgZISmFRJFI0fgggoC/exec" method="POST" data-kind="도입 상담 신청" data-success="상담 신청이 접수되었습니다. 영업일 기준 1~2일 안에 담당자가 연락드립니다. 접수 확인 메일을 보내드렸습니다.">
+          <input type="hidden" name="site" value="3ksoft">
+          <input type="hidden" name="form" value="도입 상담 신청">
+          <input type="hidden" name="_subject" value="[3K소프트 AutoXML Security] 도입 상담 신청">
+          <div class="form-fields">
+            <div class="field">
+              <label for="f-name">이름 <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="이름" type="text" required autocomplete="name" placeholder="성함">
+            </div>
+            <div class="field">
+              <label for="f-company">회사명 <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-company" name="회사명" type="text" required autocomplete="organization" placeholder="기관·회사명">
+            </div>
+            <div class="field">
+              <label for="f-phone">전번 <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-phone" name="전번" type="tel" required autocomplete="tel" inputmode="tel" placeholder="010-0000-0000">
+            </div>
+            <div class="field">
+              <label for="f-email">이메일 <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="이메일" type="email" required autocomplete="email" placeholder="name@company.co.kr">
+            </div>
+            <div class="field field--full">
+              <label class="consent" for="f-consent">
+                <input id="f-consent" type="checkbox" required>
+                <span>상담을 위한 개인정보(이름, 회사명, 전번, 이메일) 수집·이용에 동의합니다. 내용은 <a href="privacy/" target="_blank" rel="noopener">개인정보처리방침</a>에서 확인할 수 있으며, 상담 목적으로만 사용하고 제3자에게 제공하지 않습니다.</span>
+              </label>
+            </div>
+          </div>
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button id="consultSubmit" class="btn btn--blue btn--wide" type="submit">도입 상담 신청</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="form-note">접수 후 영업일 기준 1~2일 안에 담당자가 연락드립니다. 접수 확인 메일이 입력하신 이메일로 발송됩니다.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#top" aria-label="3K소프트 AutoXML Security 홈">
+          <img src="assets/img/logo-symbol.svg" alt="" width="36" height="36">
+          <span class="brand__txt"><strong>3KSOFT</strong><span>AutoXML Security</span></span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="#issue">보안 이슈</a></li>
+          <li><a href="#tech">작동 방식</a></li>
+          <li><a href="#five">5단계 보안</a></li>
+          <li><a href="#deploy">도입 방식</a></li>
+          <li><a href="#industries">적용 분야</a></li>
+          <li><a href="#references">레퍼런스</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:ecoceo32@gmail.com">ecoceo32@gmail.com</a></li>
+          <li><a href="#contact">도입 상담 신청</a></li>
+          <li><a href="privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:ecoceo32@gmail.com">ecoceo32@gmail.com</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/intake.js?v=20261218a" defer></script>
+<script src="assets/js/main.js?v=20261218a" defer></script>
+</body>
+</html>
