@@ -41,6 +41,12 @@
 
 위 사례는 3K소프트 공개 구축사례를 기준으로 정리했습니다. 구축 범위와 적용 제품은 사업별로 다르며, 최근 도입 실적과 라이브 데모 환경은 상담 시 확인합니다.
 
+## 블로그
+
+- 블로그 목록: https://3ksoft.kr/blog/
+- 기업 문서·데이터 보안에서 XML 검증과 자동화가 중요한 이유: 도입 체크리스트: https://3ksoft.kr/blog/enterprise-xml-security-automation-checklist.html
+  요약: XML이 문서 보안에서 중요한 이유, XML 검증·자동화의 역할, 전체 문서 암호화·DB 컬럼 암호화·태그 단위 문서 암호화 비교, AutoXML Security 5단계 보안, 기존 시스템 Add-on 연동 방식, 적용 분야, 도입 전 체크리스트 10가지.
+
 ## 기술 기반
 
 - W3C XML 표준 기반 AutoXML 원천기술
