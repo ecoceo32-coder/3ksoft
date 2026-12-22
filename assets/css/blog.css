@@ -186,9 +186,20 @@
 .post-cta h2 { margin: 0 0 10px; font-size: 23px; line-height: 1.4; letter-spacing: -0.035em; font-weight: 800; }
 .post-cta p { margin: 0 0 18px; font-size: 15px; line-height: 1.78; color: #c6d5ec; }
 .post-cta__btns { display: flex; flex-wrap: wrap; gap: 10px; }
-.post-cta .btn-blue { background: var(--blue); }
+.post-cta .btn { height: auto; padding: 12px 22px; font-size: 14.5px; }
+.post-cta .btn--blue { background: var(--blue); }
 .post-cta .btn-ghost { border-color: #5878b0; color: #fff; background: transparent; }
 .post-cta .btn-ghost:hover { border-color: #8fb4ff; color: #fff; background: rgba(41,112,255,.2); }
+
+/* CTA 안의 제목·버튼은 본문 규칙보다 우선한다 */
+.post-body .post-cta h2 {
+  margin: 0 0 10px; padding-top: 0; border-top: 0;
+  font-size: 23px; font-weight: 800; line-height: 1.4; letter-spacing: -0.035em; color: #fff;
+}
+.post-body .post-cta p { margin: 0 0 20px; font-size: 15px; line-height: 1.78; color: #c6d5ec; }
+.post-body .post-cta a.btn { text-decoration: none; }
+.post-body .post-cta .btn--blue { color: #fff; }
+.post-body .post-cta .btn-ghost { color: #fff; }
 
 /* ---------- FAQ ---------- */
 .post-faq { margin-top: 46px; }
