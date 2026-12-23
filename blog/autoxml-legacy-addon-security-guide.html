@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기존 시스템 교체 없이 XML 보안 적용하는 법: 레거시 Add-on 연동과 DB 유출 방어 가이드 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="병원·대학·제조 협력사처럼 오래된 ERP·EMR·그룹웨어를 쓰는 곳에서 기존 시스템을 교체하지 않고 XML 문서 보안을 적용하는 Add-on 방식을 정리했습니다. 태그 단위 암호화의 장점, AutoXML Security가 막는 영역(서버·DB 덤프 유출)과 별도 보완이 필요한 영역(세션 탈취·단말·전송 구간·PQC) 비교표, 도입 체크리스트, FAQ를 담았습니다.">
+<meta name="keywords" content="레거시 시스템 보안, XML 보안, AutoXML Security, 3K소프트, Add-on 연동, 태그 단위 암호화, DB 유출 방어, DB 덤프 유출, 세션 탈취, 양자내성암호, PQC, 문서 보안, 병원 문서 보안, 대학 문서 보안, 제조 협력사 보안">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/autoxml-legacy-addon-security-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="기존 시스템 교체 없이 XML 보안 적용하는 법: 레거시 Add-on 연동과 DB 유출 방어 가이드">
+<meta property="og:description" content="레거시 시스템에 덧대는 Add-on 방식, 태그 단위 암호화, 막을 수 있는 영역과 별도 보완이 필요한 영역을 정직하게 정리했습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/autoxml-legacy-addon-security-guide.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T11:50:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T11:50:00+09:00">
+<meta property="article:section" content="문서 보안 가이드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="기존 시스템 교체 없이 XML 보안 적용하는 법: 레거시 Add-on 연동과 DB 유출 방어 가이드">
+<meta name="twitter:description" content="레거시 Add-on 연동, 태그 단위 암호화, 방어 가능 영역과 별도 보완 영역 비교표, 도입 체크리스트.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/autoxml-legacy-addon-security-guide.html#article",
+      "headline": "기존 시스템 교체 없이 XML 보안 적용하는 법: 레거시 Add-on 연동과 DB 유출 방어 가이드",
+      "description": "병원·대학·제조 협력사처럼 오래된 ERP·EMR·그룹웨어를 쓰는 곳에서 기존 시스템을 교체하지 않고 XML 문서 보안을 적용하는 Add-on 방식을 정리했습니다. 태그 단위 암호화의 장점, AutoXML Security가 막는 영역과 별도 보완이 필요한 영역 비교표, 도입 체크리스트를 담은 가이드입니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/og-cover.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-12-23T11:50:00+09:00",
+      "dateModified": "2026-12-23T11:50:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "문서 보안 가이드",
+      "keywords": "레거시 시스템 보안, XML 보안, AutoXML Security, 3K소프트, Add-on 연동, 태그 단위 암호화, DB 유출 방어, DB 덤프 유출, 세션 탈취, 양자내성암호, PQC, 문서 보안, 병원 문서 보안, 대학 문서 보안, 제조 협력사 보안",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/autoxml-legacy-addon-security-guide.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "레거시 시스템 보안"
+        },
+        {
+          "@type": "Thing",
+          "name": "Add-on XML 보안"
+        },
+        {
+          "@type": "Thing",
+          "name": "태그 단위 암호화"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/autoxml-legacy-addon-security-guide.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "기존 ERP·EMR을 교체하지 않고 정말 적용할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 기존 ERP·EMR·그룹웨어·전자결재는 그대로 두고, 문서를 변환하거나 새로 만드는 지점에 AutoXML Security를 덧대는 Add-on 방식입니다. 기존 PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나, 매핑 엔진으로 기존 DB와 연동하며, 웹 폼에서 새 문서를 만들 때 즉시 태그별 암호화를 적용할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AutoXML Security가 막지 못하는 영역은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AutoXML Security는 서버·DB 저장소에 남는 민감 태그를 암호문으로 남겨 덤프 유출 시 원문 노출을 줄이는 데 초점이 있습니다. 반면 계정·세션 탈취, 단말 악성코드, 전송 구간 암호화(TLS), 양자내성암호(PQC) 적용 등은 별도의 보완이 필요한 영역입니다. 공인 인증 보유 여부와 PQC 적용 여부는 이 페이지에서 확인된 정보가 아니므로, 도입 검토 시 상담에서 최신 자료와 확인 가능한 범위를 요청해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "암호화 키와 복호화는 어디에서 처리되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 안내 기준으로, 사용자가 암호화 키값으로 문서를 생성할 때 태그별로 암호화되며 암·복호화는 사용자의 웹 브라우저에서 이루어집니다. 서버와 저장소에는 암호문 상태로 저장되고, 열람 권한은 ACL로 제한합니다. 키 관리와 보관 방식의 세부 정책은 도입 상담에서 기술 자료로 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기존 DB와 연동해도 검색과 통계는 그대로 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "태그 단위로 암호화하기 때문에 주민등록번호·진단명처럼 민감한 태그만 잠그고 나머지 태그는 원문으로 남습니다. 그래서 검색·분석·시스템 연동에 쓰는 항목은 그대로 활용할 수 있습니다. 다만 실제 검색·통계가 어떤 항목을 쓰는지는 기존 시스템 연동 지점을 확인해 정해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "도입 기간과 비용은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대상 문서의 종류와 양, 연동할 기존 시스템, 사용자 수에 따라 달라집니다. 상담 신청을 남겨 주시면 보호 대상 문서와 연동 범위를 정리한 뒤 일정과 견적을 제시합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/autoxml-legacy-addon-security-guide.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "기존 시스템 교체 없이 XML 보안 적용하는 법: 레거시 Add-on 연동과 DB 유출 방어 가이드",
+          "item": "https://3ksoft.kr/blog/autoxml-legacy-addon-security-guide.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>문서 보안 가이드</p>
+        <h1 class="post-title">기존 시스템 교체 없이 XML 보안 적용하는 법: 레거시 Add-on 연동과 DB 유출 방어 가이드</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-23">2026년 12월 23일</time>
+          <span>읽는 시간 약 11분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/deploy-addon.webp" alt="기존 서버·시스템 옆에 보안 모듈을 덧대는 Add-on 연동 개념을 표현한 이미지" width="1200" height="675" fetchpriority="high">
+        <figcaption>레거시 시스템 보안은 기존 시스템을 뜯어고치는 일이 아니라, 문서가 만들어지고 오가는 지점에 보안을 얹는 일에서 시작합니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>병원·대학·제조 협력사처럼 오래된 ERP·EMR·그룹웨어를 쓰는 곳은 <b>전면 교체보다 문서 생성·변환 지점에 덧대는 Add-on 방식</b>이 현실적입니다.</li>
+          <li>AutoXML Security는 문서 전체가 아닌 <b>민감한 태그만 골라 암호화</b>하고, 암·복호화는 <b>사용자 웹 브라우저</b>에서 처리해 서버와 저장소에는 암호문만 남깁니다.</li>
+          <li>서버·DB 덤프 유출은 민감 태그가 암호문으로 남아 방어되지만, <b>세션 탈취·단말 악성코드·전송 구간(TLS)·양자내성암호(PQC)</b> 등은 별도 보완이 필요한 영역입니다.</li>
+          <li>도입 전에는 보호 대상 문서와 태그, 기존 시스템의 연동 지점, 인증·권한(ACL), 커버되지 않는 영역의 보완 계획을 확인해야 합니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">보안 솔루션을 검토하다 보면 가장 자주 나오는 대답이 “기존 시스템을 전부 바꿔야 한다”는 말입니다. 하지만 ERP·EMR·그룹웨어·전자결재는 업무의 뼈대라서 교체 비용도 크고, 교체하는 동안 업무가 멈춥니다. 그래서 실제로는 <b>기존 시스템은 그대로 두고, 문서가 만들어지고 저장되고 오가는 지점에만 보안을 덧대는 방식</b>이 현실적인 선택이 됩니다. 이 글은 레거시 환경에서 XML 기반 보안을 Add-on으로 적용할 때 무엇이 유리한지, AutoXML Security가 막을 수 있는 영역과 별도 보완이 필요한 영역은 무엇인지 정직하게 정리한 안내입니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#legacy">레거시 시스템에서 보안을 적용하기 어려운 이유는 무엇인가요?</a></li>
+          <li><a href="#addon">기존 시스템을 교체하지 않고 보안을 얹는 Add-on 방식은 어떻게 작동하나요?</a></li>
+          <li><a href="#tag">태그 단위 암호화가 레거시 환경에서 특히 유리한 이유는 무엇인가요?</a></li>
+          <li><a href="#coverage">AutoXML Security가 막는 영역과 별도 보완이 필요한 영역은 무엇인가요?</a></li>
+          <li><a href="#industries">병원·대학·제조 협력사에는 어떻게 적용할 수 있나요?</a></li>
+          <li><a href="#checklist">도입 전에 확인해야 할 체크리스트는 무엇인가요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="legacy">레거시 시스템에서 보안을 적용하기 어려운 이유는 무엇인가요?</h2>
+        <p>오래 운영된 기관·기업의 시스템은 대개 세 가지 조건을 갖고 있습니다. 첫째, <b>데이터가 한 곳에 모여 있지 않습니다.</b> 진료·학적·발주 기록은 RDB에 있지만, 그 기록으로 만든 신청서·증명서·계약서·납품서는 PDF와 오피스 문서로 흩어져 있습니다. 둘째, <b>시스템을 고칠 수 있는 사람이 줄었습니다.</b> 오래된 ERP·EMR은 소스를 관리하던 담당자가 바뀌었거나 외주 개발사와의 계약이 끝나 내부에서 손대기 어렵습니다. 셋째, <b>전면 교체는 업무 중단을 동반합니다.</b> 검증된 업무 흐름을 새 시스템으로 옮기는 동안 현업의 불편과 데이터 이관 위험이 따라옵니다.</p>
+        <p>그래서 레거시 환경의 보안은 “어디에 자물쇠를 거는가”가 핵심이 됩니다. 데이터베이스에만 자물쇠를 걸면 그 DB에서 뽑아낸 문서 파일은 그대로 남고, 문서에만 자물쇠를 걸면 DB 안의 원문은 그대로입니다. 문서가 만들어지고 오가는 지점에서 민감 항목에만 자물쇠를 거는 <b>태그 단위 선택 암호화</b>가 이 간극을 메우는 방법입니다.</p>
+
+        <h2 id="addon">기존 시스템을 교체하지 않고 보안을 얹는 Add-on 방식은 어떻게 작동하나요?</h2>
+        <p>Add-on 방식은 기존 시스템의 기능을 바꾸지 않고, 문서를 변환하거나 새로 만드는 지점에 AutoXML Security를 끼워 넣는 구조입니다. 기존 ERP·EMR·그룹웨어·전자결재는 그대로 두고, 아래 네 단계로 문서 보안이 작동합니다.</p>
+
+        <ol class="steps">
+          <li><b>문서 생성·변환 지점에 적용</b><span>기존 PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나, 웹 폼에서 새 AutoXML 문서를 만들 때 바로 태그별 암호화를 적용합니다.</span></li>
+          <li><b>태그 단위 선택 암호화</b><span>문서 전체가 아니라 주민등록번호·진단명처럼 보호가 필요한 태그만 골라 암호화하고, 나머지 태그는 원문으로 둡니다.</span></li>
+          <li><b>사용자 브라우저에서 암·복호화</b><span>사용자가 키값으로 문서를 생성할 때 태그별로 암호화되며, 암·복호화는 웹 브라우저에서 처리됩니다. 서버와 저장소에는 암호문만 남습니다.</span></li>
+          <li><b>열람 권한 통제</b><span>PKI 인증, 기관 인증 서버 옵션, ACL 사용자 분류로 누가 어떤 문서를 열람할 수 있는지 제한합니다.</span></li>
+        </ol>
+
+        <p>기존 DB와의 연동도 매핑 엔진으로 처리합니다. 즉, 업무 흐름은 그대로 두고 문서의 보안 처리만 덧대는 방식입니다. 이 구조의 장점은 <b>교체하지 않아도 되는 것은 교체하지 않는다</b>는 데 있습니다. 문서 보안은 문서 생성·변환·저장 지점에만 적용하면 되므로, 시스템 전체를 다시 만드는 일보다 범위가 작고 일정도 예측하기 쉽습니다.</p>
+
+        <h2 id="tag">태그 단위 암호화가 레거시 환경에서 특히 유리한 이유는 무엇인가요?</h2>
+        <p>레거시 환경에서는 보안을 새로 얹는 것 자체보다 <b>기존 업무와 연동을 망가뜨리지 않는 것</b>이 더 어렵습니다. 문서 전체를 암호화하면 검색·통계·연동이 복호화를 거쳐야 하고, 화면 캡처·출력 통제처럼 화면을 통제하는 방식은 데이터가 화면에 표시될 때는 원문이며 저장소 파일 자체를 보호하는 것과는 역할이 다릅니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>전면 교체·화면 통제·태그 단위 Add-on 방식 비교</caption>
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">시스템 전면 교체</th>
+                <th scope="col">화면 캡처·출력 통제(DRM)</th>
+                <th scope="col">태그 단위 문서 암호화(Add-on)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">기존 시스템 변경</th>
+                <td>대규모 변경·이관 필요</td>
+                <td>단말 에이전트·문서 프로그램 연동 필요</td>
+                <td>문서 생성·변환 지점에만 적용. 기존 시스템 유지</td>
+              </tr>
+              <tr>
+                <th scope="row">검색·통계·연동</th>
+                <td>새 시스템에서 다시 설계</td>
+                <td>화면·출력 제어 중심이라 데이터 활용과 무관</td>
+                <td>민감 태그만 잠그고 나머지 태그는 원문이라 유지</td>
+              </tr>
+              <tr>
+                <th scope="row">저장소·덤프 유출 시</th>
+                <td>새 시스템의 저장 암호화 수준에 따름</td>
+                <td>화면에 표시될 때는 원문, 저장 파일 보호는 별도</td>
+                <td>민감 태그는 문서·저장소·전송 구간에서 암호문</td>
+              </tr>
+              <tr>
+                <th scope="row">복호화 위치</th>
+                <td>시스템 설계에 따라 다름</td>
+                <td>단말 화면·출력 시점</td>
+                <td>사용자 웹 브라우저</td>
+              </tr>
+              <tr>
+                <th scope="row">도입 기간·범위</th>
+                <td>길고 범위가 넓음</td>
+                <td>단말 배포·프로그램별 연동 범위만큼</td>
+                <td>대상 문서와 연동 지점 범위로 한정</td>
+              </tr>
+              <tr>
+                <th scope="row">한계</th>
+                <td>비용·업무 중단 위험</td>
+                <td>화면 밖 데이터(저장소 원문)와 오프라인 파일은 별도</td>
+                <td>세션·단말·전송 구간 등은 별도 보완 필요(아래 표 참고)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">표는 접근 방식의 차이를 이해하기 위한 정리이며, 각 방식의 구현과 보호 범위는 제품·환경에 따라 달라집니다.</p>
+
+        <p>태그 단위 암호화에서는 문서 안의 항목 경계가 분명하기 때문에 “이 태그는 잠그고 저 태그는 연다”를 정할 수 있습니다. 예를 들어 환자 이름·주민등록번호·진단명은 잠그고, 진료과·검사 항목·통계 코드는 원문으로 두면 <b>연구·통계·검색은 그대로 쓰면서 환자 식별 정보만 암호문으로 남깁니다.</b> 기존 업무 흐름을 유지해야 하는 레거시 환경에서 이 선택성이 큰 장점이 됩니다.</p>
+
+        <h2 id="coverage">AutoXML Security가 막는 영역과 별도 보완이 필요한 영역은 무엇인가요?</h2>
+        <p>보안 솔루션을 검토할 때 가장 중요한 질문은 “무엇을 막아 주는가”만큼 “무엇을 막아 주지 않는가”입니다. 아래 표는 주요 위협 시나리오별로 AutoXML Security의 역할과 별도 보완이 필요한 영역을 정리한 것입니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>위협 시나리오별 AutoXML Security의 역할과 별도 보완 영역</caption>
+            <thead>
+              <tr>
+                <th scope="col">위협 시나리오</th>
+                <th scope="col">AutoXML Security의 역할</th>
+                <th scope="col">별도 보완이 필요한 영역</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">서버·DB 덤프 유출</th>
+                <td>민감 태그가 암호문으로 저장되어 원문 확인이 어려움</td>
+                <td>서버 접근 권한 관리, 키 관리 정책, DB 계정 분리</td>
+              </tr>
+              <tr>
+                <th scope="row">문서 파일 유출(저장·전송 파일)</th>
+                <td>민감 태그는 문서 안에서도 암호문 상태로 유지</td>
+                <td>파일 접근 통제, 전송 구간 암호화(TLS), 백업 보호</td>
+              </tr>
+              <tr>
+                <th scope="row">내부자 권한 오남용</th>
+                <td>ACL·사용자 분류와 PKI·인증 옵션으로 열람 범위 제한</td>
+                <td>권한 승인 절차, 직무 분리, 감사 로그 점검</td>
+              </tr>
+              <tr>
+                <th scope="row">계정·세션 탈취</th>
+                <td>이 솔루션의 탐지·차단 범위가 아님</td>
+                <td>다중 인증(MFA), 세션 보호, 이상 로그인 탐지</td>
+              </tr>
+              <tr>
+                <th scope="row">단말 악성코드·키로깅</th>
+                <td>브라우저에서 복호화한 뒤의 화면·입력은 단말 영역</td>
+                <td>단말 보안(EDR), 화면 보호, 악성코드 대응</td>
+              </tr>
+              <tr>
+                <th scope="row">양자컴퓨터 대비(PQC)</th>
+                <td>PQC 적용 여부는 이 페이지에서 확인된 정보가 아님</td>
+                <td>양자내성암호 적용 여부·로드맵을 별도 확인·검토</td>
+              </tr>
+              <tr>
+                <th scope="row">로그·임시 파일·비보안 문서</th>
+                <td>보안문서(AutoXML)로 처리된 문서가 보호 범위</td>
+                <td>보안문서 밖의 로그·임시·백업 파일은 별도 관리</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">표는 공개된 작동 방식 안내를 바탕으로 정리한 것이며, 실제 보호 범위는 구성과 연동 방식에 따라 달라집니다. 기관·기업의 내부통제 기준에 맞춰 함께 점검하시기 바랍니다.</p>
+
+        <div class="callout"><b>정직하게 말하면.</b> AutoXML Security는 서버·DB 덤프가 유출됐을 때 문서 안의 민감 정보를 지키는 데 강점이 있지만, 직원 PC의 세션 탈취나 악성코드, 전송 구간, 양자 컴퓨터 공격까지 막는 만능 솔루션은 아닙니다. 도입 검토에서는 이 경계를 먼저 확인하고, 나머지 영역은 기관의 기존 보안 체계로 어떻게 메울지 함께 정하는 것이 안전합니다.</div>
+
+        <h2 id="industries">병원·대학·제조 협력사에는 어떻게 적용할 수 있나요?</h2>
+        <p>레거시 시스템이 많은 곳일수록 태그 단위 Add-on 방식의 효과가 큽니다. 아래는 기관 유형별로 보호 대상 문서와 잠글 태그, 기대 효과를 정리한 예시입니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>기관 유형별 적용 예시</caption>
+            <thead>
+              <tr>
+                <th scope="col">기관 유형</th>
+                <th scope="col">보호 대상 문서·태그</th>
+                <th scope="col">기대 효과</th>
+                <th scope="col">확인할 점</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">병원·의료기관</th>
+                <td>진료·검사 기록, 연구 데이터, 제휴 병원 간 자료 — 환자 식별 항목</td>
+                <td>환자 식별 항목만 잠그고 연구·통계 활용은 유지</td>
+                <td>EMR·연구 시스템 연동 범위, 개인정보 규정 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">대학·교육기관</th>
+                <td>학적·인사기록, 학내 증명서, 연구비 문서 — 개인정보 항목</td>
+                <td>개인정보 항목만 암호화해 학내 검색·통계 유지</td>
+                <td>학사·인사 시스템 연동 지점, 권한 체계 정리</td>
+              </tr>
+              <tr>
+                <th scope="row">제조·협력사</th>
+                <td>도면·단가·발주서, 품질·납품 문서 — 단가·도면·거래 조건</td>
+                <td>협력사별 열람 범위를 권한으로 제한</td>
+                <td>협력사 계정 관리, 계약상 비밀유지 조항</td>
+              </tr>
+              <tr>
+                <th scope="row">공공·산하기관</th>
+                <td>민원·인사·계약 문서, 위탁 사업 자료 — 개인정보·민감 항목</td>
+                <td>외부 위탁과 감사 대응을 위한 열람 권한 관리</td>
+                <td>기관 인증 서버 연계, 감사 로그 요건</td>
+              </tr>
+              <tr>
+                <th scope="row">금융·보험</th>
+                <td>고객 상담 기록, 계약·심사 서류 — 고객 식별·계약 조건</td>
+                <td>부서 단위 열람 권한과 열람 기간 통제</td>
+                <td>내부통제·인허가 기준, 기존 인증 체계</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">기관 유형별 예시는 이해를 돕기 위한 정리이며, 실제 적용 범위는 문서 종류와 연동 환경을 확인해 정합니다.</p>
+
+        <p>3K소프트가 공개한 구축사례에는 국민권익위원회, 경찰청, 충청북도교육청, 한국의약품안전관리원, 인천국제공항공사, 교통안전공단, 국방부, 신한금융지주, 현대자동차, 만도, 엠텍비젼, 경찰병원 등이 있습니다. 구축 범위와 적용 제품은 사업별로 다르며, 최근 도입 실적과 라이브 데모 환경은 상담 시 확인합니다. XML 검증과 자동화가 문서 보안과 어떻게 이어지는지는 <a href="enterprise-xml-security-automation-checklist.html">기업 문서·데이터 보안에서 XML 검증과 자동화가 중요한 이유</a>에서 더 자세히 다뤘습니다.</p>
+
+        <h2 id="checklist">도입 전에 확인해야 할 체크리스트는 무엇인가요?</h2>
+        <p>보안 솔루션은 기능 목록보다 “우리 문서의 어디에 어떻게 적용되고, 어디까지 책임지는지”를 확인하는 것이 중요합니다. 상담과 데모 전에 아래 열 가지를 정리해 보면 검토 시간을 줄일 수 있습니다.</p>
+
+        <div class="checklist">
+          <h3>레거시 Add-on 도입 전 체크리스트 10가지</h3>
+          <ul>
+            <li>보호 대상 문서의 종류와 잠글 민감 태그 목록을 정했다</li>
+            <li>기존 시스템(ERP·EMR·그룹웨어·전자결재)의 문서 생성·변환 지점을 파악했다</li>
+            <li>연동 방식(문서 변환·웹 폼·매핑 엔진)과 범위를 정했다</li>
+            <li>사용자 인증 방식(PKI·기관 인증 서버) 정책을 확인했다</li>
+            <li>ACL 사용자 분류와 열람 범위를 정했다</li>
+            <li>커버되지 않는 영역(세션·단말·전송 구간·PQC 등)의 보완 계획을 세웠다</li>
+            <li>라이브 데모에서 태그 단위 암호화와 열람 통제 시나리오를 확인했다</li>
+            <li>단계별 도입 범위와 일정, 기존 업무 중단 여부를 확인했다</li>
+            <li>공인 인증·성능·기존 시스템 호환성 확인 항목을 문서로 요청했다</li>
+            <li>유지보수·기술 지원 체계와 담당 창구를 확인했다</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--info"><b>상담 전에 준비하면 좋은 것.</b> 보호하려는 문서 한 가지와 그 문서에서 잠가야 할 항목 세 가지를 가져가면 됩니다. 데모에서 같은 시나리오로 태그 단위 암호화와 열람 통제를 바로 보여 줄 수 있습니다.</div>
+
+        <div class="post-cta">
+          <h2>우리 기관 문서에 맞는 보안 범위부터 정리해 드립니다</h2>
+          <p>대상 문서와 민감 항목을 알려 주시면 기존 시스템 연동 방식, 태그 단위 암호화 범위, 라이브 데모 시나리오를 정리해 드립니다. 상담은 도입 상담 폼과 이메일로 접수합니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>기존 ERP·EMR을 교체하지 않고 정말 적용할 수 있나요?</summary>
+          <div class="answer">네. 기존 ERP·EMR·그룹웨어·전자결재는 그대로 두고, 문서를 변환하거나 새로 만드는 지점에 AutoXML Security를 덧대는 Add-on 방식입니다. 기존 PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나, 매핑 엔진으로 기존 DB와 연동하며, 웹 폼에서 새 문서를 만들 때 즉시 태그별 암호화를 적용할 수 있습니다.</div>
+        </details>
+        <details>
+          <summary>AutoXML Security가 막지 못하는 영역은 무엇인가요?</summary>
+          <div class="answer">AutoXML Security는 서버·DB 저장소에 남는 민감 태그를 암호문으로 남겨 덤프 유출 시 원문 노출을 줄이는 데 초점이 있습니다. 반면 계정·세션 탈취, 단말 악성코드, 전송 구간 암호화(TLS), 양자내성암호(PQC) 적용 등은 별도의 보완이 필요한 영역입니다. 공인 인증 보유 여부와 PQC 적용 여부는 이 페이지에서 확인된 정보가 아니므로, 도입 검토 시 상담에서 최신 자료와 확인 가능한 범위를 요청해 주세요.</div>
+        </details>
+        <details>
+          <summary>암호화 키와 복호화는 어디에서 처리되나요?</summary>
+          <div class="answer">공개 안내 기준으로, 사용자가 암호화 키값으로 문서를 생성할 때 태그별로 암호화되며 암·복호화는 사용자의 웹 브라우저에서 이루어집니다. 서버와 저장소에는 암호문 상태로 저장되고, 열람 권한은 ACL로 제한합니다. 키 관리와 보관 방식의 세부 정책은 도입 상담에서 기술 자료로 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>기존 DB와 연동해도 검색과 통계는 그대로 쓸 수 있나요?</summary>
+          <div class="answer">태그 단위로 암호화하기 때문에 주민등록번호·진단명처럼 민감한 태그만 잠그고 나머지 태그는 원문으로 남습니다. 그래서 검색·분석·시스템 연동에 쓰는 항목은 그대로 활용할 수 있습니다. 다만 실제 검색·통계가 어떤 항목을 쓰는지는 기존 시스템 연동 지점을 확인해 정해야 합니다.</div>
+        </details>
+        <details>
+          <summary>도입 기간과 비용은 어떻게 되나요?</summary>
+          <div class="answer">대상 문서의 종류와 양, 연동할 기존 시스템, 사용자 수에 따라 달라집니다. 상담 신청을 남겨 주시면 보호 대상 문서와 연동 범위를 정리한 뒤 일정과 견적을 제시합니다.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 AutoXML Security 공개 안내(2026년 12월 23일 기준): 작동 방식, Add-on 도입 방식, 적용 분야, 공개 구축사례, 문의 절차.</li>
+          <li>공개 구축사례는 3K소프트가 공개한 자료를 기준으로 정리했습니다. 구축 범위와 적용 제품은 사업별로 다르며, 최근 도입 실적과 라이브 데모 환경은 상담 시 확인합니다.</li>
+          <li>AutoXML Security의 공인 인증(CC인증·ISMS 등) 보유 여부와 양자내성암호(PQC) 적용 여부는 이 페이지에서 확인된 정보로 안내하지 않았습니다. 도입 검토 시 상담에서 최신 기술 자료와 확인 가능한 범위를 요청해 주세요.</li>
+          <li>보안 위협별 역할과 별도 보완 영역은 공개된 작동 방식과 일반적인 보안 원칙을 바탕으로 정리한 것이며, 기관의 내부통제 기준에 따라 달라질 수 있습니다.</li>
+          <li>도입 가격·기간은 대상 문서와 연동 범위에 따라 달라지므로 이 글에서 금액을 제시하지 않습니다.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 23일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

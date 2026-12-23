@@ -46,6 +46,8 @@
 - 블로그 목록: https://3ksoft.kr/blog/
 - 기업 문서·데이터 보안에서 XML 검증과 자동화가 중요한 이유: 도입 체크리스트: https://3ksoft.kr/blog/enterprise-xml-security-automation-checklist.html
   요약: XML이 문서 보안에서 중요한 이유, XML 검증·자동화의 역할, 전체 문서 암호화·DB 컬럼 암호화·태그 단위 문서 암호화 비교, AutoXML Security 5단계 보안, 기존 시스템 Add-on 연동 방식, 적용 분야, 도입 전 체크리스트 10가지.
+- 기존 시스템 교체 없이 XML 보안 적용하는 법: 레거시 Add-on 연동과 DB 유출 방어 가이드: https://3ksoft.kr/blog/autoxml-legacy-addon-security-guide.html
+  요약: 레거시 시스템에서 보안을 적용하기 어려운 이유, 문서 생성·변환 지점에 덧대는 Add-on 방식, 태그 단위 암호화가 유리한 이유, 위협별 AutoXML Security 역할과 별도 보완 영역(세션 탈취·단말·TLS·PQC 등) 비교표, 병원·대학·제조 협력사 적용 예시, 도입 체크리스트 10가지.
 
 ## 기술 기반
 
