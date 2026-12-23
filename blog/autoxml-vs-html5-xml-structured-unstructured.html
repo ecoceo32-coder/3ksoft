@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML5 vs XML vs AutoXML: 정형·비정형 데이터를 하나의 문서로 다루는 구조 비교 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="HTML5+DB+파일 구조, 수동 XML, AutoXML 자동 생성 방식이 정형·비정형 데이터를 각각 어떻게 저장하고 운영하는지 비교표로 정리했습니다. 통합 검색·AI 활용·구축 비용 관점의 차이와 적합한 조직을 짚어 봅니다.">
+<meta name="keywords" content="HTML5 한계, XML 표준, AutoXML 비교, 정형 비정형 데이터 통합, RDB 파일 저장, 문서 표준화, AI 데이터 활용, 데이터 아키텍처">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/autoxml-vs-html5-xml-structured-unstructured.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="HTML5 vs XML vs AutoXML: 정형·비정형 데이터를 하나의 문서로 다루는 구조 비교">
+<meta property="og:description" content="HTML5+DB+파일 구조, 수동 XML, AutoXML 자동 생성 방식이 정형·비정형 데이터를 각각 어떻게 저장하고 운영하는지 비교표로 정리했습니다. 통합 검색·AI 활용·구축 비용 관점의 차이와 적합한 조직을 짚어 봅니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/autoxml-vs-html5-xml-structured-unstructured.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T20:30:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T20:30:00+09:00">
+<meta property="article:section" content="AutoXML 기술">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HTML5 vs XML vs AutoXML: 정형·비정형 데이터를 하나의 문서로 다루는 구조 비교">
+<meta name="twitter:description" content="HTML5+DB+파일 구조, 수동 XML, AutoXML 자동 생성 방식이 정형·비정형 데이터를 각각 어떻게 저장하고 운영하는지 비교표로 정리했습니다. 통합 검색·AI 활용·구축 비용 관점의 차이와 적합한 조직을 짚어 봅니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/autoxml-vs-html5-xml-structured-unstructured.html#article",
+      "headline": "HTML5 vs XML vs AutoXML: 정형·비정형 데이터를 하나의 문서로 다루는 구조 비교",
+      "description": "HTML5+DB+파일 구조, 수동 XML, AutoXML 자동 생성 방식이 정형·비정형 데이터를 각각 어떻게 저장하고 운영하는지 비교표로 정리했습니다. 통합 검색·AI 활용·구축 비용 관점의 차이와 적합한 조직을 짚어 봅니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/five-layers.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-23T20:30:00+09:00",
+      "dateModified": "2026-12-23T20:30:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "AutoXML 기술",
+      "keywords": "HTML5 한계, XML 표준, AutoXML 비교, 정형 비정형 데이터 통합, RDB 파일 저장, 문서 표준화, AI 데이터 활용, 데이터 아키텍처",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/autoxml-vs-html5-xml-structured-unstructured.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "HTML5"
+        },
+        {
+          "@type": "Thing",
+          "name": "XML"
+        },
+        {
+          "@type": "Thing",
+          "name": "AutoXML"
+        },
+        {
+          "@type": "Thing",
+          "name": "정형·비정형 데이터"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/autoxml-vs-html5-xml-structured-unstructured.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "HTML5만으로는 왜 데이터 표준이 안 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HTML5는 화면을 표시하기 위해 만들어졌기 때문에 데이터와 문서(Data+View)를 함께 교환하기 어렵습니다. 3K소프트 자료는 이 한계를 보강하기 위해 W3C가 XML을 데이터 표준으로 발표했다고 설명합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "XML을 직접 쓰면 되지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "XML은 표준이지만 사람이 스키마를 설계하고 문서를 수동으로 작성하는 일이 어렵고 비용이 많이 듭니다. AutoXML은 이 작업을 자동화해 XML 도입의 진입 장벽을 낮추는 것을 목표로 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기존 RDB를 모두 없애야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 3K소프트의 병원 시스템 자료는 기존 DB·EMR·OCS·검색에 데이터를 연동해 호환성을 보장하는 하이브리드 방식을 설명합니다. 기존 시스템은 유지하고 문서 계층을 새로 얹는 방식입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정형·비정형 통합이 AI와 무슨 관계가 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "aiCMS 소개서는 문서 구조가 없는 파일은 검색·분석·Q&A 같은 AI 서비스에 바로 쓰기 어렵다고 짚습니다. AutoXML 기반 변환으로 AI가 이해할 수 있는 표준 콘텐츠가 되면 AI 서비스와 바로 연결됩니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/autoxml-vs-html5-xml-structured-unstructured.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HTML5 vs XML vs AutoXML: 정형·비정형 데이터를 하나의 문서로 다루는 구조 비교",
+          "item": "https://3ksoft.kr/blog/autoxml-vs-html5-xml-structured-unstructured.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>AutoXML 기술</p>
+        <h1 class="post-title">HTML5 vs XML vs AutoXML: 정형·비정형 데이터를 하나의 문서로 다루는 구조 비교</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-23">2026년 12월 23일</time>
+          <span>읽는 시간 약 6분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/five-layers.webp" alt="층별로 쌓인 보안 계층을 표현한 이미지" width="1200" height="675" fetchpriority="high">
+        <figcaption>화면·데이터·보안을 어느 층에서 표준화하느냐가 구조의 차이를 만듭니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>현재 일반 구조는 <b>화면 HTML5 + 정형 데이터 RDB + 비정형 데이터 파일(PDF·오피스·영상)</b>로 나뉘어 있습니다.</li>
+          <li><b>수동 XML</b>은 데이터 표준을 만들 수 있지만 설계·작성 비용이 커서 확산이 더뎠습니다.</li>
+          <li><b>AutoXML</b>은 XML을 자동 생성하고 정형·비정형을 하나의 문서에 담아 검색·AI·표준 연동을 한 구조로 연결합니다.</li>
+          <li>문서가 많고 레거시 시스템이 오래된 병원·대학·공공·제조 협력사일수록 구조 전환 효과가 큽니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">데이터를 어디에 저장하느냐는 단순한 기술 선택이 아니라, <b>검색이 되는지, AI가 읽을 수 있는지, 보안을 걸 수 있는지</b>를 결정합니다. 이 글은 HTML5+DB+파일 구조, XML 표준, AutoXML 자동 생성 방식을 나란히 놓고 정형·비정형 데이터 처리를 비교합니다. 모든 설명은 3K소프트 공식 자료에서 확인되는 범위를 기준으로 합니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#three-ways">세 가지 방식은 데이터를 각각 어디에 두나요?</a></li>
+          <li><a href="#cost-of-splitting">정형과 비정형을 나눠 두면 어떤 비용이 생기나요?</a></li>
+          <li><a href="#one-document">AutoXML은 정형·비정형을 어떻게 하나의 문서로 묶나요?</a></li>
+          <li><a href="#fit">어떤 조직에 AutoXML 구조가 잘 맞나요?</a></li>
+          <li><a href="#check">도입 전에 무엇을 비교해 봐야 하나요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="three-ways">세 가지 방식은 데이터를 각각 어디에 두나요?</h2>
+
+<p>3K소프트 자료는 인터넷 웹의 기본 구조를 이렇게 설명합니다. <b>비표준 방식</b>에서는 화면(View)만 HTML5로 만들고, 데이터는 정형이면 RDB, 비정형이면 PDF·오피스·이미지 파일로 따로 저장합니다. <b>XML 표준</b>은 데이터와 화면을 분리해 데이터를 문서 문법으로 저장하는 방식입니다. <b>AutoXML</b>은 이 XML을 자동으로 생성해 정형·비정형을 하나의 문서에 담습니다.</p>
+<div class="table-wrap">
+<table>
+<caption>HTML5+DB+파일 / 수동 XML / AutoXML 구조 비교</caption>
+<thead><tr><th scope="col">구분</th><th scope="col">HTML5 + RDB + 파일</th><th scope="col">수동 XML</th><th scope="col">AutoXML</th></tr></thead>
+<tbody>
+<tr><th scope="row">데이터 저장</th><td>정형은 RDB, 비정형은 파일로 분리</td><td>XML 문서</td><td>하나의 AutoXML 문서에 정형·비정형 통합</td></tr>
+<tr><th scope="row">화면(View)</th><td>HTML5 + 프로그래밍</td><td>별도 뷰어·변환 필요</td><td>HTML5·브라우저와 함께 사용</td></tr>
+<tr><th scope="row">문서 생산</th><td>서식·프로그램마다 별도 개발</td><td>스키마 설계와 작성을 사람이 수행</td><td>XML을 자동 완성</td></tr>
+<tr><th scope="row">검색·분석</th><td>DB 질의와 파일 검색을 따로</td><td>구조 검색 가능하나 구축 비용 큼</td><td>태그 구조로 검색·분석·Q&A 연결</td></tr>
+<tr><th scope="row">AI 활용</th><td>문서 구조가 없어 정제가 필요</td><td>구조는 있으나 데이터 확보가 과제</td><td>AI가 이해하는 표준 콘텐츠로 바로 연결</td></tr>
+<tr><th scope="row">확산 난이도</th><td>이미 널리 사용</td><td>개발 난이도·비용이 높음</td><td>자동 생성으로 진입 장벽 완화</td></tr>
+</tbody></table></div>
+<p class="table-note">3K소프트 공식 포스터·표준의 중요성 자료·aiCMS 소개서의 설명을 기준으로 정리했습니다.</p>
+
+        <h2 id="cost-of-splitting">정형과 비정형을 나눠 두면 어떤 비용이 생기나요?</h2>
+
+<p>3K소프트의 ‘차세대 병원 시스템’ 자료는 분리 저장 구조의 문제를 병원 사례로 구체적으로 적어 둡니다. DB에는 정형 데이터를 넣고 비정형은 PDF·PPT·이미지로 따로 저장하며, 화면은 프로그래밍으로 구현하기 때문에 <b>서비스 구현에 시간과 비용이 많이 들고 어려움이 많다</b>는 것입니다.</p>
+<p>자료가 꼽는 과제는 다음과 같습니다.</p>
+<ul>
+<li>입력 중심(Data Entry Focused) 시스템과 비구조화된(Free Text) 임상자료</li>
+<li>서식 의존적 시스템, MRI·CT·DICOM 등 비정형 데이터 처리와 시스템 통합의 어려움</li>
+<li>통합·분석·정리 서비스의 어려움, AI·빅데이터·블록체인 등으로의 확장 어려움과 비용</li>
+<li>표준 데이터 지원의 어려움, 데이터 보안의 어려움</li>
+<li>서비스 수정이 어렵고 구축·수정 비용이 많이 발생</li>
+</ul>
+<p>이 문제는 병원만의 것이 아닙니다. 대학의 학적·증명서, 제조 협력사의 도면·발주서, 공공기관의 민원·계약 문서도 똑같이 정형 데이터와 파일이 섞여 있습니다. 구조를 바꾸지 않으면 검색·분석·AI 확장을 할 때마다 시스템을 새로 연결해야 합니다.</p>
+
+
+        <h2 id="one-document">AutoXML은 정형·비정형을 어떻게 하나의 문서로 묶나요?</h2>
+
+<p>3K소프트의 aiCMS 소개서는 변환의 모습을 구체적으로 보여 줍니다. <b>RDB, PDF(논문·진단서·스캔), DOC, PPT, HTML, 이미지(사진·도면), 동영상, 텍스트</b> 등 형식이 제각각인 기존 자료를 <b>W3C 표준인 View 있는 XML 형식</b>으로 대용량 변환해 하나의 저장소로 통합합니다. 변환 결과는 e-Book, e-Manual, e-Lecture Notes, e-Magazine 같은 표준 콘텐츠가 되고, PB급 대용량 저장소에 모여 검색·분석·Q&A·AI 서비스로 이어집니다.</p>
+<p>AutoXML 문서 안에서는 값이 태그로 구분되어 있습니다. 그래서 같은 문서에서 검색·통계에 쓰는 항목은 평문으로 두고, 개인정보처럼 민감한 태그만 암호화하는 선택이 가능합니다. 정형 데이터를 따로 DB에 두지 않아도 태그 구조를 통해 필요한 항목을 찾고 집계할 수 있는 것입니다.</p>
+<div class="callout"><b>주의해서 볼 점.</b> “하나의 문서로 통합”은 변환과 저장 구조의 이야기입니다. 모든 업무 시스템을 한 번에 옮기는 전면 교체가 아니라, 기존 DB·EMR·OCS·검색과 연동하며 <b>문서 계층을 새로 얹는 하이브리드</b>가 3K소프트가 제시하는 도입 방식입니다. 자세한 내용은 <a href="autoxml-legacy-addon-security-guide.html">기존 시스템 교체 없이 XML 보안 적용하는 법</a>을 참고하세요.</div>
+
+        <h2 id="fit">어떤 조직에 AutoXML 구조가 잘 맞나요?</h2>
+
+<p>문서 종류가 많고, 오래된 시스템을 유지하면서 새 업무를 얹어야 하는 조직일수록 효과가 큽니다. 3K소프트 공개 자료가 강조하는 대상은 다음과 같습니다.</p>
+<div class="table-wrap">
+<table>
+<caption>기관 유형별 정형·비정형 데이터와 AutoXML 적용 포인트</caption>
+<thead><tr><th scope="col">기관 유형</th><th scope="col">대표 데이터</th><th scope="col">적용 포인트</th></tr></thead>
+<tbody>
+<tr><th scope="row">병원·의료기관</th><td>EMR·OCS·PACS의 정형 기록, 진단서·DICOM·지침서 파일</td><td>진료 지침·매뉴얼·교육 자료를 AI eLibrary로 통합, 환자 식별 항목만 암호화</td></tr>
+<tr><th scope="row">대학·교육기관</th><td>학적·성적, 증명서, 강의자료·논문</td><td>다국어 콘텐츠·증명서 원본 검증·AI 강의노트로 확장</td></tr>
+<tr><th scope="row">공공·산하기관</th><td>민원·인사·계약 문서, 위탁 사업 자료</td><td>외부 위탁·감사 대응을 위한 문서 표준화와 열람 권한 관리</td></tr>
+<tr><th scope="row">제조·협력사</th><td>도면·단가·발주서, 품질·납품 문서</td><td>협력사별 열람 범위 제한, EDI·표준 문서 연동</td></tr>
+<tr><th scope="row">금융·보험</th><td>고객 상담 기록, 계약·심사 서류</td><td>부서 단위 권한과 열람 기간 통제</td></tr>
+</tbody></table></div>
+<p class="table-note">3K소프트 공개 자료의 적용 분야와 구축 사례를 이해하기 쉽게 정리한 것입니다. 실제 적용 범위는 상담에서 정합니다.</p>
+
+        <h2 id="check">도입 전에 무엇을 비교해 봐야 하나요?</h2>
+
+<div class="checklist"><h3>구조 비교 체크리스트</h3><ul><li>보호·활용 대상 문서를 정형·비정형·파일 유형별로 분류했는가</li><li>현재 검색·통계·AI가 어느 시스템의 어떤 항목을 쓰는지 확인했는가</li><li>전면 교체 없이 문서 계층만 얹는 하이브리드 범위를 정했는가</li><li>태그 단위로 잠글 항목과 평문으로 둘 항목을 구분했는가</li><li>표준 문서(HL7·XBRL 등) 지원 필요 여부를 확인했는가</li><li>데모에서 기존 문서 변환과 검색·Q&A 결과를 직접 확인했는가</li></ul></div>
+<p>AutoXML은 “화면을 어떻게 예쁘게 보여 줄까”보다 <b>“데이터를 어떤 표준 문서로 남길까”</b>를 먼저 정하는 접근입니다. 이 관점의 차이를 이해하면 도입 범위를 훨씬 작고 선명하게 잡을 수 있습니다.</p>
+
+
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="autoxml-core-technology-data-view-separation.html">AutoXML 원천기술이란? 데이터와 화면을 분리해 문서 하나에 담는 XML 표준 기술</a> · <a href="autoxml-rdb-file-architecture-comparison.html">RDB·파일 저장·AutoXML 문서 저장 비교: 기업 데이터 아키텍처를 고르는 기준</a> · <a href="enterprise-xml-security-automation-checklist.html">기업 문서·데이터 보안에서 XML 검증과 자동화가 중요한 이유: 도입 체크리스트</a></div>
+
+        <div class="post-cta">
+          <h2>정형·비정형 데이터 구조를 한 장으로 진단해 드립니다</h2>
+          <p>현재 사용 중인 시스템과 문서 종류를 알려 주시면 AutoXML 문서 구조로의 전환 범위와 기대 효과, 라이브 데모 시나리오를 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>HTML5만으로는 왜 데이터 표준이 안 되나요?</summary>
+          <div class="answer">HTML5는 화면을 표시하기 위해 만들어졌기 때문에 데이터와 문서(Data+View)를 함께 교환하기 어렵습니다. 3K소프트 자료는 이 한계를 보강하기 위해 W3C가 XML을 데이터 표준으로 발표했다고 설명합니다.</div>
+        </details>
+        <details>
+          <summary>XML을 직접 쓰면 되지 않나요?</summary>
+          <div class="answer">XML은 표준이지만 사람이 스키마를 설계하고 문서를 수동으로 작성하는 일이 어렵고 비용이 많이 듭니다. AutoXML은 이 작업을 자동화해 XML 도입의 진입 장벽을 낮추는 것을 목표로 합니다.</div>
+        </details>
+        <details>
+          <summary>기존 RDB를 모두 없애야 하나요?</summary>
+          <div class="answer">아닙니다. 3K소프트의 병원 시스템 자료는 기존 DB·EMR·OCS·검색에 데이터를 연동해 호환성을 보장하는 하이브리드 방식을 설명합니다. 기존 시스템은 유지하고 문서 계층을 새로 얹는 방식입니다.</div>
+        </details>
+        <details>
+          <summary>정형·비정형 통합이 AI와 무슨 관계가 있나요?</summary>
+          <div class="answer">aiCMS 소개서는 문서 구조가 없는 파일은 검색·분석·Q&A 같은 AI 서비스에 바로 쓰기 어렵다고 짚습니다. AutoXML 기반 변환으로 AI가 이해할 수 있는 표준 콘텐츠가 되면 AI 서비스와 바로 연결됩니다.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: 3K AutoXML 원천기술 설명 포스터, 왜 AutoXML 기술이 Game Changer 기술인가? — 표준의 중요성, 차세대 병원 시스템(2026.11), aiCMS 소개서(병원특화형, 2026.11).</li>
+          <li>각 방식의 비교는 공식 자료의 서술을 항목별로 정리한 것이며, 제품·환경에 따라 구현 방식은 달라질 수 있습니다.</li>
+          <li>구축 사례·레퍼런스는 3K소프트 공개 자료 기준이며, 최근 실적과 라이브 데모 환경은 상담 시 확인해 주세요.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 23일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수동 XML 개발은 왜 어렵고, AutoXML 자동 생성 엔진은 무엇을 바꾸나 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="XML 표준이 나와도 프로젝트가 어려운 이유와, XML을 자동으로 완성하는 AutoXML 엔진이 스키마 설계·비정형 문서 변환·유지보수에서 무엇을 바꾸는지 정리했습니다. 수동 개발과 자동 생성 방식의 비교표와 도입 검토 항목을 담았습니다.">
+<meta name="keywords" content="XML 자동 생성, AutoXML 엔진, XML 개발 어려움, XML 표준 자동화, 레거시 문서 변환, 비정형 데이터 변환, 3K 데이터 엔진, XML 스키마">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/autoxml-automatic-xml-generation-engine.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="수동 XML 개발은 왜 어렵고, AutoXML 자동 생성 엔진은 무엇을 바꾸나">
+<meta property="og:description" content="XML 표준이 나와도 프로젝트가 어려운 이유와, XML을 자동으로 완성하는 AutoXML 엔진이 스키마 설계·비정형 문서 변환·유지보수에서 무엇을 바꾸는지 정리했습니다. 수동 개발과 자동 생성 방식의 비교표와 도입 검토 항목을 담았습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/autoxml-automatic-xml-generation-engine.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T20:29:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T20:29:00+09:00">
+<meta property="article:section" content="AutoXML 기술">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="수동 XML 개발은 왜 어렵고, AutoXML 자동 생성 엔진은 무엇을 바꾸나">
+<meta name="twitter:description" content="XML 표준이 나와도 프로젝트가 어려운 이유와, XML을 자동으로 완성하는 AutoXML 엔진이 스키마 설계·비정형 문서 변환·유지보수에서 무엇을 바꾸는지 정리했습니다. 수동 개발과 자동 생성 방식의 비교표와 도입 검토 항목을 담았습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/autoxml-automatic-xml-generation-engine.html#article",
+      "headline": "수동 XML 개발은 왜 어렵고, AutoXML 자동 생성 엔진은 무엇을 바꾸나",
+      "description": "XML 표준이 나와도 프로젝트가 어려운 이유와, XML을 자동으로 완성하는 AutoXML 엔진이 스키마 설계·비정형 문서 변환·유지보수에서 무엇을 바꾸는지 정리했습니다. 수동 개발과 자동 생성 방식의 비교표와 도입 검토 항목을 담았습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/issue-01.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-23T20:29:00+09:00",
+      "dateModified": "2026-12-23T20:29:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "AutoXML 기술",
+      "keywords": "XML 자동 생성, AutoXML 엔진, XML 개발 어려움, XML 표준 자동화, 레거시 문서 변환, 비정형 데이터 변환, 3K 데이터 엔진, XML 스키마",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/autoxml-automatic-xml-generation-engine.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "AutoXML"
+        },
+        {
+          "@type": "Thing",
+          "name": "XML 자동 생성"
+        },
+        {
+          "@type": "Thing",
+          "name": "문서 변환"
+        },
+        {
+          "@type": "Thing",
+          "name": "3K 데이터 엔진"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/autoxml-automatic-xml-generation-engine.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "XML 표준이 이미 있는데 AutoXML의 차이는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "XML은 W3C 표준이고 AutoXML은 그 XML 문서를 자동으로 완성하는 3K소프트의 기술입니다. 사람이 스키마와 문서를 수동으로 작성하던 부분을 자동화해 XML 도입의 난이도와 비용을 낮추는 것이 차이입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PDF나 스캔 문서도 XML로 변환되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3K소프트 aiCMS 소개서는 PDF(논문·진단서·스캔 문서), DOC, PPT, HTML, 이미지, 동영상, 텍스트를 AutoXML 기반으로 변환해 검색·분석·Q&A에 바로 연결한다고 설명합니다. 스캔 문서는 구성과 품질에 따라 결과가 달라질 수 있어 데모에서 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "변환된 문서도 원본과 똑같이 보이나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자료는 e-Book, e-Manual, e-Lecture Notes, e-Magazine 형태로 변환되어 별도 뷰어 없이 웹 브라우저에서 열람된다고 설명합니다. 화면 재현 수준은 문서 유형별로 확인이 필요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동 생성 비용은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대상 문서의 종류와 양, 연동 범위에 따라 달라집니다. 공개 페이지에서는 금액을 제시하지 않으며, 상담 신청 후 범위를 정리해 안내합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/autoxml-automatic-xml-generation-engine.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "수동 XML 개발은 왜 어렵고, AutoXML 자동 생성 엔진은 무엇을 바꾸나",
+          "item": "https://3ksoft.kr/blog/autoxml-automatic-xml-generation-engine.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>AutoXML 기술</p>
+        <h1 class="post-title">수동 XML 개발은 왜 어렵고, AutoXML 자동 생성 엔진은 무엇을 바꾸나</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-23">2026년 12월 23일</time>
+          <span>읽는 시간 약 6분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/issue-01.webp" alt="데이터 화면과 보안을 표현한 추상 이미지" width="1200" height="675" fetchpriority="high">
+        <figcaption>표준은 있어도 만들기 어려우면 확산되지 않습니다. 자동화는 그 마지막 장벽을 다룹니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>XML은 W3C 표준이지만, <b>스키마 설계와 문서 작성을 사람이 수동으로 하는 일</b>이 어렵고 비용이 많이 들어 확산이 더뎠습니다.</li>
+          <li>3K소프트 자료는 XML 창시자 Tim Bray의 “XML 언어를 발명하지 마십시오”라는 경고를 인용하며 이 어려움을 설명합니다.</li>
+          <li><b>AutoXML은 XML을 자동 완성</b>하고, PDF·레거시 문서를 3K 데이터 엔진으로 XML 디지털 문서로 변환·발행합니다.</li>
+          <li>자동 생성으로 검색·분석·Q&A·AI 서비스에 바로 연결되는 표준 콘텐츠를 만드는 것이 핵심입니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">표준 기술이 널리 퍼지지 못하는 이유는 대개 “표준이 없어서”가 아니라 <b>“표준대로 만드는 일이 너무 어려워서”</b>입니다. XML이 그랬습니다. 3K소프트는 XML을 자동으로 완성하는 AutoXML으로 이 장벽을 없애겠다고 설명합니다. 이 글은 수동 XML 개발이 왜 어려운지, AutoXML 자동 생성 엔진이 어느 지점을 바꾸는지를 정리합니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#manual-xml">XML 표준이 있는데도 왜 프로젝트가 어려울까요?</a></li>
+          <li><a href="#what-changes">AutoXML 자동 생성 엔진은 무엇을 대신하나요?</a></li>
+          <li><a href="#comparison">수동 XML 개발과 AutoXML 자동 생성은 무엇이 다른가요?</a></li>
+          <li><a href="#standard-effect">표준화가 되면 어떤 효과가 있나요?</a></li>
+          <li><a href="#check">자동 생성 도입 전에 무엇을 확인해야 하나요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="manual-xml">XML 표준이 있는데도 왜 프로젝트가 어려울까요?</h2>
+
+<p>3K소프트 공식 포스터는 “W3C에서 XML 기술이 발표된 후 많은 정부와 세계적인 기업들이 XML이 인터넷 시장의 대세를 이룰 것이라 전망하며 투자했지만, 수동 개발의 어려움으로 인해 주력한 개발이 난관에 부딪혔다”고 설명합니다. 표현은 다르지만 핵심은 같습니다. <b>XML은 표준이지만 사람 손으로 만들기에는 너무 번거롭다</b>는 것입니다.</p>
+<p>공식 자료가 인용하는 XML 창시자 Tim Bray의 글 제목은 “Don't Invent XML Languages( XML 언어를 발명하지 마십시오)”입니다. 자료는 이 글에서 XML 프로젝트가 어렵고 시간이 많이 걸리며 비용이 많이 들고, 원하는 결과를 얻지 못할 가능성이 매우 높다고 경고한다고 소개합니다.</p>
+<p>그래서 데이터 표준을 도입하려는 기관은 매번 같은 딜레마에 놓입니다. XML로 가면 검색·연동·표준이 좋아지지만, 스키마를 설계하고 문서 변환기를 만들고 유지보수할 인력과 기간이 필요합니다.</p>
+
+
+        <h2 id="what-changes">AutoXML 자동 생성 엔진은 무엇을 대신하나요?</h2>
+
+<p>3K소프트는 “AutoXML 기술은 XML을 자동 완성하여 HTML(5)과 XML의 문제를 해결하고, 인터넷 웹에서 XML을 누구나 자유롭게 사용할 수 있게 하였다”고 설명합니다. 수동 개발을 전제로 하던 XML을 <b>자동 생성</b>으로 바꾸는 것이 핵심입니다.</p>
+<p>aiCMS 소개서와 차세대 스마트 AI 대학 자료는 이 자동화가 문서 변환에서 어떻게 나타나는지 보여 줍니다. PDF·레거시 문서를 <b>3K 데이터 엔진</b>을 통해 XML 디지털 문서로 변환·발행하고, eBook·eTest·eManual·eCatalog·e강의자료 같은 콘텐츠를 자동화해 지원합니다. 사용자는 별도의 변환 프로그램을 쓰지 않고, 기존 자료를 올리거나 웹 폼에서 입력하는 방식으로 표준 문서를 만듭니다.</p>
+<ol class="steps"><li><b>원본 자료 수집</b><span>RDB, PDF, DOC, PPT, HTML, 이미지, 동영상, 텍스트 등 형식이 다른 기존 자료를 모읍니다.</span></li><li><b>자동 변환</b><span>3K 데이터 엔진이 AutoXML 기반으로 자료를 W3C 표준 XML 디지털 문서로 변환합니다.</span></li><li><b>콘텐츠화·통합 저장</b><span>e-Book, e-Manual, e-Lecture Notes, e-Magazine 형태로 PB급 대용량 저장소에 모읍니다.</span></li><li><b>검색·AI 연결</b><span>태그 구조로 검색·분석·Q&A·AI 아바타·맞춤형 챗봇에 바로 연결합니다.</span></li><li><b>보안·신뢰 적용</b><span>상황에 맞는 보안 등급을 적용하고 증명서·계약서는 블록체인으로 원본을 검증합니다.</span></li></ol>
+
+        <h2 id="comparison">수동 XML 개발과 AutoXML 자동 생성은 무엇이 다른가요?</h2>
+
+<div class="table-wrap">
+<table>
+<caption>수동 XML 개발과 AutoXML 자동 생성 방식 비교</caption>
+<thead><tr><th scope="col">항목</th><th scope="col">수동 XML 개발</th><th scope="col">AutoXML 자동 생성</th></tr></thead>
+<tbody>
+<tr><th scope="row">스키마 설계</th><td>사람이 문서 구조를 직접 설계</td><td>AutoXML 문서 구조를 자동 완성</td></tr>
+<tr><th scope="row">문서 생산</th><td>문서마다 변환기·프로그램 개발</td><td>기존 자료를 자동 변환, 웹 폼에서 즉시 생성</td></tr>
+<tr><th scope="row">비정형 자료</th><td>파일로 남고 구조화는 별도 작업</td><td>PDF·오피스·이미지까지 변환 대상</td></tr>
+<tr><th scope="row">유지보수</th><td>구조 변경 시 프로그램 수정</td><td>표준 문서 구조 위에서 수정 범위가 작음</td></tr>
+<tr><th scope="row">검색·AI</th><td>구조가 없어 별도 정제 필요</td><td>태그 구조로 검색·분석·Q&A 연결</td></tr>
+<tr><th scope="row">도입 난이도</th><td>개발 난이도·비용이 높음</td><td>자동 생성으로 진입 장벽 완화</td></tr>
+</tbody></table></div>
+<p class="table-note">3K소프트 공식 자료의 설명을 편의상 비교표로 정리한 것이며, 세부 기능은 제품 구성에 따라 다릅니다.</p>
+<p>특히 눈여겨볼 부분은 <b>표준 문서를 만들 때 개발 코드가 줄어든다</b>는 점입니다. 병원 시스템 자료는 기존 방식(AS-IS)의 “서비스 수정이 어렵고 구축·수정 비용이 많이 발생”과, AutoXML 기반 방식의 “서비스 수정이 쉽고 구축 및 수정 비용이 적게 발생”을 대조해 설명합니다.</p>
+
+
+        <h2 id="standard-effect">표준화가 되면 어떤 효과가 있나요?</h2>
+
+<p>3K소프트의 ‘표준의 중요성’ 자료는 표준을 사용할 때의 효과를 비용·통합·보안·교환 측면에서 설명합니다. 중복 투자가 줄고, 시스템 간 통합과 연동에 드는 비용이 감소하며, 보안 구축 비용과 문서 교환 비용도 줄어든다는 것입니다. 자료는 “표준이 나오면 비표준은 밀려난다”는 표현으로 표준화의 흐름을 강조합니다.</p>
+<p>이를 문서 자동화 관점에서 다시 쓰면 이렇게 됩니다.</p>
+<ul>
+<li><b>중복 투자 감소.</b> 화면용·데이터용·문서용으로 따로 만들던 구조를 표준 문서 하나로 모읍니다.</li>
+<li><b>연동 비용 감소.</b> 태그 구조가 같으므로 시스템 간 데이터 교환 규격을 매번 새로 만들지 않습니다.</li>
+<li><b>AI·빅데이터 연결.</b> 3K소프트 자료는 정형·비정형 데이터가 하나의 문서로 관리되면 AI·빅데이터·블록체인에 바로 적용하기 쉬워진다고 설명합니다.</li>
+<li><b>보안 적용의 일관성.</b> 문서 구조 위에서 태그 단위로 보안을 걸 수 있어, 보안을 나중에 덧붙이기가 쉽습니다.</li>
+</ul>
+<div class="callout callout--info"><b>표현에 주의할 점.</b> “비용이 제로”, “획기적으로 절감” 같은 표현은 3K소프트 자료의 주장입니다. 실제 절감 폭은 문서 종류, 기존 시스템, 변환 범위에 따라 달라지므로, 도입 검토에서는 대상 문서를 정해 파일럿으로 확인하는 것이 좋습니다.</div>
+
+        <h2 id="check">자동 생성 도입 전에 무엇을 확인해야 하나요?</h2>
+
+<div class="checklist"><h3>AutoXML 자동 생성 도입 체크리스트</h3><ul><li>변환 대상 문서의 형식과 양(PDF·오피스·스캔·RDB 등)을 정리했는가</li><li>기존 문서의 태그 구조(스키마)와 AutoXML 문서 구조의 매핑을 확인했는가</li><li>변환 후 검색·통계·AI Q&A에서 원하는 결과가 나오는지 데모로 확인했는가</li><li>변환 오류·누락을 점검하는 절차와 담당자를 정했는가</li><li>표준 문서 변환 후 원본 PDF와의 정합성을 검증할 계획이 있는가</li><li>향후 스키마 변경 시 수정·유지보수 체계를 확인했는가</li></ul></div>
+<p>자동 생성의 가치는 “빠르게 만든다”에만 있지 않습니다. 만든 문서가 표준 구조를 갖추게 되어 <b>검색·AI·보안을 나중에 붙이기 쉬워진다</b>는 데 있습니다. 문서 변환과 AI 서비스 연결을 한 흐름으로 보고 검토하는 것이 좋습니다.</p>
+
+
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="autoxml-core-technology-data-view-separation.html">AutoXML 원천기술이란? 데이터와 화면을 분리해 문서 하나에 담는 XML 표준 기술</a> · <a href="legacy-data-dx-to-ai-ready-xml.html">레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략</a> · <a href="ai-elibrary-public-university-adoption.html">대학·공공기관 AI eLibrary 도입 가이드: PDF·레거시 문서를 XML 디지털 콘텐츠로 바꾸는 방법</a></div>
+
+        <div class="post-cta">
+          <h2>기존 문서를 AutoXML 표준 문서로 바꾸는 데모를 요청해 보세요</h2>
+          <p>보유 중인 대표 문서 몇 가지를 알려 주시면 변환 결과와 검색·Q&A 시연을 함께 정리해 드립니다. 상담은 도입 상담 폼과 이메일로 접수합니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>XML 표준이 이미 있는데 AutoXML의 차이는 무엇인가요?</summary>
+          <div class="answer">XML은 W3C 표준이고 AutoXML은 그 XML 문서를 자동으로 완성하는 3K소프트의 기술입니다. 사람이 스키마와 문서를 수동으로 작성하던 부분을 자동화해 XML 도입의 난이도와 비용을 낮추는 것이 차이입니다.</div>
+        </details>
+        <details>
+          <summary>PDF나 스캔 문서도 XML로 변환되나요?</summary>
+          <div class="answer">3K소프트 aiCMS 소개서는 PDF(논문·진단서·스캔 문서), DOC, PPT, HTML, 이미지, 동영상, 텍스트를 AutoXML 기반으로 변환해 검색·분석·Q&A에 바로 연결한다고 설명합니다. 스캔 문서는 구성과 품질에 따라 결과가 달라질 수 있어 데모에서 확인해야 합니다.</div>
+        </details>
+        <details>
+          <summary>변환된 문서도 원본과 똑같이 보이나요?</summary>
+          <div class="answer">자료는 e-Book, e-Manual, e-Lecture Notes, e-Magazine 형태로 변환되어 별도 뷰어 없이 웹 브라우저에서 열람된다고 설명합니다. 화면 재현 수준은 문서 유형별로 확인이 필요합니다.</div>
+        </details>
+        <details>
+          <summary>자동 생성 비용은 어떻게 되나요?</summary>
+          <div class="answer">대상 문서의 종류와 양, 연동 범위에 따라 달라집니다. 공개 페이지에서는 금액을 제시하지 않으며, 상담 신청 후 범위를 정리해 안내합니다.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: 3K AutoXML 원천기술 설명 포스터(2page), 왜 AutoXML 기술이 Game Changer 기술인가? — 표준의 중요성, aiCMS 소개서(병원특화형), 차세대 스마트 AI 대학(22장), 차세대 병원 시스템.</li>
+          <li>Tim Bray의 “Don't Invent XML Languages”와 Jon Bosak의 발언은 3K소프트 공식 포스터에 소개된 인용입니다.</li>
+          <li>비용 절감·효과에 관한 표현은 3K소프트 자료의 주장이며, 실제 결과는 기관 환경과 문서 범위에 따라 달라집니다.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 23일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

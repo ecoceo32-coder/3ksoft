@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>랜섬웨어·DB 덤프·내부 유출, 문서 보안은 어디에 자물쇠를 걸어야 하나 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="랜섬웨어, DB 덤프 유출, 내부자 권한 오남용, 협력사 전달, 단말·세션 탈취 등 시나리오별로 문서 보안이 할 수 있는 일과 별도 보완이 필요한 영역을 표로 정리했습니다. 태그 단위 암호화와 열람 조건이 어느 지점에서 작동하는지 설명합니다.">
+<meta name="keywords" content="랜섬웨어 대응, 내부 유출 방지, DB 덤프 유출, 문서 암호화, 개인정보 유출 대응, 태그 단위 암호화, 문서 보안, 내부자 위협">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/ransomware-insider-leak-document-security-response.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="랜섬웨어·DB 덤프·내부 유출, 문서 보안은 어디에 자물쇠를 걸어야 하나">
+<meta property="og:description" content="랜섬웨어, DB 덤프 유출, 내부자 권한 오남용, 협력사 전달, 단말·세션 탈취 등 시나리오별로 문서 보안이 할 수 있는 일과 별도 보완이 필요한 영역을 표로 정리했습니다. 태그 단위 암호화와 열람 조건이 어느 지점에서 작동하는지 설명합니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/ransomware-insider-leak-document-security-response.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T20:34:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T20:34:00+09:00">
+<meta property="article:section" content="문서 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="랜섬웨어·DB 덤프·내부 유출, 문서 보안은 어디에 자물쇠를 걸어야 하나">
+<meta name="twitter:description" content="랜섬웨어, DB 덤프 유출, 내부자 권한 오남용, 협력사 전달, 단말·세션 탈취 등 시나리오별로 문서 보안이 할 수 있는 일과 별도 보완이 필요한 영역을 표로 정리했습니다. 태그 단위 암호화와 열람 조건이 어느 지점에서 작동하는지 설명합니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/ransomware-insider-leak-document-security-response.html#article",
+      "headline": "랜섬웨어·DB 덤프·내부 유출, 문서 보안은 어디에 자물쇠를 걸어야 하나",
+      "description": "랜섬웨어, DB 덤프 유출, 내부자 권한 오남용, 협력사 전달, 단말·세션 탈취 등 시나리오별로 문서 보안이 할 수 있는 일과 별도 보완이 필요한 영역을 표로 정리했습니다. 태그 단위 암호화와 열람 조건이 어느 지점에서 작동하는지 설명합니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/issue-04.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-23T20:34:00+09:00",
+      "dateModified": "2026-12-23T20:34:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "문서 보안",
+      "keywords": "랜섬웨어 대응, 내부 유출 방지, DB 덤프 유출, 문서 암호화, 개인정보 유출 대응, 태그 단위 암호화, 문서 보안, 내부자 위협",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/ransomware-insider-leak-document-security-response.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "랜섬웨어"
+        },
+        {
+          "@type": "Thing",
+          "name": "내부 유출"
+        },
+        {
+          "@type": "Thing",
+          "name": "문서 보안"
+        },
+        {
+          "@type": "Thing",
+          "name": "태그 단위 암호화"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/ransomware-insider-leak-document-security-response.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AutoXML Security가 랜섬웨어를 막아 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AutoXML 보안은 문서 안의 민감 태그를 암호화해 유출 시 원문 노출을 줄이는 통제입니다. 랜섬웨어 자체의 실행을 막거나 파일을 복구하는 백업·EDR 기능은 아닙니다. 다만 탈취된 문서의 민감 정보 노출을 줄이는 데 도움이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DB 덤프가 유출되면 모든 정보가 다 보이나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "태그 단위로 암호화된 항목은 암호문으로 남아 원문 확인이 어렵습니다. 평문으로 둔 항목은 보일 수 있으므로, 어떤 태그를 잠글지 먼저 정해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "내부 직원이 문서를 빼가면 막을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "열람 권한·등급별 키·지역·시간·열람횟수 조건으로 범위를 좁힐 수 있습니다. 다만 권한이 있는 사람이 정상적으로 열람하는 행동 자체를 막는 것은 아니므로 승인 절차·직무 분리·열람 기록 점검 같은 운영 통제가 함께 필요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "세션 탈취는 어떻게 막나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AutoXML 보안의 탐지·차단 범위가 아닙니다. 다중 인증(MFA), 세션 보호, 이상 로그인 탐지 등 별도 통제로 보완해야 합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/ransomware-insider-leak-document-security-response.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "랜섬웨어·DB 덤프·내부 유출, 문서 보안은 어디에 자물쇠를 걸어야 하나",
+          "item": "https://3ksoft.kr/blog/ransomware-insider-leak-document-security-response.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>문서 보안</p>
+        <h1 class="post-title">랜섬웨어·DB 덤프·내부 유출, 문서 보안은 어디에 자물쇠를 걸어야 하나</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-23">2026년 12월 23일</time>
+          <span>읽는 시간 약 6분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/issue-04.webp" alt="보안 위협과 자물쇠를 표현한 추상 이미지" width="1200" height="675" fetchpriority="high">
+        <figcaption>랜섬웨어는 데이터를 쓸 수 없게 만들고, 문서 보안은 유출돼도 읽지 못하게 만듭니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>랜섬웨어는 데이터를 <b>쓸 수 없게</b> 만드는 공격이고, 문서 보안은 유출돼도 <b>읽지 못하게</b> 만드는 통제입니다.</li>
+          <li>DB·저장소 덤프 유출과 문서 파일 유출에는 <b>태그 값 암호화</b>가 직접 작동합니다.</li>
+          <li>내부자 오남용은 <b>ACL·등급별 키·지역·시간·열람횟수</b> 조건으로 범위를 좁힙니다.</li>
+          <li>세션 탈취·단말 악성코드·전송 구간·PQC는 <b>별도 보완</b>이 필요한 영역입니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">보안 사고는 대개 한 가지 방식으로 오지 않습니다. 저장소가 통째로 유출되기도 하고, 권한 있는 내부자가 문서를 반출하기도 하며, 직원 계정이 탈취되기도 합니다. 이 글은 <b>공격 시나리오별로 문서 보안이 어디까지 책임지고 어디부터 다른 통제가 필요한지</b> 구분해 정리합니다. 과장된 “만능 방어” 대신 역할의 경계를 분명히 하는 데 초점을 둡니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#scenarios">위협 시나리오별로 무엇이 일어나나요?</a></li>
+          <li><a href="#ransomware">랜섬웨어에는 문서 보안이 어떻게 작동하나요?</a></li>
+          <li><a href="#leak">DB 덤프·내부 유출에는 태그 단위 암호화가 왜 유리한가요?</a></li>
+          <li><a href="#boundary">문서 보안이 막지 못하는 것은 무엇인가요?</a></li>
+          <li><a href="#priority">한정된 예산이라면 무엇부터 해야 하나요?</a></li>
+          <li><a href="#check">사고 대응 관점의 문서 보안 체크리스트</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="scenarios">위협 시나리오별로 무엇이 일어나나요?</h2>
+
+<p>먼저 공격의 목표를 구분하면 대응이 달라집니다. <b>가용성 침해</b>(랜섬웨어)는 데이터를 못 쓰게 만들고, <b>기밀성 침해</b>(유출)는 데이터를 읽게 만들고, <b>무결성 침해</b>(위변조)는 데이터를 믿지 못하게 만듭니다. 문서 보안은 이 중 기밀성과 무결성에 주로 작동합니다.</p>
+<div class="table-wrap">
+<table>
+<caption>위협 시나리오별 문서 보안의 역할과 보완 영역</caption>
+<thead><tr><th scope="col">시나리오</th><th scope="col">무엇이 위험한가</th><th scope="col">문서 보안(AutoXML)의 역할</th><th scope="col">함께 갖춰야 할 통제</th></tr></thead>
+<tbody>
+<tr><th scope="row">랜섬웨어·파일 암호화</th><td>문서·DB가 잠겨 업무 중단</td><td>암호문 상태의 태그 값이 유출·탈취돼도 원문 노출을 줄임</td><td>백업·복구, EDR, 네트워크 분리, 권한 최소화</td></tr>
+<tr><th scope="row">DB·저장소 덤프 유출</th><td>민감 정보가 대량으로 원문 노출</td><td>민감 태그 값이 암호문으로 저장되어 원문 확인을 어렵게 함</td><td>DB 접근 권한, 키 관리, 이상 접근 탐지</td></tr>
+<tr><th scope="row">문서 파일 유출·반출</th><td>계약서·진료기록 파일이 그대로 빠져나감</td><td>문서 안 민감 태그는 암호문으로 유지, 열람 조건 통제</td><td>파일 접근 통제, 전송 구간 TLS, 매체 통제</td></tr>
+<tr><th scope="row">내부자 권한 오남용</th><td>볼 권한이 있는 사람이 필요 이상 열람·반출</td><td>ACL·등급별 키·지역·시간·열람횟수로 범위 제한</td><td>직무 분리, 승인 절차, 열람 기록 점검</td></tr>
+<tr><th scope="row">외부 위탁·협력사 계정</th><td>계약 종료 후에도 접근 가능</td><td>등급별·조건부 열람으로 전달 범위 제한</td><td>계정 수명 관리, 계약 종료 시 권한 회수</td></tr>
+<tr><th scope="row">계정·세션 탈취</th><td>정상 계정으로 위장해 접근</td><td>탐지·차단 범위가 아님</td><td>MFA, 세션 보호, 이상 로그인 탐지</td></tr>
+<tr><th scope="row">단말 악성코드·키로깅</th><td>복호화된 화면·입력이 새어 나감</td><td>브라우저 복호화 이후는 단말 영역</td><td>EDR, 화면 보호, 악성코드 대응</td></tr>
+</tbody></table></div>
+<p class="table-note">AutoXML 보안 기술 포스터·공개 안내와 일반적인 보안 원칙을 바탕으로 정리한 것이며, 실제 보호 범위는 구성에 따라 달라집니다.</p>
+
+        <h2 id="ransomware">랜섬웨어에는 문서 보안이 어떻게 작동하나요?</h2>
+
+<p>랜섬웨어는 파일을 암호화해 못 쓰게 만든 뒤 금전을 요구하는 공격입니다. 문서 보안은 랜섬웨어 자체를 막는 백신이 아닙니다. 다만 <b>공격자가 내부 문서·저장소를 탈취하거나 유출하는 경우</b>, 민감 태그가 이미 암호문이라면 피해의 성격이 달라집니다.</p>
+<p>그래서 랜섬웨어 대응은 두 축을 함께 봐야 합니다. <b>복구 축</b>(백업·스냅샷·복구 훈련)과 <b>노출 축</b>(태그 단위 암호화·열람 조건·접근 권한)입니다. 3K소프트 공개 자료는 문서 안의 중요한 부분만 암호화하고 나머지 부분은 평문으로 두는 구조를 제시하므로, 업무에 필요한 항목은 유지하면서 개인정보·민감 항목을 잠그는 설계가 가능합니다.</p>
+
+
+        <h2 id="leak">DB 덤프·내부 유출에는 태그 단위 암호화가 왜 유리한가요?</h2>
+
+<p>저장소가 통째로 유출되는 상황을 가정해 봅시다. 문서 전체가 암호화돼 있으면 유출돼도 읽기는 어렵지만, 검색·통계·AI 활용까지 막히는 경우가 많습니다. 반대로 민감 태그만 암호화하면 <b>유출된 문서에서도 이름·주민등록번호·진단명은 암호문</b>이고, 통계·분류·일자 같은 항목은 원문으로 남습니다.</p>
+<p>AutoXML 보안 기술 포스터의 처리 흐름을 이 상황에 대입하면 이렇게 됩니다.</p>
+<ol class="steps"><li><b>Tag Value 식별</b><span>문서 안에서 잠글 항목(개인정보 등)과 평문으로 둘 항목을 정합니다.</span></li><li><b>Security Engine 암호화</b><span>태그 값만 암호화한 AutoXML 보안문서를 만듭니다. 문서 전체 암호화도 선택할 수 있습니다.</span></li><li><b>KMS 키 관리</b><span>문서 등급별 관리·OTP·문서 키 관리로 열쇠를 분리합니다.</span></li><li><b>열람 조건·키 전송</b><span>지역·시간·열람횟수 조건과 Key 전송으로 허용된 사람만 풀 수 있게 합니다.</span></li><li><b>블록체인 신뢰</b><span>Meta Blockchain으로 문서·키 이력의 신뢰를 뒷받침합니다.</span></li></ol>
+<p>내부 유출은 “권한이 있는 사람”이 일으킨다는 점이 까다롭습니다. 여기서는 <b>열람 조건</b>이 역할을 합니다. 같은 문서라도 특정 기간·횟수만 열람하게 하거나, 등급별로 키를 나누면 한 사람이 가진 열쇠로 모든 문서를 풀 수 없게 됩니다. 이 내용은 <a href="document-access-control-time-region-count.html">문서 열람 조건 제어 가이드</a>에서 자세히 다뤘습니다.</p>
+
+
+        <h2 id="boundary">문서 보안이 막지 못하는 것은 무엇인가요?</h2>
+
+<p>정직하게 짚어야 할 경계가 있습니다.</p>
+<ul>
+<li><b>계정·세션 탈취</b> — 정상 계정으로 로그인해 정상 권한으로 열람하면, 문서 보안은 그 사람이 맞는지 판단하지 못합니다. MFA와 이상 로그인 탐지가 필요합니다.</li>
+<li><b>단말 악성코드·화면 캡처</b> — 브라우저에서 복호화한 뒤의 화면·입력은 단말 영역입니다. EDR과 화면 보호가 필요합니다.</li>
+<li><b>전송 구간</b> — 네트워크 구간 암호화(TLS)는 별도 계층입니다.</li>
+<li><b>양자컴퓨터 대비(PQC)</b> — AutoXML의 양자내성암호 적용 여부는 공개 자료로 확인되지 않았습니다. 도입 검토 시 별도로 확인해야 합니다.</li>
+<li><b>보안문서 밖의 로그·임시 파일·백업</b> — AutoXML 보안문서로 처리되지 않은 파일은 보호 범위 밖입니다.</li>
+</ul>
+<div class="callout"><b>핵심 문장.</b> 랜섬웨어 대응은 “복구할 수 있는가”이고, 문서 보안은 “유출돼도 읽을 수 없는가”입니다. 두 질문은 서로를 대체하지 않습니다.</div>
+
+        <h2 id="priority">한정된 예산이라면 무엇부터 해야 하나요?</h2>
+
+<p>모든 문서를 한 번에 보호할 수는 없습니다. 우선순위를 정하는 기준은 <b>한 번에 많이, 민감하게, 오래 남는 정보인가</b>입니다. 예를 들어 환자 식별 정보가 담긴 진료·검사 기록, 계약서·단가표, 인사·평가 문서, 위탁 사업 자료가 우선입니다.</p>
+<p>그다음으로 <b>어디로 나가는가</b>를 봅니다. 외부 위탁·협력사에 전달하는 문서는 열람 조건(지역·시간·열람횟수)을 먼저 적용하고, 내부에서만 쓰는 문서는 등급별 키와 ACL로 범위를 제한합니다. 마지막으로 자주 검색·통계에 쓰는 항목은 평문으로 남겨 업무를 막지 않습니다. 이 세 단계만으로도 유출 시 노출되는 정보의 크기가 크게 달라집니다.</p>
+
+
+        <h2 id="check">사고 대응 관점의 문서 보안 체크리스트</h2>
+
+<div class="checklist"><h3>유출·랜섬웨어 대응 문서 보안 체크리스트</h3><ul><li>보호 대상 문서와 태그 값을 식별해 우선순위를 정했는가</li><li>문서 전체 암호화가 필요한 문서와 태그 단위로 충분한 문서를 나눴는가</li><li>문서 등급별 키 관리와 열람 조건(지역·시간·횟수)을 정했는가</li><li>퇴직·위탁 종료 시 권한 회수 절차가 있는가</li><li>백업·복구 훈련과 문서 보안을 함께 운영하고 있는가</li><li>세션·단말·전송 구간 등 별도 보완 영역의 계획이 있는가</li><li>사고 시 어떤 문서가 어떻게 암호화돼 있었는지 기록·확인할 수 있는가</li></ul></div>
+<p>보안은 한 제품으로 끝나지 않습니다. 문서 보안이 맡는 범위를 분명히 하고, 나머지 영역은 기존 보안 체계와 함께 메우는 것이 안전합니다.</p>
+
+
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="autoxml-tag-value-encryption-security-engine.html">AutoXML 보안 기술 개요: 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식</a> · <a href="ai-era-data-leak-prevention-sovereign-ai.html">AI 시대 기업 데이터 유출 방지: LLM 클라우드 의존을 줄이는 문서 표준화와 Sovereign AI</a> · <a href="autoxml-legacy-addon-security-guide.html">기존 시스템 교체 없이 XML 보안 적용하는 법: 레거시 Add-on 연동과 DB 유출 방어 가이드</a></div>
+
+        <div class="post-cta">
+          <h2>우리 기관의 유출 시나리오에 맞는 문서 보호 범위를 정리해 드립니다</h2>
+          <p>우려되는 시나리오와 문서 종류를 알려 주시면 태그 단위 암호화 적용 범위, 열람 조건, 별도 보완 영역을 함께 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>AutoXML Security가 랜섬웨어를 막아 주나요?</summary>
+          <div class="answer">AutoXML 보안은 문서 안의 민감 태그를 암호화해 유출 시 원문 노출을 줄이는 통제입니다. 랜섬웨어 자체의 실행을 막거나 파일을 복구하는 백업·EDR 기능은 아닙니다. 다만 탈취된 문서의 민감 정보 노출을 줄이는 데 도움이 됩니다.</div>
+        </details>
+        <details>
+          <summary>DB 덤프가 유출되면 모든 정보가 다 보이나요?</summary>
+          <div class="answer">태그 단위로 암호화된 항목은 암호문으로 남아 원문 확인이 어렵습니다. 평문으로 둔 항목은 보일 수 있으므로, 어떤 태그를 잠글지 먼저 정해야 합니다.</div>
+        </details>
+        <details>
+          <summary>내부 직원이 문서를 빼가면 막을 수 있나요?</summary>
+          <div class="answer">열람 권한·등급별 키·지역·시간·열람횟수 조건으로 범위를 좁힐 수 있습니다. 다만 권한이 있는 사람이 정상적으로 열람하는 행동 자체를 막는 것은 아니므로 승인 절차·직무 분리·열람 기록 점검 같은 운영 통제가 함께 필요합니다.</div>
+        </details>
+        <details>
+          <summary>세션 탈취는 어떻게 막나요?</summary>
+          <div class="answer">AutoXML 보안의 탐지·차단 범위가 아닙니다. 다중 인증(MFA), 세션 보호, 이상 로그인 탐지 등 별도 통제로 보완해야 합니다.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: AutoXML 보안 기술 포스터(개인정보 보안), AutoXML Security 공개 안내의 작동 방식·5단계 보안, aiCMS 소개서의 보안·블록체인 설명.</li>
+          <li>위협별 역할과 한계는 공개 자료와 일반적인 보안 원칙을 바탕으로 정리한 것이며, 실제 보호 범위는 구성과 환경에 따라 달라집니다.</li>
+          <li>AutoXML의 공인 인증·PQC 적용 여부는 공개 자료로 확인되지 않았으므로 상담에서 최신 기술 자료를 요청해 주세요.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 23일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

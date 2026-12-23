@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보보호·ISMS-P 관점의 문서 보안 체크포인트: 민감정보 암호화와 접근 통제 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="개인정보보호와 ISMS-P 대응 관점에서 문서 보안이 확인해야 할 항목을 민감정보 식별, 태그 단위 암호화, 접근 통제, 위탁 관리, 열람 기록, 파기 절차 순으로 정리했습니다. AutoXML Security·aiCMS와 연결해 점검표로 담았습니다.">
+<meta name="keywords" content="개인정보보호, ISMS-P, 문서 보안 체크리스트, 민감정보 암호화, 접근 통제, 위탁 관리, 개인정보 처리방침, 내부 관리계획, 문서 파기">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/privacy-isms-p-document-security-checklist.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="개인정보보호·ISMS-P 관점의 문서 보안 체크포인트: 민감정보 암호화와 접근 통제">
+<meta property="og:description" content="개인정보보호와 ISMS-P 대응 관점에서 문서 보안이 확인해야 할 항목을 민감정보 식별, 태그 단위 암호화, 접근 통제, 위탁 관리, 열람 기록, 파기 절차 순으로 정리했습니다. AutoXML Security·aiCMS와 연결해 점검표로 담았습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/privacy-isms-p-document-security-checklist.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T20:31:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T20:31:00+09:00">
+<meta property="article:section" content="문서 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="개인정보보호·ISMS-P 관점의 문서 보안 체크포인트: 민감정보 암호화와 접근 통제">
+<meta name="twitter:description" content="개인정보보호와 ISMS-P 대응 관점에서 문서 보안이 확인해야 할 항목을 민감정보 식별, 태그 단위 암호화, 접근 통제, 위탁 관리, 열람 기록, 파기 절차 순으로 정리했습니다. AutoXML Security·aiCMS와 연결해 점검표로 담았습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/privacy-isms-p-document-security-checklist.html#article",
+      "headline": "개인정보보호·ISMS-P 관점의 문서 보안 체크포인트: 민감정보 암호화와 접근 통제",
+      "description": "개인정보보호와 ISMS-P 대응 관점에서 문서 보안이 확인해야 할 항목을 민감정보 식별, 태그 단위 암호화, 접근 통제, 위탁 관리, 열람 기록, 파기 절차 순으로 정리했습니다. AutoXML Security·aiCMS와 연결해 점검표로 담았습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/five-layers.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-23T20:31:00+09:00",
+      "dateModified": "2026-12-23T20:31:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "문서 보안",
+      "keywords": "개인정보보호, ISMS-P, 문서 보안 체크리스트, 민감정보 암호화, 접근 통제, 위탁 관리, 개인정보 처리방침, 내부 관리계획, 문서 파기",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/privacy-isms-p-document-security-checklist.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "개인정보보호"
+        },
+        {
+          "@type": "Thing",
+          "name": "ISMS-P"
+        },
+        {
+          "@type": "Thing",
+          "name": "문서 보안"
+        },
+        {
+          "@type": "Thing",
+          "name": "접근 통제"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/privacy-isms-p-document-security-checklist.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AutoXML Security는 ISMS-P 인증을 받은 제품인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 페이지에서 인증 보유 여부를 확인할 수 없습니다. 도입 검토 시 상담에서 최신 인증 현황과 평가 관련 자료를 요청해 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "개인정보를 태그 단위로 암호화하면 검색이 안 되지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "민감 태그만 잠그고 나머지 태그는 평문으로 두므로, 통계·분류·일자 같은 항목은 그대로 검색·분석에 쓸 수 있습니다. 검색이 필요한 항목이 민감 정보라면 별도 설계가 필요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "열람 기록은 어떻게 남나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 자료에는 열람 조건(지역·시간·열람횟수), Key 전송, Meta Blockchain이 제시되어 있습니다. 구체적으로 어떤 항목이 어디에 기록되는지는 상담에서 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "문서 파기는 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "문서 보안 기능에 더해 기관의 보유 기간·파기 절차가 필요합니다. KMS의 문서 키 관리와 연결해 문서와 키를 함께 폐기하고 기록을 남기는 방식을 검토해 주세요."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/privacy-isms-p-document-security-checklist.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "개인정보보호·ISMS-P 관점의 문서 보안 체크포인트: 민감정보 암호화와 접근 통제",
+          "item": "https://3ksoft.kr/blog/privacy-isms-p-document-security-checklist.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>문서 보안</p>
+        <h1 class="post-title">개인정보보호·ISMS-P 관점의 문서 보안 체크포인트: 민감정보 암호화와 접근 통제</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-23">2026년 12월 23일</time>
+          <span>읽는 시간 약 6분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/five-layers.webp" alt="층별로 쌓인 보안 계층을 표현한 이미지" width="1200" height="675" fetchpriority="high">
+        <figcaption>인증·규정 대응은 문서로 남는 통제 체계를 확인하는 일에서 출발합니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>개인정보·ISMS-P 대응의 핵심은 <b>무엇이 민감정보인지 식별</b>하고, <b>암호화·접근 통제·기록·파기</b>를 문서로 남기는 것입니다.</li>
+          <li>AutoXML Security는 <b>태그 단위 선택 암호화</b>로 민감 항목만 잠그고, <b>PKI·ACL</b>로 접근을 통제합니다.</li>
+          <li>aiCMS는 <b>사용자 유형별 보안 등급</b>과 <b>블록체인 원본 검증</b>을 제공합니다.</li>
+          <li>공인 인증 보유 여부·PQC 적용 여부는 공개 자료로 확인되지 않으므로 상담에서 확인해야 합니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">개인정보보호와 ISMS-P 심사에서 자주 지적되는 부분은 “암호화를 했는가”보다 <b>“어떤 정보를, 어디까지, 누가 볼 수 있게, 어떻게 기록하고 파기했는가”</b>입니다. 이 글은 문서 보안을 그 기준에 맞춰 점검할 수 있도록 항목별 체크포인트를 정리합니다. 특정 법령 조항의 해설이 아니라, 담당자가 자사 문서·시스템을 점검하기 위한 실무 가이드입니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#frame">개인정보·ISMS-P 관점에서 문서 보안은 무엇을 확인하나요?</a></li>
+          <li><a href="#identify">어떤 문서의 어떤 항목을 민감정보로 볼 것인가요?</a></li>
+          <li><a href="#controls">암호화·접근 통제·기록은 어떻게 연결하나요?</a></li>
+          <li><a href="#vendor">위탁·협력사와 파기는 어떻게 관리하나요?</a></li>
+          <li><a href="#documenting">암호화 대상 기준은 어떻게 문서화하나요?</a></li>
+          <li><a href="#check">문서 보안 점검 체크리스트</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="frame">개인정보·ISMS-P 관점에서 문서 보안은 무엇을 확인하나요?</h2>
+
+<p>심사·점검에서 요구되는 내용은 대체로 다섯 영역으로 나눌 수 있습니다. <b>① 식별</b>(어떤 개인정보가 어디에 있는가), <b>② 암호화</b>(민감정보를 안전하게 보관·전송하는가), <b>③ 접근 통제</b>(권한 있는 사람만 볼 수 있는가), <b>④ 기록·관리</b>(누가 언제 열람했는지 확인할 수 있는가), <b>⑤ 파기</b>(보유 기간이 끝나면 안전하게 지우는가)입니다.</p>
+<p>문서 보안 솔루션은 이 중 ②③에 직접 작동하고, ①④⑤는 운영 절차와 함께 맞물립니다. 그래서 제품 기능만 보지 말고 <b>운영 절차까지 문서로 남기는지</b>를 함께 확인해야 합니다.</p>
+<div class="table-wrap">
+<table>
+<caption>개인정보 보호 점검 영역과 문서 보안의 연결</caption>
+<thead><tr><th scope="col">점검 영역</th><th scope="col">확인 질문</th><th scope="col">AutoXML·aiCMS 관련 기능</th><th scope="col">함께 남길 증빙</th></tr></thead>
+<tbody>
+<tr><th scope="row">식별</th><td>개인정보가 어떤 문서·태그에 있는가</td><td>aiCMS DX 변환 시 문서 구조(태그) 확인</td><td>개인정보 처리 흐름도, 문서 목록</td></tr>
+<tr><th scope="row">암호화</th><td>민감정보가 저장·유출 시 보호되는가</td><td>AutoXML Tag Value 암호화, 문서 전체 암호화</td><td>암호화 대상·방식 기준서</td></tr>
+<tr><th scope="row">접근 통제</th><td>누가 어떤 문서를 볼 수 있는가</td><td>PKI 인증, ACL 사용자 분류, 등급별 키, 지역·시간·열람횟수</td><td>권한 부여·변경·회수 대장</td></tr>
+<tr><th scope="row">기록·관리</th><td>열람 이력을 확인할 수 있는가</td><td>열람 조건·Key 전송·Meta Blockchain, aiCMS 보안 등급</td><td>열람 기록 점검 결과</td></tr>
+<tr><th scope="row">파기</th><td>보유 기간 종료 후 문서와 키를 어떻게 지우는가</td><td>KMS 문서 키 관리와 운영 절차 연계 필요</td><td>파기 대장, 키 폐기 기록</td></tr>
+</tbody></table></div>
+<p class="table-note">공개 자료 기준의 기능을 일반적인 개인정보 보호 점검 영역에 맞춰 정리한 것이며, 법령·인증 기준의 세부 요건은 기관의 내부 기준과 전문가 검토를 따르세요.</p>
+
+        <h2 id="identify">어떤 문서의 어떤 항목을 민감정보로 볼 것인가요?</h2>
+
+<p>출발점은 식별입니다. 대표적인 민감 항목은 주민등록번호, 연락처, 주소, 진단명·처방·검사 결과, 계약 금액·조건, 인사 평가, 고객 상담 내용 등입니다. 3K소프트 공식 자료도 “개인정보 같은 민감한 정보”를 태그 단위 암호화의 대표 예로 듭니다.</p>
+<p>식별을 문서 단위로만 하면 “이 문서는 민감”으로 끝나지만, <b>태그 단위</b>로 하면 “이 문서에서 이름·주민등록번호·진단명은 잠그고, 진료과·검사항목·통계코드는 연다”는 식으로 구체화됩니다. 이 구분이 이후 검색·분석·AI 활용 가능성을 결정합니다.</p>
+
+
+        <h2 id="controls">암호화·접근 통제·기록은 어떻게 연결하나요?</h2>
+
+<p>AutoXML Security 공개 안내의 5단계 보안은 <b>PKI 인증 기반 보안 → 애플리케이션 기반 암호 보안 → 인증 서버에 따른 사용자 인증 옵션 → ACL 사용자 분류 제한 → AutoXML 문서 기반 보안</b> 순으로 제시됩니다. 개인정보 관점에서는 마지막 두 단계가 특히 중요합니다. ACL로 사용자 분류를 제한하고, AutoXML 문서 안에서는 태그 값만 골라 암호화합니다.</p>
+<p>여기에 AutoXML 보안 기술 포스터의 <b>지역·시간·열람횟수</b> 조건과 <b>KMS(문서 등급별 관리·OTP·문서 키 관리)</b>를 더하면 “누가·어디서·언제·몇 번”까지 통제 범위가 넓어집니다. 의료·병원 환경에서는 aiCMS의 <b>사용자 유형별 보안 등급</b>(의사·간호사·직원·의료기사·환자·보호자)과 <b>개인용·공유용 DB 분리</b>가 같은 역할을 합니다.</p>
+<div class="callout"><b>확인할 점.</b> AutoXML Security의 공인 인증(CC인증·ISMS 등) 보유 여부와 양자내성암호(PQC) 적용 여부는 공개 페이지에서 확인되지 않습니다. 인증·평가 대응이 필요하면 상담에서 최신 인증 현황과 기술 자료를 요청해 주세요.</div>
+
+        <h2 id="vendor">위탁·협력사와 파기는 어떻게 관리하나요?</h2>
+
+<p>개인정보 업무를 외부에 위탁하면 수탁사 관리가 점검 대상이 됩니다. 문서 보안에서는 다음을 확인합니다.</p>
+<ul>
+<li><b>전달 범위 최소화</b> — 위탁 업무에 필요한 문서·태그만 제공하고, 나머지는 암호문으로 둡니다.</li>
+<li><b>열람 조건</b> — 지역·시간·열람횟수 조건으로 계약 기간 동안만 열람하게 합니다.</li>
+<li><b>계정 수명</b> — 계약 종료·담당자 변경 시 권한을 회수합니다.</li>
+<li><b>기록</b> — 위탁사가 어떤 문서를 열람했는지 확인할 수 있어야 합니다.</li>
+</ul>
+<p>파기는 문서와 키를 함께 봐야 합니다. 문서만 지우고 열쇠가 남거나, 키를 폐기하지 않은 채 백업이 남으면 파기로 보기 어렵습니다. KMS의 문서 키 관리 기능과 기관의 보유 기간·파기 절차를 연결해 “언제 무엇을 어떻게 지웠는지” 기록을 남기는 것이 안전합니다.</p>
+
+
+        <h2 id="documenting">암호화 대상 기준은 어떻게 문서화하나요?</h2>
+
+<p>점검에서 자주 생기는 문제는 “해야 한다”는 원칙만 있고 “무엇을 어떻게”가 문서에 없다는 점입니다. 기준서에는 다음을 적어 두면 좋습니다.</p>
+<ul>
+<li><b>대상 항목</b> — 주민등록번호, 연락처, 진단명, 계약 금액, 평가 등 문서별 민감 태그 목록</li>
+<li><b>보호 방법</b> — 태그 단위 암호화, 문서 전체 암호화, 열람 조건(지역·시간·횟수) 중 무엇을 적용했는지</li>
+<li><b>권한 기준</b> — 사용자 분류(내부·외부·위탁)와 문서 등급별 허용 범위</li>
+<li><b>기록</b> — 열람·변경·회수 이력과 정기 점검 주기</li>
+<li><b>파기</b> — 보유 기간, 문서와 키의 폐기 방법, 파기 기록</li>
+</ul>
+<p>AutoXML Security의 태그 단위 암호화·ACL·열람 조건과 aiCMS의 사용자 유형별 보안 등급을 이 기준서에 연결하면, 제품 설정과 내부 규정을 같은 말로 정리할 수 있습니다.</p>
+
+
+        <h2 id="check">문서 보안 점검 체크리스트</h2>
+
+<div class="checklist"><h3>개인정보·ISMS-P 관점 문서 보안 체크포인트</h3><ul><li>개인정보가 담긴 문서 목록과 문서별 민감 태그를 식별했는가</li><li>문서 등급과 사용자 분류(내부·외부·위탁)를 정했는가</li><li>민감 태그에 태그 단위 암호화를 적용했는가</li><li>접근 권한 부여·변경·회수 절차와 대장이 있는가</li><li>열람 기록을 확인·점검할 수 있는가</li><li>위탁사에 제공하는 문서의 범위와 열람 조건을 정했는가</li><li>보유 기간 종료 시 문서와 키의 파기 절차가 있는가</li><li>공인 인증·암호 알고리즘·PQC 등 기술 자료를 확보했는가</li></ul></div>
+<p>인증 대응은 결국 “한 문서의 민감 정보를 어떻게 잠그고, 누가 열고, 어떻게 기록하고, 어떻게 지우는가”를 설명할 수 있는지의 문제입니다. 그 설명을 제품 기능으로 뒷받침하는지가 도입 검토의 기준이 됩니다.</p>
+
+
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="document-access-control-time-region-count.html">문서 열람 조건 제어: 지역·시간·열람횟수와 등급별 키 관리 설계 가이드</a> · <a href="autoxml-tag-value-encryption-security-engine.html">AutoXML 보안 기술 개요: 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식</a> · <a href="medical-records-certificate-integrity-blockchain.html">의무기록·진단서 위변조 방지: 병원 증명서 원본 검증과 블록체인·보안문서 설계</a></div>
+
+        <div class="post-cta">
+          <h2>개인정보·인증 대응 관점에서 문서 보안 범위를 점검해 드립니다</h2>
+          <p>개인정보가 담긴 문서 종류와 현재 통제 방식을 알려 주시면 태그 단위 암호화, 접근 통제, 기록·파기 연계 방안을 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>AutoXML Security는 ISMS-P 인증을 받은 제품인가요?</summary>
+          <div class="answer">공개 페이지에서 인증 보유 여부를 확인할 수 없습니다. 도입 검토 시 상담에서 최신 인증 현황과 평가 관련 자료를 요청해 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>개인정보를 태그 단위로 암호화하면 검색이 안 되지 않나요?</summary>
+          <div class="answer">민감 태그만 잠그고 나머지 태그는 평문으로 두므로, 통계·분류·일자 같은 항목은 그대로 검색·분석에 쓸 수 있습니다. 검색이 필요한 항목이 민감 정보라면 별도 설계가 필요합니다.</div>
+        </details>
+        <details>
+          <summary>열람 기록은 어떻게 남나요?</summary>
+          <div class="answer">공개 자료에는 열람 조건(지역·시간·열람횟수), Key 전송, Meta Blockchain이 제시되어 있습니다. 구체적으로 어떤 항목이 어디에 기록되는지는 상담에서 확인해야 합니다.</div>
+        </details>
+        <details>
+          <summary>문서 파기는 어떻게 하나요?</summary>
+          <div class="answer">문서 보안 기능에 더해 기관의 보유 기간·파기 절차가 필요합니다. KMS의 문서 키 관리와 연결해 문서와 키를 함께 폐기하고 기록을 남기는 방식을 검토해 주세요.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: AutoXML 보안 기술 포스터, AutoXML Security 공개 안내(5단계 보안·ACL·PKI), aiCMS 소개서(보안 등급·블록체인 원본 검증).</li>
+          <li>개인정보 보호·ISMS-P 점검 영역은 일반적인 실무 관점에서 정리한 것이며, 법령·인증 기준의 구체적 요건은 기관 내부 기준과 전문가 검토를 따르세요.</li>
+          <li>공인 인증 보유 여부·PQC 적용 여부는 공개 자료로 확인되지 않았습니다. 상담에서 최신 기술 자료를 요청해 주세요.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 23일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

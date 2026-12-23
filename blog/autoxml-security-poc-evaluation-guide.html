@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoXML Security POC·도입 검토 가이드: 데모 전에 정해야 할 평가 항목과 질문 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="AutoXML Security 도입 검토를 위해 POC 범위 설정, 검증 시나리오(태그 암호화·열람 조건·권한·키 전송·변환), 평가 항목표, 공급사에 물어볼 질문 목록, 단계별 일정 예시를 정리했습니다.">
+<meta name="keywords" content="AutoXML Security POC, 문서 보안 도입 검토, 보안 솔루션 평가, 태그 단위 암호화 검증, 문서 보안 체크리스트, 도입 질문, 키 관리, 라이브 데모">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/autoxml-security-poc-evaluation-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="AutoXML Security POC·도입 검토 가이드: 데모 전에 정해야 할 평가 항목과 질문">
+<meta property="og:description" content="AutoXML Security 도입 검토를 위해 POC 범위 설정, 검증 시나리오(태그 암호화·열람 조건·권한·키 전송·변환), 평가 항목표, 공급사에 물어볼 질문 목록, 단계별 일정 예시를 정리했습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/autoxml-security-poc-evaluation-guide.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T20:25:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T20:25:00+09:00">
+<meta property="article:section" content="대학·공공 도입">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AutoXML Security POC·도입 검토 가이드: 데모 전에 정해야 할 평가 항목과 질문">
+<meta name="twitter:description" content="AutoXML Security 도입 검토를 위해 POC 범위 설정, 검증 시나리오(태그 암호화·열람 조건·권한·키 전송·변환), 평가 항목표, 공급사에 물어볼 질문 목록, 단계별 일정 예시를 정리했습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/autoxml-security-poc-evaluation-guide.html#article",
+      "headline": "AutoXML Security POC·도입 검토 가이드: 데모 전에 정해야 할 평가 항목과 질문",
+      "description": "AutoXML Security 도입 검토를 위해 POC 범위 설정, 검증 시나리오(태그 암호화·열람 조건·권한·키 전송·변환), 평가 항목표, 공급사에 물어볼 질문 목록, 단계별 일정 예시를 정리했습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/contact-consult.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-23T20:25:00+09:00",
+      "dateModified": "2026-12-23T20:25:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "대학·공공 도입",
+      "keywords": "AutoXML Security POC, 문서 보안 도입 검토, 보안 솔루션 평가, 태그 단위 암호화 검증, 문서 보안 체크리스트, 도입 질문, 키 관리, 라이브 데모",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/autoxml-security-poc-evaluation-guide.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "AutoXML Security"
+        },
+        {
+          "@type": "Thing",
+          "name": "POC"
+        },
+        {
+          "@type": "Thing",
+          "name": "문서 보안 평가"
+        },
+        {
+          "@type": "Thing",
+          "name": "도입 검토"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/autoxml-security-poc-evaluation-guide.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "POC는 무료로 할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "POC·라이브 데모 제공 범위와 조건은 공개 자료에 안내되어 있지 않습니다. 도입 상담에서 POC 일정·환경·비용 조건을 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "태그 단위 암호화와 문서 전체 암호화 중 무엇을 선택해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "검색·통계·연동을 유지해야 하면 태그 단위 선택 암호화가, 문서 전체의 비밀 유지가 필요하면 전체 암호화가 적합합니다. 공식 포스터는 두 가지를 모두 제시합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공인 인증이 없으면 도입할 수 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기관의 내부 기준에 따라 다릅니다. AutoXML Security의 공인 인증 보유 여부는 공개 페이지에서 확인되지 않으므로, 인증이 필수 요건이라면 상담에서 최신 현황과 평가·시험 자료를 요청해 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PQC(양자내성암호)는 지원하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 자료로는 확인되지 않았습니다. 앞으로의 위협 대비가 필요하면 적용 여부와 로드맵을 상담에서 질문 목록으로 확인해 주세요."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/autoxml-security-poc-evaluation-guide.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AutoXML Security POC·도입 검토 가이드: 데모 전에 정해야 할 평가 항목과 질문",
+          "item": "https://3ksoft.kr/blog/autoxml-security-poc-evaluation-guide.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>대학·공공 도입</p>
+        <h1 class="post-title">AutoXML Security POC·도입 검토 가이드: 데모 전에 정해야 할 평가 항목과 질문</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-23">2026년 12월 23일</time>
+          <span>읽는 시간 약 6분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/contact-consult.webp" alt="도입 상담과 문서 보안 검토를 표현한 이미지" width="1200" height="675" fetchpriority="high">
+        <figcaption>POC는 ‘기능이 있다’가 아니라 ‘우리 문서에서 작동한다’를 확인하는 시간이어야 합니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>좋은 POC는 <b>대표 문서 1~3종과 잠글 태그 3종</b>을 정하는 데서 시작합니다.</li>
+          <li>검증 시나리오는 <b>문서 변환·웹 폼 생성·태그 암호화·열람 조건·권한·키 전송</b>으로 구성합니다.</li>
+          <li>평가 항목은 <b>기능·보안·호환성·운영·유지보수</b>로 나누고, 통과 기준을 미리 정합니다.</li>
+          <li>알고리즘·키 관리·PQC·세션·성능·라이선스는 <b>반드시 문서로</b> 받아 확인합니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">보안 솔루션은 화면으로 보면 다 비슷해 보입니다. 차이는 <b>“우리 문서의 이 태그가 정말 잠기는가, 그 키를 누가 관리하는가”</b>에서 드러납니다. 이 글은 AutoXML Security 도입 검토를 앞둔 담당자가 POC(개념 검증) 전에 정해야 할 평가 항목과 공급사에 물어볼 질문을 정리합니다. 공식 자료에서 확인되는 기능을 기준으로 하되, 확인되지 않은 것은 질문으로 남겨 둡니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#scope">POC에서 무엇을 검증해야 하나요?</a></li>
+          <li><a href="#scenarios">검증 시나리오는 어떻게 구성하나요?</a></li>
+          <li><a href="#questions">공급사에 무엇을 물어봐야 하나요?</a></li>
+          <li><a href="#criteria">평가 항목과 가중치는 어떻게 정하나요?</a></li>
+          <li><a href="#report">POC 결과 보고서에는 무엇을 담나요?</a></li>
+          <li><a href="#check">일정은 어떻게 잡나요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="scope">POC에서 무엇을 검증해야 하나요?</h2>
+
+<p>POC의 목표는 “제품 소개를 듣는다”가 아니라 <b>우리 문서로 시나리오를 재현한다</b>는 것입니다. 먼저 세 가지를 정합니다.</p>
+<ol class="steps"><li><b>대표 문서 선정</b><span>보호하려는 문서 1~3종(예: 진료기록 요약, 계약서, 증명서)을 고릅니다.</span></li><li><b>잠글 태그 선정</b><span>문서에서 꼭 잠가야 할 항목 3종(예: 이름·주민등록번호·진단명)을 고릅니다.</span></li><li><b>연동 지점 선정</b><span>문서가 만들어지는 지점(기존 PDF 변환, 웹 폼, DB 연동) 하나를 고릅니다.</span></li><li><b>통과 기준 합의</b><span>시나리오별로 어떤 결과가 나오면 통과로 볼지 미리 적습니다.</span></li></ol>
+<p>이 네 가지가 POC 문서 한 장에 적히면, 데모가 길어지거나 주제가 흐르는 일을 막을 수 있습니다.</p>
+
+
+        <h2 id="scenarios">검증 시나리오는 어떻게 구성하나요?</h2>
+
+<p>3K소프트 공식 자료에서 확인되는 기능을 기준으로 하면 다음 시나리오가 현실적입니다.</p>
+<div class="table-wrap">
+<table>
+<caption>POC 검증 시나리오와 확인 방법</caption>
+<thead><tr><th scope="col">시나리오</th><th scope="col">확인 내용</th><th scope="col">통과 기준 예시</th></tr></thead>
+<tbody>
+<tr><th scope="row">문서 변환</th><td>기존 PDF·오피스 문서를 AutoXML 보안문서로 변환</td><td>선택한 태그만 암호문, 나머지는 정상 열람</td></tr>
+<tr><th scope="row">웹 폼 생성</th><td>웹 폼에서 새 AutoXML 문서를 생성할 때 즉시 태그 암호화</td><td>입력 저장 시점에 민감 태그가 암호문으로 저장</td></tr>
+<tr><th scope="row">태그 단위 암호화</th><td>Tag Value를 골라 암호화, 문서 전체 암호화도 비교</td><td>평문 태그 검색·통계 동작, 암호 태그는 복호화 없이 안 보임</td></tr>
+<tr><th scope="row">열람 조건</th><td>지역·시간·열람횟수 조건 적용</td><td>조건을 벗어난 열람이 차단됨</td></tr>
+<tr><th scope="row">권한(ACL·인증)</th><td>PKI·인증 옵션·ACL 사용자 분류 적용</td><td>허용된 사용자만 열람, 다른 사용자는 차단</td></tr>
+<tr><th scope="row">키 전송·관리</th><td>KMS 문서 등급별 관리·OTP·Key 전송</td><td>키 전달·회수 절차가 문서화되고 재현됨</td></tr>
+<tr><th scope="row">기존 시스템 연동</th><td>기존 DB·검색과 매핑·연동</td><td>기존 업무 흐름을 깨지 않고 연동</td></tr>
+</tbody></table></div>
+<p class="table-note">AutoXML 보안 기술 포스터·AutoXML Security 공개 안내·기존 블로그 안내에서 확인된 기능을 시나리오로 바꿨습니다.</p>
+
+        <h2 id="questions">공급사에 무엇을 물어봐야 하나요?</h2>
+
+<p>공개 자료에 없는 부분이 오히려 도입을 가르는 질문입니다. 다음 질문을 문서로 요청해 답변을 받아 두면 검토가 빨라집니다.</p>
+<div class="checklist"><h3>AutoXML Security 기술 질문 목록</h3><ul><li>사용된 암호 알고리즘의 표준 규격·키 길이는 무엇인가</li><li>키 보관·전송·복구·폐기 절차와 담당 주체는 누구인가</li><li>양자내성암호(PQC) 적용 여부와 로드맵이 있는가</li><li>세션 탈취·단말 악성코드 등 AutoXML 보안 범위 밖 위협을 어떻게 보완하는가</li><li>기존 시스템에 무중단으로 덧댈 수 있는지, 성능 영향은 어느 정도인가</li><li>Meta Blockchain에 기록되는 항목과 보관 방식은 무엇인가</li><li>공인 인증(CC·ISMS 등) 현황과 최신 레퍼런스는 무엇인가</li><li>장애·긴급 복구 시나리오와 SLA, 유지보수 담당 인력은 누구인가</li><li>라이선스·과금 기준(사용자·문서·서버)은 어떻게 되는가</li></ul></div>
+<p>답변 중 “공개 자료에 없다”는 항목은 감점이 아니라 <b>도입 조건</b>이 됩니다. 예를 들어 PQC가 없다면 별도 로드맵이나 보완 계획을 정해야 합니다.</p>
+
+
+        <h2 id="criteria">평가 항목과 가중치는 어떻게 정하나요?</h2>
+
+<div class="table-wrap">
+<table>
+<caption>POC 평가 항목과 확인 포인트</caption>
+<thead><tr><th scope="col">평가 영역</th><th scope="col">확인 포인트</th></tr></thead>
+<tbody>
+<tr><th scope="row">기능</th><td>태그 단위 암호화, 문서 전체 암호화, 열람 조건, ACL·인증, 키 전송, 블록체인</td></tr>
+<tr><th scope="row">보안</th><td>암호 알고리즘·키 관리, 키 복구·폐기, 감사 기록, PQC·세션 보완</td></tr>
+<tr><th scope="row">호환성</th><td>기존 PDF·오피스·RDB 변환, 기존 ERP·EMR·그룹웨어 연동, 브라우저 호환</td></tr>
+<tr><th scope="row">성능·안정성</th><td>문서 변환 속도, 대용량 처리, 장애 복구</td></tr>
+<tr><th scope="row">운영</th><td>권한 회수, 열람 기록 점검, 관리자 화면, 교육 난이도</td></tr>
+<tr><th scope="row">유지보수</th><td>지원 창구·SLA, 유지보수 인력, 버전·호환성 대응</td></tr>
+<tr><th scope="row">비용</th><td>라이선스·구축·운영 비용, 별도 뷰어·프로그램 불필요 여부</td></tr>
+</tbody></table></div>
+<p class="table-note">평가는 기관의 우선순위에 따라 가중치를 다르게 부여하세요.</p>
+<p>가중치를 정할 때는 “필수(통과 못 하면 도입 불가)”와 “선호(점수 차등)”를 나누는 것이 좋습니다. 예를 들어 태그 단위 암호화와 열람 조건은 필수, PQC 로드맵과 UI는 선호로 둘 수 있습니다.</p>
+
+
+        <h2 id="report">POC 결과 보고서에는 무엇을 담나요?</h2>
+
+<ul>
+<li><b>검증 범위</b> — 대표 문서·잠글 태그·연동 지점과 통과 기준</li>
+<li><b>시나리오별 결과</b> — 문서 변환, 태그 암호화, 열람 조건, 권한, 키 전송의 통과·미통과</li>
+<li><b>확인되지 않은 항목</b> — 알고리즘 규격, PQC, 인증, SLA, 유지보수 인력 등 공급사 답변</li>
+<li><b>위험과 보완 계획</b> — 세션·단말·전송 구간 등 별도 보완이 필요한 영역</li>
+<li><b>비용·일정</b> — 라이선스·구축·운영 비용과 단계별 일정 비교</li>
+</ul>
+<p>보고서는 “좋다/나쁘다”가 아니라 <b>결정 근거</b>가 남아야 합니다. 통과 기준과 결과를 나란히 적으면 다음 단계의 의사결정이 빨라집니다.</p>
+
+
+        <h2 id="check">일정은 어떻게 잡나요?</h2>
+
+<ol class="steps"><li><b>준비 (1주)</b><span>대표 문서·태그·통과 기준 정리, 질문 목록 전달</span></li><li><b>POC (1~2주)</b><span>데모·테스트 환경에서 시나리오 재현, 결과 캡처</span></li><li><b>평가 (1주)</b><span>평가표 점수화, 미확인 항목 인터뷰, 참고 레퍼런스 확인</span></li><li><b>결정·범위 설정</b><span>도입 범위·일정·견적 비교, 단계별 추진 계획 확정</span></li></ol>
+<p>기간은 기관의 의사결정 속도에 따라 달라집니다. 다만 POC를 길게 끌수록 비교 기준이 흐려지므로, <b>통과 기준을 먼저 적고 그 기준으로 닫는 것</b>이 중요합니다.</p>
+
+
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="enterprise-xml-security-automation-checklist.html">기업 문서·데이터 보안에서 XML 검증과 자동화가 중요한 이유: 도입 체크리스트</a> · <a href="autoxml-legacy-addon-security-guide.html">기존 시스템 교체 없이 XML 보안 적용하는 법: 레거시 Add-on 연동과 DB 유출 방어 가이드</a> · <a href="document-security-roi-tco-industry-guide.html">공공·금융·제조·대학 산업별 문서 보안 도입 가이드와 ROI·유지보수 관점</a></div>
+
+        <div class="post-cta">
+          <h2>AutoXML Security POC 범위와 질문지를 함께 정리해 드립니다</h2>
+          <p>보호 대상 문서와 우선 검증 시나리오를 알려 주시면 POC 체크리스트와 데모 질문 목록을 준비해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>POC는 무료로 할 수 있나요?</summary>
+          <div class="answer">POC·라이브 데모 제공 범위와 조건은 공개 자료에 안내되어 있지 않습니다. 도입 상담에서 POC 일정·환경·비용 조건을 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>태그 단위 암호화와 문서 전체 암호화 중 무엇을 선택해야 하나요?</summary>
+          <div class="answer">검색·통계·연동을 유지해야 하면 태그 단위 선택 암호화가, 문서 전체의 비밀 유지가 필요하면 전체 암호화가 적합합니다. 공식 포스터는 두 가지를 모두 제시합니다.</div>
+        </details>
+        <details>
+          <summary>공인 인증이 없으면 도입할 수 없나요?</summary>
+          <div class="answer">기관의 내부 기준에 따라 다릅니다. AutoXML Security의 공인 인증 보유 여부는 공개 페이지에서 확인되지 않으므로, 인증이 필수 요건이라면 상담에서 최신 현황과 평가·시험 자료를 요청해 확인해야 합니다.</div>
+        </details>
+        <details>
+          <summary>PQC(양자내성암호)는 지원하나요?</summary>
+          <div class="answer">공개 자료로는 확인되지 않았습니다. 앞으로의 위협 대비가 필요하면 적용 여부와 로드맵을 상담에서 질문 목록으로 확인해 주세요.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: AutoXML 보안 기술 포스터, AutoXML Security 공개 안내(5단계 보안·Add-on 도입 방식·적용 분야), aiCMS 소개서의 변환·보안 설명.</li>
+          <li>POC 절차·평가 항목·일정은 이해를 돕기 위한 실무 제안이며, 공급사의 실제 POC 조건과 다를 수 있습니다.</li>
+          <li>공인 인증·PQC·성능 수치 등 공개 자료로 확인되지 않은 항목은 질문 목록으로 남겨 상담에서 확인하도록 했습니다.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 23일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

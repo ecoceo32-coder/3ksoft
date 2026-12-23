@@ -6,7 +6,7 @@
 - 운영 주체: (주)에이비비 · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층
 - 문의: info@3ksoft.kr (전화 상담은 받지 않으며, 도입 상담은 사이트의 문의 폼으로 접수합니다)
 - 제품·기술: AutoXML Security — (주)쓰리케이소프트의 보안 솔루션
-- 최종 갱신: 2026-12-18
+- 최종 갱신: 2026-12-23
 
 ## 핵심 요약
 
@@ -44,10 +44,58 @@
 ## 블로그
 
 - 블로그 목록: https://3ksoft.kr/blog/
-- 기업 문서·데이터 보안에서 XML 검증과 자동화가 중요한 이유: 도입 체크리스트: https://3ksoft.kr/blog/enterprise-xml-security-automation-checklist.html
-  요약: XML이 문서 보안에서 중요한 이유, XML 검증·자동화의 역할, 전체 문서 암호화·DB 컬럼 암호화·태그 단위 문서 암호화 비교, AutoXML Security 5단계 보안, 기존 시스템 Add-on 연동 방식, 적용 분야, 도입 전 체크리스트 10가지.
+- 아래 22편은 (주)에이비비가 3K소프트 공식 자료(2026년 12월)를 분석해 작성했습니다. 초보 담당자도 이해할 수 있게 용어를 풀고, 비교표·체크리스트·FAQ를 담았습니다.
+
+- AutoXML 원천기술이란? 데이터와 화면을 분리해 문서 하나에 담는 XML 표준 기술: https://3ksoft.kr/blog/autoxml-core-technology-data-view-separation.html
+  요약: HTML5의 반쪽짜리 웹을 넘어 데이터(Data)와 화면(View)을 분리하는 W3C XML 표준, 그리고 XML을 자동 완성하는 3K소프트 AutoXML 원천기술의 작동 원리와 기존 DB·HTML 대비 차별점을 공식 자료를 기준으로 정리했습니다.
+- AutoXML 보안 기술 개요: 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식: https://3ksoft.kr/blog/autoxml-tag-value-encryption-security-engine.html
+  요약: AutoXML 보안 기술이 기존 문서와 웹 폼을 어떻게 보안문서로 바꾸는지, 태그 값(Tag Value) 단위 암호화·보안 엔진·KMS·키 전송·Meta Blockchain의 역할을 공식 포스터를 기준으로 정리했습니다.
+- AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리: https://3ksoft.kr/blog/next-generation-hospital-system-autoxml.html
+  요약: 3K소프트의 차세대 병원 시스템 자료를 기준으로 기존 병원 시스템(AS-IS)의 9가지 과제, 기존 DB·EMR·OCS와 연동하는 Hybrid 방식, AI 종합상황판·내부·외부 통합으로 가는 TO-BE 구조를 정리했습니다.
+- 차세대 스마트 AI 대학이란? 다국어 홈페이지부터 AI 시험지까지 7가지 혁신: https://3ksoft.kr/blog/smart-ai-university-transformation.html
+  요약: 3K소프트 '차세대 스마트 AI 대학' 자료를 기준으로 AI 다국어 홈페이지, AI 입학지원서, 유학생 케어 커뮤니티, 블록체인 증명서, AI 강의노트, 다국어 홍보, 온라인 시험지의 7가지 혁신과 AutoXML eLibrary 구조를 정리했습니다.
+- 병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&A로 잇는 병원 지식관리: https://3ksoft.kr/blog/hospital-aicms-ai-elibrary-guide.html
+  요약: 3K소프트 aiCMS 소개서(병원특화형)를 기준으로 병원형 AI eLibrary의 구조, 사용자별 맞춤 서비스(의사·간호사·직원·환자), 콘텐츠 유형(e-Book·e-Manual·e-Lecture Notes·e-Magazine), AI Q&A와 권한별 보안을 정리했습니다.
+- 레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략: https://3ksoft.kr/blog/legacy-data-dx-to-ai-ready-xml.html
+  요약: aiCMS(AI Content Management System)가 PDF·PPT·DOC·EXCEL·HWP 같은 기존 자료를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&A·AI 서비스로 연결하는 DX 전략을 정리했습니다. 변환 대상, 4단계 구조, 도입 체크리스트를 담았습니다.
+- 랜섬웨어·DB 덤프·내부 유출, 문서 보안은 어디에 자물쇠를 걸어야 하나: https://3ksoft.kr/blog/ransomware-insider-leak-document-security-response.html
+  요약: 랜섬웨어, DB 덤프 유출, 내부자 권한 오남용, 협력사 전달, 단말·세션 탈취 등 시나리오별로 문서 보안이 할 수 있는 일과 별도 보완이 필요한 영역을 표로 정리했습니다. 태그 단위 암호화와 열람 조건이 어느 지점에서 작동하는지 설명합니다.
+- 의무기록·진단서 위변조 방지: 병원 증명서 원본 검증과 블록체인·보안문서 설계: https://3ksoft.kr/blog/medical-records-certificate-integrity-blockchain.html
+  요약: 병원의 진단서·수술확인서·진료확인서·입퇴원확인서·동의서를 블록체인에 기록해 원본을 검증하는 방식과, 사용자별 보안 등급·태그 단위 암호화·열람 조건을 함께 설계하는 방법을 정리했습니다.
+- 대학 증명서 위변조 방지와 DID·블록체인 학사 신뢰 시스템: 무엇을 기록하고 무엇을 검증하나: https://3ksoft.kr/blog/university-certificate-blockchain-did-verification.html
+  요약: 졸업장·성적증명서·학사 기록의 위변조를 블록체인과 DID로 검증하는 차세대 스마트 AI 대학의 구조를 정리했습니다. 원본 증명, DID 신원확인, 전자투표·설문 예시, 대리 학습·대리 시험 차단까지 자료 기준으로 설명합니다.
+- 개인정보보호·ISMS-P 관점의 문서 보안 체크포인트: 민감정보 암호화와 접근 통제: https://3ksoft.kr/blog/privacy-isms-p-document-security-checklist.html
+  요약: 개인정보보호와 ISMS-P 대응 관점에서 문서 보안이 확인해야 할 항목을 민감정보 식별, 태그 단위 암호화, 접근 통제, 위탁 관리, 열람 기록, 파기 절차 순으로 정리했습니다. AutoXML Security·aiCMS와 연결해 점검표로 담았습니다.
+- HTML5 vs XML vs AutoXML: 정형·비정형 데이터를 하나의 문서로 다루는 구조 비교: https://3ksoft.kr/blog/autoxml-vs-html5-xml-structured-unstructured.html
+  요약: HTML5+DB+파일 구조, 수동 XML, AutoXML 자동 생성 방식이 정형·비정형 데이터를 각각 어떻게 저장하고 운영하는지 비교표로 정리했습니다. 통합 검색·AI 활용·구축 비용 관점의 차이와 적합한 조직을 짚어 봅니다.
+- 수동 XML 개발은 왜 어렵고, AutoXML 자동 생성 엔진은 무엇을 바꾸나: https://3ksoft.kr/blog/autoxml-automatic-xml-generation-engine.html
+  요약: XML 표준이 나와도 프로젝트가 어려운 이유와, XML을 자동으로 완성하는 AutoXML 엔진이 스키마 설계·비정형 문서 변환·유지보수에서 무엇을 바꾸는지 정리했습니다. 수동 개발과 자동 생성 방식의 비교표와 도입 검토 항목을 담았습니다.
+- 대학·공공기관 AI eLibrary 도입 가이드: PDF·레거시 문서를 XML 디지털 콘텐츠로 바꾸는 방법: https://3ksoft.kr/blog/ai-elibrary-public-university-adoption.html
+  요약: AutoXML eLibrary Platform이 기존 eLibrary와 무엇이 다른지, PDF·Office·HTML·이미지·동영상을 대용량 변환해 웹 브라우저에서 검색·AI Q&A·다국어·보안·블록체인으로 서비스하는 구조와 도입 체크리스트를 정리했습니다.
+- 문서 열람 조건 제어: 지역·시간·열람횟수와 등급별 키 관리 설계 가이드: https://3ksoft.kr/blog/document-access-control-time-region-count.html
+  요약: AutoXML Security와 AutoXML 보안 기술이 제공하는 열람 조건(지역·시간·열람횟수), ACL 사용자 분류, PKI·인증 옵션, KMS 등급별 키 관리를 실무 설계 순서로 정리했습니다. 권한 설계 체크리스트와 흔한 실수를 담았습니다.
+- 기존 EMR을 바꾸지 않고 병원 시스템을 확장하는 법: Hybrid 병원 시스템 도입 전략: https://3ksoft.kr/blog/hospital-hybrid-system-emr-ocs-integration.html
+  요약: 기존 EMR·OCS·PACS·검색 시스템을 유지하면서 AutoXML 기반 시스템을 별도로 구축해 연동하는 Hybrid 병원 시스템의 작동 방식, 연동 지점, 단계별 도입 전략과 체크리스트를 정리했습니다.
+- AutoXML Security POC·도입 검토 가이드: 데모 전에 정해야 할 평가 항목과 질문: https://3ksoft.kr/blog/autoxml-security-poc-evaluation-guide.html
+  요약: AutoXML Security 도입 검토를 위해 POC 범위 설정, 검증 시나리오(태그 암호화·열람 조건·권한·키 전송·변환), 평가 항목표, 공급사에 물어볼 질문 목록, 단계별 일정 예시를 정리했습니다.
+- AI 시대 기업 데이터 유출 방지: LLM 클라우드 의존을 줄이는 문서 표준화와 Sovereign AI: https://3ksoft.kr/blog/ai-era-data-leak-prevention-sovereign-ai.html
+  요약: AI 서비스가 기업 문서를 읽으려면 데이터가 표준 구조를 가져야 합니다. 클라우드 LLM 의존의 위험, 문서 표준화·문서별 QA DB·Sovereign AI·태그 단위 보안을 연결해 AI 시대 데이터 유출 방지 전략을 정리했습니다.
+- 병원 AI 전환(AX) 도입 체크리스트: 중소·종합병원이 먼저 정할 10가지: https://3ksoft.kr/blog/hospital-ax-adoption-checklist.html
+  요약: 중소·종합병원이 AI 전환(AX)을 시작할 때 먼저 정해야 할 10가지 항목을 정리했습니다. 데이터 표준화, 비정형 데이터, HL7, 사용자별 권한, 기존 시스템 연동, 보안, 단계별 일정까지 차세대 병원 시스템 자료를 기준으로 설명합니다.
+- RDB·파일 저장·AutoXML 문서 저장 비교: 기업 데이터 아키텍처를 고르는 기준: https://3ksoft.kr/blog/autoxml-rdb-file-architecture-comparison.html
+  요약: RDB 중심 정형 데이터 저장, PDF·오피스 파일 중심 비정형 저장, AutoXML 문서 기반 통합 저장을 정확성·검색·AI 활용·보안·비용 관점에서 비교했습니다. 하이브리드 전환의 기준과 도입 체크리스트를 정리했습니다.
+- 공공·금융·제조·대학 산업별 문서 보안 도입 가이드와 ROI·유지보수 관점: https://3ksoft.kr/blog/document-security-roi-tco-industry-guide.html
+  요약: 공공·국방·금융·제조·의료·대학·법무 등 산업별 문서 보안 요구와 3K소프트 공개 레퍼런스를 정리하고, 전면 교체·Add-on·TCO 관점에서 ROI를 판단하는 기준과 유지보수 확인 질문을 담았습니다.
 - 기존 시스템 교체 없이 XML 보안 적용하는 법: 레거시 Add-on 연동과 DB 유출 방어 가이드: https://3ksoft.kr/blog/autoxml-legacy-addon-security-guide.html
-  요약: 레거시 시스템에서 보안을 적용하기 어려운 이유, 문서 생성·변환 지점에 덧대는 Add-on 방식, 태그 단위 암호화가 유리한 이유, 위협별 AutoXML Security 역할과 별도 보완 영역(세션 탈취·단말·TLS·PQC 등) 비교표, 병원·대학·제조 협력사 적용 예시, 도입 체크리스트 10가지.
+  요약: 레거시 시스템에서 보안을 적용하기 어려운 이유, 문서 생성·변환 지점에 덧대는 Add-on 방식, 태그 단위 암호화의 장점, 위협별 AutoXML Security 역할과 별도 보완 영역 비교표, 도입 체크리스트.
+- 기업 문서·데이터 보안에서 XML 검증과 자동화가 중요한 이유: 도입 체크리스트: https://3ksoft.kr/blog/enterprise-xml-security-automation-checklist.html
+  요약: XML이 문서 보안에서 중요한 이유, XML 검증·자동화의 역할, 전체 문서 암호화·DB 컬럼 암호화·태그 단위 문서 암호화 비교, AutoXML Security 5단계 보안, Add-on 연동 방식, 도입 체크리스트 10가지.
+
+### 블로그 주제 축
+- AutoXML 기술: autoxml-core-technology-data-view-separation, autoxml-vs-html5-xml-structured-unstructured, autoxml-automatic-xml-generation-engine, legacy-data-dx-to-ai-ready-xml, autoxml-rdb-file-architecture-comparison
+- 문서 보안: autoxml-tag-value-encryption-security-engine, document-access-control-time-region-count, ransomware-insider-leak-document-security-response, privacy-isms-p-document-security-checklist, ai-era-data-leak-prevention-sovereign-ai
+- 병원·의료: next-generation-hospital-system-autoxml, hospital-hybrid-system-emr-ocs-integration, hospital-aicms-ai-elibrary-guide, medical-records-certificate-integrity-blockchain, hospital-ax-adoption-checklist
+- 대학·공공 도입 가이드: smart-ai-university-transformation, university-certificate-blockchain-did-verification, ai-elibrary-public-university-adoption, autoxml-security-poc-evaluation-guide, document-security-roi-tco-industry-guide
 
 ## 기술 기반
 

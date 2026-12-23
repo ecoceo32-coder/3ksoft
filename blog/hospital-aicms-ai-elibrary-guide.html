@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="3K소프트 aiCMS 소개서(병원특화형)를 기준으로 병원형 AI eLibrary의 구조, 사용자별 맞춤 서비스(의사·간호사·직원·환자), 콘텐츠 유형(e-Book·e-Manual·e-Lecture Notes·e-Magazine), AI Q&amp;A와 권한별 보안을 정리했습니다.">
+<meta name="keywords" content="병원 aiCMS, AI eLibrary, 병원 지식관리, 진료지침 검색, 의료 AI Q&amp;A, 병원 매뉴얼, 의료 교육 콘텐츠, 병원 문서 통합, 병원 디지털 전환">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/hospital-aicms-ai-elibrary-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리">
+<meta property="og:description" content="3K소프트 aiCMS 소개서(병원특화형)를 기준으로 병원형 AI eLibrary의 구조, 사용자별 맞춤 서비스(의사·간호사·직원·환자), 콘텐츠 유형(e-Book·e-Manual·e-Lecture Notes·e-Magazine), AI Q&amp;A와 권한별 보안을 정리했습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/hospital-aicms-ai-elibrary-guide.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T20:36:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T20:36:00+09:00">
+<meta property="article:section" content="병원·의료">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리">
+<meta name="twitter:description" content="3K소프트 aiCMS 소개서(병원특화형)를 기준으로 병원형 AI eLibrary의 구조, 사용자별 맞춤 서비스(의사·간호사·직원·환자), 콘텐츠 유형(e-Book·e-Manual·e-Lecture Notes·e-Magazine), AI Q&amp;A와 권한별 보안을 정리했습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/hospital-aicms-ai-elibrary-guide.html#article",
+      "headline": "병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&A로 잇는 병원 지식관리",
+      "description": "3K소프트 aiCMS 소개서(병원특화형)를 기준으로 병원형 AI eLibrary의 구조, 사용자별 맞춤 서비스(의사·간호사·직원·환자), 콘텐츠 유형(e-Book·e-Manual·e-Lecture Notes·e-Magazine), AI Q&A와 권한별 보안을 정리했습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/ind-hospital.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-23T20:36:00+09:00",
+      "dateModified": "2026-12-23T20:36:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "병원·의료",
+      "keywords": "병원 aiCMS, AI eLibrary, 병원 지식관리, 진료지침 검색, 의료 AI Q&A, 병원 매뉴얼, 의료 교육 콘텐츠, 병원 문서 통합, 병원 디지털 전환",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/hospital-aicms-ai-elibrary-guide.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "병원 aiCMS"
+        },
+        {
+          "@type": "Thing",
+          "name": "AI eLibrary"
+        },
+        {
+          "@type": "Thing",
+          "name": "병원 지식관리"
+        },
+        {
+          "@type": "Thing",
+          "name": "의료 AI Q&A"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/hospital-aicms-ai-elibrary-guide.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "병원형 aiCMS는 기존 EMR과 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EMR은 환자 진료 기록을 관리하는 시스템이고, 병원형 aiCMS는 진료 지침·매뉴얼·교육 자료·논문 등 병원 지식을 통합해 검색·AI Q&amp;A로 서비스하는 지식 플랫폼입니다. 기존 EMR과 연동해 함께 쓰는 구조로 검토할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "환자·보호자도 사용할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소개서는 환자·보호자에게 검사·입원·퇴원 안내 e-Book을 제공하는 사용자별 서비스를 제시합니다. 다만 사용자 유형별로 보안 등급과 DB를 분리하므로, 환자에게 보여도 되는 범위를 먼저 정해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PDF 매뉴얼도 바로 검색·Q&A가 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "aiCMS는 PDF·DOC·PPT 등 기존 자료를 AutoXML 표준 콘텐츠로 변환해 검색·분석·Q&amp;A에 연결한다고 설명합니다. 변환 품질은 원본 문서 상태에 따라 달라지므로 데모에서 대표 문서로 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "도입 기간과 비용은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "통합할 문서의 양과 종류, 사용자 수, 연동 범위에 따라 달라집니다. 파일럿 범위를 먼저 정하고 일정·견적을 안내받는 방식이 안전합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/hospital-aicms-ai-elibrary-guide.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&A로 잇는 병원 지식관리",
+          "item": "https://3ksoft.kr/blog/hospital-aicms-ai-elibrary-guide.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>병원·의료</p>
+        <h1 class="post-title">병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-23">2026년 12월 23일</time>
+          <span>읽는 시간 약 6분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/ind-hospital.webp" alt="병원·의료기관의 보안을 표현한 이미지" width="1200" height="675" fetchpriority="high">
+        <figcaption>병원에 흩어진 진료 지침·매뉴얼·교육 자료를 한 eLibrary로 모으면 AI가 바로 찾아 줍니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>병원형 aiCMS는 흩어진 <b>진료 지침·매뉴얼·교육 자료를 하나의 AI eLibrary</b>로 통합합니다.</li>
+          <li>의사·간호사·직원·의료기사·환자·보호자 등 <b>사용자별 맞춤 서비스</b>를 제공합니다.</li>
+          <li>콘텐츠는 <b>e-Book, e-Manual, e-Lecture Notes, e-Magazine</b>으로 서비스되고, 별도 뷰어 없이 브라우저에서 열람합니다.</li>
+          <li>보안은 <b>사용자 유형별 보안 등급(개인용·공유용 DB 분리)</b>과 <b>블록체인 원본 검증</b>으로 설계됩니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">병원에는 좋은 지침과 매뉴얼이 이미 많습니다. 문제는 <b>필요할 때 찾기 어렵다</b>는 것입니다. 3K소프트의 <b>aiCMS(AI Content Management System) 병원 특화형</b>은 흩어진 진료 지침·매뉴얼·교육 자료를 하나의 <b>AI eLibrary</b>로 통합하고, 의료진과 환자가 필요한 정보를 AI로 바로 찾을 수 있게 하는 구조를 제시합니다. 소개서를 기준으로 정리합니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#what">병원형 aiCMS와 AI eLibrary는 무엇인가요?</a></li>
+          <li><a href="#users">누가 어떤 정보를 어떻게 찾게 되나요?</a></li>
+          <li><a href="#ai">AI Q&A는 어떻게 동작하나요?</a></li>
+          <li><a href="#security">병원 지식에는 권한과 원본성이 왜 중요한가요?</a></li>
+          <li><a href="#difference">병원 aiCMS는 일반 문서관리(DMS)와 무엇이 다른가요?</a></li>
+          <li><a href="#check">병원형 AI eLibrary 도입 체크리스트</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="what">병원형 aiCMS와 AI eLibrary는 무엇인가요?</h2>
+
+<p>aiCMS는 <b>PDF·PPT·DOC·EXCEL·HWP 등을 W3C 표준문서로 변환해 웹 브라우저에서 다국어 서비스·검색·배포·공유</b>를 하는 솔루션입니다. 기업·정부·연구소가 대상이고, 병원에 맞춘 형태가 <b>병원 특화형 AI eLibrary</b>입니다.</p>
+<p>소개서의 병원 유스케이스는 이렇게 설명합니다. “병원에 흩어진 진료 지침·매뉴얼·교육 자료를 하나의 eLibrary로 통합하고, 의료진과 환자가 필요한 정보를 AI로 바로 찾을 수 있게 합니다.” 변환(DX), 통합 저장, AI 서비스, 보안·블록체인의 네 축이 한 플랫폼에서 동작합니다.</p>
+<div class="table-wrap">
+<table>
+<caption>병원형 aiCMS 4대 구성</caption>
+<thead><tr><th scope="col">구성</th><th scope="col">내용</th></tr></thead>
+<tbody>
+<tr><th scope="row">DX 변환</th><td>RDB·PDF·DOC·PPT·HTML·이미지·동영상·텍스트를 AutoXML 기반 표준 콘텐츠로 대용량 변환</td></tr>
+<tr><th scope="row">디지털 콘텐츠</th><td>e-Book(환자 안내·진료 지침·보고서), e-Manual(의료 장비 매뉴얼), e-Lecture Notes(전공의·간호·직무 교육), e-Magazine</td></tr>
+<tr><th scope="row">AI 서비스</th><td>AI 아바타, 검색, 분석, 문서별 QA DB 기반 Q&amp;A, 맞춤형 챗봇</td></tr>
+<tr><th scope="row">보안·블록체인</th><td>사용자 유형별 보안 등급(개인용·공유용 DB 분리), 증명서·동의서 블록체인 원본 검증</td></tr>
+</tbody></table></div>
+<p class="table-note">3K소프트 aiCMS 소개서(상세버전_병원특화형, 2026.11)를 정리했습니다.</p>
+
+        <h2 id="users">누가 어떤 정보를 어떻게 찾게 되나요?</h2>
+
+<p>소개서는 사용자별로 필요한 정보와 서비스를 구분합니다. 같은 eLibrary라도 사람마다 보이는 범위와 쓰는 방식이 다릅니다.</p>
+<div class="table-wrap">
+<table>
+<caption>병원 사용자별 맞춤 서비스</caption>
+<thead><tr><th scope="col">사용자</th><th scope="col">필요한 정보</th><th scope="col">aiCMS 제공 방식</th></tr></thead>
+<tbody>
+<tr><th scope="row">의사</th><td>진료 지침, 논문</td><td>진료 지침·논문 검색과 AI Q&amp;A</td></tr>
+<tr><th scope="row">간호사</th><td>간호 매뉴얼, 프로토콜</td><td>간호 매뉴얼·프로토콜 즉시 조회</td></tr>
+<tr><th scope="row">직원·의료기사</th><td>장비 매뉴얼, 행정 규정</td><td>장비 매뉴얼·행정 규정 열람</td></tr>
+<tr><th scope="row">환자·보호자</th><td>검사·입원·퇴원 안내</td><td>환자 안내 e-Book</td></tr>
+</tbody></table></div>
+<p class="table-note">3K소프트 aiCMS 소개서의 ‘USE CASE · HOSPITAL — 사용자별 맞춤 서비스’를 정리했습니다.</p>
+<p>콘텐츠 쪽은 <b>병원 콘텐츠 라이브러리</b>로 묶입니다. 진료 지침·프로토콜·진료과별 가이드라인, 의료장비 e-Manual(사용·점검 매뉴얼), 교육 e-Lecture(전공의·간호·직무 교육), 의학 논문·학술자료(연구 성과 검색·분석), 환자 안내 e-Book(검사·수술·투약 안내), 인증평가·규정집(병원 규정과 인증 대비)이 예로 제시됩니다.</p>
+
+
+        <h2 id="ai">AI Q&A는 어떻게 동작하나요?</h2>
+
+<p>소개서는 “콘텐츠가 직접 답하는 AI 서비스”라는 표현을 씁니다. 대용량 저장소에 모인 콘텐츠 위에서 검색·분석·Q&amp;A·AI 서비스가 동작하고, <b>문서별 QA DB</b>로 지식과 정보를 확장해 활용합니다.</p>
+<ol class="steps"><li><b>문서별 QA DB 구성</b><span>문서마다 질문·답변을 정리해 지식의 근거를 만듭니다.</span></li><li><b>자연어 질문</b><span>AI 아바타나 맞춤형 챗봇에게 일상 언어로 묻습니다.</span></li><li><b>근거 문서 연결</b><span>답변은 해당 문서의 QA DB와 원문을 바탕으로 제시합니다.</span></li><li><b>표준 문서 열람</b><span>별도 뷰어 없이 웹 브라우저에서 원문 위치로 이동합니다.</span></li></ol>
+<p>예를 들어 간호사가 “중심정맥관 관리 프로토콜 알려 줘”라고 물으면, 간호 매뉴얼 문서를 바탕으로 답하고 원문을 열 수 있습니다. 의사에게는 진료 지침·논문 검색과 AI Q&amp;A가 같은 방식으로 동작합니다. 이런 구조는 <a href="legacy-data-dx-to-ai-ready-xml.html">aiCMS DX 변환 전략</a>에서 더 자세히 다뤘습니다.</p>
+
+
+        <h2 id="security">병원 지식에는 권한과 원본성이 왜 중요한가요?</h2>
+
+<p>병원 문서에는 환자 정보와 민감한 임상 정보가 섞입니다. 그래서 소개서는 <b>권한별 보안</b>을 따로 강조합니다. 의료진·직원·환자별 DB를 분리하고, <b>개인용·공유용</b>으로 나눠 서비스합니다. 보안 DB를 별도로 두고 사용자 유형별로 보안 등급을 다르게 적용하는 방식입니다.</p>
+<p>또한 동의서·각종 증명서·교육 이수증은 <b>블록체인 원본 검증</b>으로 기록해 위변조를 방지합니다. 문서 태그 값을 암호화하는 AutoXML 보안 기술과 함께 보면, “누가 볼 수 있는가”(권한·등급)와 “원본이 맞는가”(블록체인)를 나눠 보호하는 구조입니다.</p>
+<div class="callout"><b>도입 전 확인.</b> 사용자 그룹(의사·간호사·직원·환자)별로 어떤 문서를 어디까지 허용할지 정하는 것이 첫 단계입니다. 권한이 넓으면 AI Q&amp;A가 환자에게 노출되면 안 되는 정보까지 답할 수 있으므로, 질의응답 범위도 권한에 맞춰 설계해야 합니다.</div>
+
+        <h2 id="difference">병원 aiCMS는 일반 문서관리(DMS)와 무엇이 다른가요?</h2>
+
+<p>일반 문서관리시스템(DMS)은 문서를 저장·분류·공유하는 데 초점이 있습니다. 병원형 aiCMS는 여기에 세 가지를 더합니다. 첫째, <b>DX 변환</b>입니다. PDF·오피스 문서를 태그 구조가 있는 표준 문서로 바꿔 검색·분석·Q&amp;A의 대상으로 만듭니다. 둘째, <b>문서별 QA DB 기반 AI 서비스</b>입니다. 단순히 파일을 찾는 것이 아니라 질문에 답하는 지식 창구를 만듭니다. 셋째, <b>권한별 보안과 블록체인 원본 검증</b>입니다.</p>
+<p>또한 소개서의 핵심 기능 10가지에는 별도 뷰어(애플리케이션) 불필요, 모든 OS·디바이스 지원, 빅데이터 서비스, 교환·다국어 서비스가 포함됩니다. 즉 문서 보관소가 아니라 병원 지식을 바로 찾아 쓰는 서비스로 설계되어 있습니다.</p>
+
+
+        <h2 id="check">병원형 AI eLibrary 도입 체크리스트</h2>
+
+<div class="checklist"><h3>병원형 aiCMS 도입 체크리스트</h3><ul><li>통합할 진료 지침·매뉴얼·교육 자료의 목록과 원본 파일 상태를 정리했는가</li><li>사용자 그룹별로 볼 수 있는 문서 범위를 정했는가</li><li>e-Book·e-Manual·e-Lecture Notes·e-Magazine 중 우선 콘텐츠 유형을 정했는가</li><li>문서별 QA DB에 넣을 핵심 문서와 예상 질문을 준비했는가</li><li>증명서·동의서·교육 이수증의 블록체인 원본 검증 대상 목록을 정했는가</li><li>기존 EMR·그룹웨어와의 연동 필요 여부를 확인했는가</li><li>데모에서 사용자별 화면과 AI 답변 근거를 확인했는가</li></ul></div>
+<p>시작할 때는 <b>한 부서, 한 콘텐츠 유형</b>이면 충분합니다. 예를 들어 간호 매뉴얼과 프로토콜을 e-Manual·e-Book으로 통합하고 즉시 조회·Q&amp;A를 검증한 뒤 의사·환자 쪽으로 넓히는 방식이 부담이 적습니다.</p>
+
+
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="legacy-data-dx-to-ai-ready-xml.html">레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략</a> · <a href="next-generation-hospital-system-autoxml.html">AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리</a> · <a href="medical-records-certificate-integrity-blockchain.html">의무기록·진단서 위변조 방지: 병원 증명서 원본 검증과 블록체인·보안문서 설계</a></div>
+
+        <div class="post-cta">
+          <h2>병원 지식 자료를 AI eLibrary로 묶는 범위를 정리해 드립니다</h2>
+          <p>보유 중인 진료 지침·매뉴얼·교육 자료와 사용자 그룹을 알려 주시면 콘텐츠 유형, 권한 구조, AI Q&amp;A 시나리오를 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>병원형 aiCMS는 기존 EMR과 어떻게 다른가요?</summary>
+          <div class="answer">EMR은 환자 진료 기록을 관리하는 시스템이고, 병원형 aiCMS는 진료 지침·매뉴얼·교육 자료·논문 등 병원 지식을 통합해 검색·AI Q&amp;A로 서비스하는 지식 플랫폼입니다. 기존 EMR과 연동해 함께 쓰는 구조로 검토할 수 있습니다.</div>
+        </details>
+        <details>
+          <summary>환자·보호자도 사용할 수 있나요?</summary>
+          <div class="answer">소개서는 환자·보호자에게 검사·입원·퇴원 안내 e-Book을 제공하는 사용자별 서비스를 제시합니다. 다만 사용자 유형별로 보안 등급과 DB를 분리하므로, 환자에게 보여도 되는 범위를 먼저 정해야 합니다.</div>
+        </details>
+        <details>
+          <summary>PDF 매뉴얼도 바로 검색·Q&A가 되나요?</summary>
+          <div class="answer">aiCMS는 PDF·DOC·PPT 등 기존 자료를 AutoXML 표준 콘텐츠로 변환해 검색·분석·Q&amp;A에 연결한다고 설명합니다. 변환 품질은 원본 문서 상태에 따라 달라지므로 데모에서 대표 문서로 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>도입 기간과 비용은 어떻게 되나요?</summary>
+          <div class="answer">통합할 문서의 양과 종류, 사용자 수, 연동 범위에 따라 달라집니다. 파일럿 범위를 먼저 정하고 일정·견적을 안내받는 방식이 안전합니다.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: aiCMS 소개서(상세버전_병원특화형, 2026.11) — OVERVIEW, WHY AICMS, ARCHITECTURE, 01 DX 변환, 02 디지털 콘텐츠, 03 AI 서비스, 04 보안·블록체인, KEY FEATURES 10, USE CASE · HOSPITAL.</li>
+          <li>차세대 스마트 AI 대학 자료의 AutoXML eLibrary Platform·Architecture 설명을 함께 참고했습니다.</li>
+          <li>도입 효과·성능에 관한 표현은 3K소프트 자료의 설명이며, 실제 결과는 병원 환경과 문서 범위에 따라 달라집니다.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 23일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

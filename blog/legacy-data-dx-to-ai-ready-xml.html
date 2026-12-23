@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="aiCMS(AI Content Management System)가 PDF·PPT·DOC·EXCEL·HWP 같은 기존 자료를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&amp;A·AI 서비스로 연결하는 DX 전략을 정리했습니다. 변환 대상, 4단계 구조, 도입 체크리스트를 담았습니다.">
+<meta name="keywords" content="aiCMS, AI Content Management System, 레거시 데이터 변환, DX 변환, AI-ready 콘텐츠, 문서 디지털 전환, HWP 변환, 정형 비정형 통합 저장, AI Q&amp;A">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/legacy-data-dx-to-ai-ready-xml.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략">
+<meta property="og:description" content="aiCMS(AI Content Management System)가 PDF·PPT·DOC·EXCEL·HWP 같은 기존 자료를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&amp;A·AI 서비스로 연결하는 DX 전략을 정리했습니다. 변환 대상, 4단계 구조, 도입 체크리스트를 담았습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/legacy-data-dx-to-ai-ready-xml.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T20:35:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T20:35:00+09:00">
+<meta property="article:section" content="AutoXML 기술">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략">
+<meta name="twitter:description" content="aiCMS(AI Content Management System)가 PDF·PPT·DOC·EXCEL·HWP 같은 기존 자료를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&amp;A·AI 서비스로 연결하는 DX 전략을 정리했습니다. 변환 대상, 4단계 구조, 도입 체크리스트를 담았습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/legacy-data-dx-to-ai-ready-xml.html#article",
+      "headline": "레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략",
+      "description": "aiCMS(AI Content Management System)가 PDF·PPT·DOC·EXCEL·HWP 같은 기존 자료를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&A·AI 서비스로 연결하는 DX 전략을 정리했습니다. 변환 대상, 4단계 구조, 도입 체크리스트를 담았습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/deploy-addon.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-23T20:35:00+09:00",
+      "dateModified": "2026-12-23T20:35:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "AutoXML 기술",
+      "keywords": "aiCMS, AI Content Management System, 레거시 데이터 변환, DX 변환, AI-ready 콘텐츠, 문서 디지털 전환, HWP 변환, 정형 비정형 통합 저장, AI Q&A",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/legacy-data-dx-to-ai-ready-xml.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "aiCMS"
+        },
+        {
+          "@type": "Thing",
+          "name": "디지털 전환"
+        },
+        {
+          "@type": "Thing",
+          "name": "문서 변환"
+        },
+        {
+          "@type": "Thing",
+          "name": "AI Q&A"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/legacy-data-dx-to-ai-ready-xml.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "aiCMS와 일반 문서관리시스템(DMS)은 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "aiCMS는 기존 문서를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&A·AI 서비스에 연결하는 데 초점을 둡니다. 문서별 QA DB, AI 아바타, 맞춤형 챗봇 등 AI 서비스를 같은 플랫폼에서 제공하는 구조가 소개서의 핵심입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "HWP 파일도 변환되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3K소프트 소개서는 PDF, PPT, DOC, EXCEL, HWP 등을 W3C 표준문서로 변환한다고 설명합니다. 실제 변환 결과와 지원 버전은 상담·데모에서 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI가 문서에 없는 내용을 지어내지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소개서는 문서별 QA DB를 바탕으로 답변하는 구조를 설명하며, AI eLibrary 자료에서는 ‘Hallucination Zero’라는 표현을 사용합니다. 답변 정확도는 실제 데이터와 운영 정책에 따라 달라지므로 데모에서 검증 질문으로 확인하는 것이 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기존 시스템을 교체해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소개서는 기존 자료를 변환해 콘텐츠화하는 DX 방식을 설명합니다. 기존 시스템을 그대로 두고 문서 변환·저장 계층을 얹는 방식으로 검토할 수 있으며, 연동 범위는 상담에서 정합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/legacy-data-dx-to-ai-ready-xml.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략",
+          "item": "https://3ksoft.kr/blog/legacy-data-dx-to-ai-ready-xml.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>AutoXML 기술</p>
+        <h1 class="post-title">레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-23">2026년 12월 23일</time>
+          <span>읽는 시간 약 7분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/deploy-addon.webp" alt="기존 서버 옆에 보안 모듈을 덧대는 Add-on 연동 개념 이미지" width="1200" height="675" fetchpriority="high">
+        <figcaption>기존 자료를 버리지 않고, 변환해서 AI가 읽을 수 있는 콘텐츠로 바꾸는 것이 DX의 출발점입니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>aiCMS는 PDF·PPT·DOC·EXCEL·HWP 등 기존 자료를 <b>W3C 표준 XML 문서</b>로 바꿔 웹 브라우저에서 다국어·검색·배포·공유하게 하는 솔루션입니다.</li>
+          <li>변환된 자료는 <b>e-Book·e-Manual·e-Lecture Notes·e-Magazine</b> 콘텐츠가 되어 PB급 대용량 저장소에 통합됩니다.</li>
+          <li>그 위에서 <b>AI 아바타, 검색, 분석, 문서별 QA DB 기반 Q&amp;A, 맞춤형 챗봇</b>이 동작합니다.</li>
+          <li>보안은 <b>사용자 유형별 보안 등급</b>과 <b>블록체인 원본 검증</b>으로 나눠 적용합니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">기관이 이미 가진 자료는 버릴 수 없지만, 그대로는 AI가 읽지 못합니다. 3K소프트의 <b>aiCMS(AI Content Management System)</b>는 형식이 제각각인 기존 문서를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&amp;A로 연결하는 플랫폼입니다. 이 글은 aiCMS 소개서(병원특화형)를 기준으로 DX 변환의 구조와 도입 시 확인할 점을 정리합니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#what-is-aicms">aiCMS는 무엇이고 무엇을 바꾸나요?</a></li>
+          <li><a href="#dx">어떤 자료를 어떤 콘텐츠로 바꾸나요?</a></li>
+          <li><a href="#ai-service">변환된 콘텐츠 위에서 어떤 AI 서비스가 동작하나요?</a></li>
+          <li><a href="#security">aiCMS의 보안은 어떻게 설계되어 있나요?</a></li>
+          <li><a href="#check">aiCMS 도입 전 무엇을 확인해야 하나요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="what-is-aicms">aiCMS는 무엇이고 무엇을 바꾸나요?</h2>
+
+<p>3K소프트의 소개서는 aiCMS를 이렇게 정의합니다. <b>PDF, PPT, DOC, EXCEL, HWP 등을 AI 버전 W3C 표준문서로 변환하여 웹 브라우저를 통해 다국어 서비스, 검색, 배포, 공유를 하는 솔루션</b>입니다. 다양한 형식의 문서·데이터를 AI가 학습할 수 있는 콘텐츠로 바꾸고, 검색·분석·Q&amp;A·AI 서비스를 한 플랫폼에서 제공합니다.</p>
+<p>소개서가 제시하는 세 축은 <b>전환(DX) · 통합 저장 · AI 활용</b>입니다. 기존 자료를 대용량으로 변환·통합하고, 대용량 저장소에 모인 콘텐츠 위에서 AI 서비스를 제공하며, 보안과 블록체인으로 신뢰를 보장합니다. 대상은 기업·정부·연구소이고, 병원에 맞춘 형태가 <b>병원 특화형 AI eLibrary</b>입니다.</p>
+<div class="table-wrap">
+<table>
+<caption>aiCMS가 해결하려는 과제와 해법</caption>
+<thead><tr><th scope="col">과제</th><th scope="col">aiCMS의 해법</th></tr></thead>
+<tbody>
+<tr><th scope="row">형식이 제각각인 레거시 자료 — DB·오피스 문서·웹·이미지·영상이 흩어져 한 번에 찾고 활용하기 어렵다</th><td>DX: 다양한 형식의 문서를 W3C 표준인 View 있는 XML 형식으로 변환해 하나의 저장소로 통합</td></tr>
+<tr><th scope="row">AI가 읽지 못하는 문서 구조가 없는 파일은 검색·분석·Q&amp;A에 바로 쓰기 어렵다</th><td>AI가 이해할 수 있는 콘텐츠로 변환해 AI 서비스와 연결</td></tr>
+<tr><th scope="row">데이터 위변조 및 해킹 위험 — 계약서·증명서 원본 확인에 시간과 비용이 든다</th><td>AutoXML 보안 기술을 적용해 위변조와 유출 위험을 줄인다</td></tr>
+<tr><th scope="row">별도 프로그램 설치 필요 — 전용 뷰어·앱이 필요하고 사용자 확산이 느리다</th><td>별도 뷰어 없이 웹 브라우저만으로 모든 OS·디바이스에서 이용</td></tr>
+</tbody></table></div>
+<p class="table-note">3K소프트 aiCMS 소개서(병원특화형, 2026.11)의 WHY AICMS 구성을 정리했습니다.</p>
+
+        <h2 id="dx">어떤 자료를 어떤 콘텐츠로 바꾸나요?</h2>
+
+<p>aiCMS의 DX 변환은 <b>어떤 자료든 AI-ready 콘텐츠로</b> 바꾸는 단계입니다. 소개서는 입력 형식과 결과 콘텐츠를 구체적으로 적어 둡니다.</p>
+<div class="table-wrap">
+<table>
+<caption>aiCMS DX 변환 대상과 결과 콘텐츠</caption>
+<thead><tr><th scope="col">입력 자료</th><th scope="col">예시</th><th scope="col">변환 결과</th></tr></thead>
+<tbody>
+<tr><th scope="row">RDB</th><td>관계형 데이터베이스</td><td>구조화된 XML 문서</td></tr>
+<tr><th scope="row">PDF</th><td>논문, 진단서, 스캔 문서</td><td>검색·Q&amp;A가 가능한 표준 문서</td></tr>
+<tr><th scope="row">DOC / PPT</th><td>워드 문서, 발표 자료</td><td>e-Book, e-Lecture Notes 등</td></tr>
+<tr><th scope="row">HTML</th><td>웹 페이지</td><td>표준 콘텐츠</td></tr>
+<tr><th scope="row">이미지 / 동영상</th><td>사진·도면, 강의·홍보 영상</td><td>e-Magazine 등 멀티미디어 콘텐츠</td></tr>
+<tr><th scope="row">텍스트</th><td>일반 텍스트</td><td>구조화된 표준 문서</td></tr>
+</tbody></table></div>
+<p class="table-note">3K소프트 aiCMS 소개서의 ‘01 DX 변환’ 구성을 정리했습니다. 변환 품질은 원본 문서의 상태에 따라 달라질 수 있습니다.</p>
+<p>변환된 결과는 <b>e-Book, e-Manual, e-Lecture Notes, e-Magazine</b> 같은 디지털 콘텐츠로 서비스됩니다. 소개서는 목적에 맞는 형태를 제시합니다. e-Book은 환자 안내·보고서·진료 지침, e-Manual은 의료 장비·제품 매뉴얼의 목차 기반 탐색, e-Lecture Notes는 전공의·간호·직무 교육 강의 자료, e-Magazine은 사진·영상이 어우러진 매거진형 콘텐츠입니다.</p>
+<p>저장은 PB급 대용량 저장소를 기준으로 합니다. 소개서의 시스템 구조는 <b>Legacy Data → DX → e-Book·e-Manual·e-Lecture Notes·e-Magazine → 대용량 저장소(PB) → 검색·분석·Q&amp;A·AI 서비스 → Blockchain</b>의 흐름으로 그려집니다.</p>
+
+
+        <h2 id="ai-service">변환된 콘텐츠 위에서 어떤 AI 서비스가 동작하나요?</h2>
+
+<p>aiCMS의 AI 서비스는 “콘텐츠가 직접 답하는 AI 서비스”로 소개됩니다. 대용량 저장소에 모인 콘텐츠 위에서 검색·분석·Q&amp;A·AI 서비스가 동작하고, <b>문서별 QA DB</b>로 지식과 정보를 확장해 활용합니다.</p>
+<div class="table-wrap">
+<table>
+<caption>aiCMS의 AI 서비스 구성</caption>
+<thead><tr><th scope="col">서비스</th><th scope="col">역할</th></tr></thead>
+<tbody>
+<tr><th scope="row">AI 아바타</th><td>아바타가 콘텐츠를 안내하며 검색·분석·Q&amp;A를 대화형으로 제공</td></tr>
+<tr><th scope="row">검색</th><td>대용량 콘텐츠 전체에서 필요한 정보를 빠르게 탐색</td></tr>
+<tr><th scope="row">분석</th><td>축적된 콘텐츠를 빅데이터로 분석해 인사이트 도출</td></tr>
+<tr><th scope="row">Q&amp;A</th><td>문서별 QA DB를 바탕으로 질문에 바로 답변</td></tr>
+<tr><th scope="row">맞춤형 챗봇</th><td>개인 맞춤형 챗봇 기반 AI 서비스</td></tr>
+<tr><th scope="row">교환·다국어</th><td>문서 교환, 다국어 등 다양한 서비스로 확장</td></tr>
+</tbody></table></div>
+<p class="table-note">3K소프트 aiCMS 소개서의 ‘03 AI 서비스’ 구성을 정리했습니다.</p>
+<p>여기서 주목할 점은 AI가 <b>“인터넷 어딘가의 정보”가 아니라 우리 기관의 문서</b>를 근거로 답한다는 것입니다. 소개서는 문서별 QA DB를 강조하는데, 이는 답변의 근거를 문서로 좁힐 수 있다는 뜻입니다. 다만 AI 답변의 정확도와 오류 가능성은 실제 데이터와 운영 정책에 따라 달라지므로, 라이브 데모에서 검증 질문으로 확인하는 것이 좋습니다.</p>
+
+
+        <h2 id="security">aiCMS의 보안은 어떻게 설계되어 있나요?</h2>
+
+<p>aiCMS는 보안을 두 축으로 나눕니다. 첫째는 <b>상황에 맞는 보안 적용</b>입니다. 보안 DB를 별도로 두고 사용자 유형별로 보안 등급을 다르게 적용해 개인용·공유용 등으로 나누어 서비스합니다. 의사, 간호사, 직원·의료기사, 환자·보호자처럼 사용자마다 다른 DB를 보게 됩니다.</p>
+<p>둘째는 <b>블록체인 원본 검증</b>입니다. 각종 증명서를 블록체인에 기록해 위변조를 막고, 언제든 원본 여부를 검증할 수 있습니다. 소개서에는 수술확인서, 진단서, 의사소견서, 진료확인서, 입퇴원확인서가 예로 적혀 있습니다. 동의서와 교육 이수증도 기록 대상으로 제시합니다.</p>
+<p>여기에 더해 3K소프트의 AutoXML 보안 기술은 문서 태그 값을 암호화해 민감한 부분만 잠그는 기능을 제공합니다. 이 두 보안 축에 대한 자세한 설명은 <a href="autoxml-tag-value-encryption-security-engine.html">AutoXML 보안 기술 개요</a>와 <a href="medical-records-certificate-integrity-blockchain.html">의무기록·진단서 위변조 방지</a>에서 다뤘습니다.</p>
+
+
+        <h2 id="check">aiCMS 도입 전 무엇을 확인해야 하나요?</h2>
+
+<div class="checklist"><h3>aiCMS DX 도입 체크리스트</h3><ul><li>변환할 레거시 자료의 형식·분량·스캔 품질을 목록화했는가</li><li>어떤 콘텐츠(e-Book·e-Manual·e-Lecture Notes·e-Magazine)로 서비스할지 정했는가</li><li>사용자 유형별로 허용할 문서 범위와 보안 등급을 정했는가</li><li>문서별 QA DB에 넣을 핵심 문서와 예상 질문을 준비했는가</li><li>블록체인 원본 검증이 필요한 증명서·동의서 목록을 정했는가</li><li>기존 시스템(ERP·EMR·그룹웨어)과의 연동 필요 여부를 확인했는가</li><li>데모에서 변환 결과와 AI Q&amp;A의 답변 근거를 확인했는가</li></ul></div>
+<p>aiCMS는 “문서를 AI가 이해하는 지식으로 바꾸는 가장 빠른 방법”이라는 문구로 소개됩니다. 다만 변환·AI·보안 모두 대상 범위를 정하는 일이 먼저이므로, 소규모 파일럿 문서로 결과를 확인한 뒤 확대하는 접근이 안전합니다.</p>
+
+
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="autoxml-vs-html5-xml-structured-unstructured.html">HTML5 vs XML vs AutoXML: 정형·비정형 데이터를 하나의 문서로 다루는 구조 비교</a> · <a href="hospital-aicms-ai-elibrary-guide.html">병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리</a> · <a href="ai-elibrary-public-university-adoption.html">대학·공공기관 AI eLibrary 도입 가이드: PDF·레거시 문서를 XML 디지털 콘텐츠로 바꾸는 방법</a></div>
+
+        <div class="post-cta">
+          <h2>기존 문서를 AI가 읽는 콘텐츠로 바꾸는 방법을 확인해 보세요</h2>
+          <p>보유 자료의 형식과 활용 목적을 알려 주시면 DX 변환 범위, AI Q&A 시나리오, 보안 등급 설계를 정리해 드립니다. 상담은 도입 상담 폼과 이메일로 접수합니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>aiCMS와 일반 문서관리시스템(DMS)은 무엇이 다른가요?</summary>
+          <div class="answer">aiCMS는 기존 문서를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&A·AI 서비스에 연결하는 데 초점을 둡니다. 문서별 QA DB, AI 아바타, 맞춤형 챗봇 등 AI 서비스를 같은 플랫폼에서 제공하는 구조가 소개서의 핵심입니다.</div>
+        </details>
+        <details>
+          <summary>HWP 파일도 변환되나요?</summary>
+          <div class="answer">3K소프트 소개서는 PDF, PPT, DOC, EXCEL, HWP 등을 W3C 표준문서로 변환한다고 설명합니다. 실제 변환 결과와 지원 버전은 상담·데모에서 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>AI가 문서에 없는 내용을 지어내지 않나요?</summary>
+          <div class="answer">소개서는 문서별 QA DB를 바탕으로 답변하는 구조를 설명하며, AI eLibrary 자료에서는 ‘Hallucination Zero’라는 표현을 사용합니다. 답변 정확도는 실제 데이터와 운영 정책에 따라 달라지므로 데모에서 검증 질문으로 확인하는 것이 안전합니다.</div>
+        </details>
+        <details>
+          <summary>기존 시스템을 교체해야 하나요?</summary>
+          <div class="answer">소개서는 기존 자료를 변환해 콘텐츠화하는 DX 방식을 설명합니다. 기존 시스템을 그대로 두고 문서 변환·저장 계층을 얹는 방식으로 검토할 수 있으며, 연동 범위는 상담에서 정합니다.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: aiCMS 소개서(상세버전_병원특화형, 2026.11) — OVERVIEW, WHY AICMS, ARCHITECTURE, DX 변환, 디지털 콘텐츠, AI 서비스, 보안·블록체인, KEY FEATURES 10, USE CASE.</li>
+          <li>차세대 스마트 AI 대학 자료의 AutoXML eLibrary Platform·Architecture 설명을 함께 참고했습니다.</li>
+          <li>AI 답변 품질·Hallucination Zero 같은 표현은 3K소프트 자료의 주장이며, 실제 성능은 데모와 검증 질문으로 확인해 주세요.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 23일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

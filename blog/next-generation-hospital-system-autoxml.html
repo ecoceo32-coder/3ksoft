@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="3K소프트의 차세대 병원 시스템 자료를 기준으로 기존 병원 시스템(AS-IS)의 9가지 과제, 기존 DB·EMR·OCS와 연동하는 Hybrid 방식, AI 종합상황판·내부·외부 통합으로 가는 TO-BE 구조를 정리했습니다.">
+<meta name="keywords" content="차세대 병원 시스템, 병원 AX, 병원 시스템 개선, EMR OCS PACS 통합, HL7 표준, 의료 데이터 통합, AutoXML 병원, 병원 디지털 전환">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/next-generation-hospital-system-autoxml.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리">
+<meta property="og:description" content="3K소프트의 차세대 병원 시스템 자료를 기준으로 기존 병원 시스템(AS-IS)의 9가지 과제, 기존 DB·EMR·OCS와 연동하는 Hybrid 방식, AI 종합상황판·내부·외부 통합으로 가는 TO-BE 구조를 정리했습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/next-generation-hospital-system-autoxml.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T20:38:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T20:38:00+09:00">
+<meta property="article:section" content="병원·의료">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리">
+<meta name="twitter:description" content="3K소프트의 차세대 병원 시스템 자료를 기준으로 기존 병원 시스템(AS-IS)의 9가지 과제, 기존 DB·EMR·OCS와 연동하는 Hybrid 방식, AI 종합상황판·내부·외부 통합으로 가는 TO-BE 구조를 정리했습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/next-generation-hospital-system-autoxml.html#article",
+      "headline": "AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리",
+      "description": "3K소프트의 차세대 병원 시스템 자료를 기준으로 기존 병원 시스템(AS-IS)의 9가지 과제, 기존 DB·EMR·OCS와 연동하는 Hybrid 방식, AI 종합상황판·내부·외부 통합으로 가는 TO-BE 구조를 정리했습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/ind-hospital.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-23T20:38:00+09:00",
+      "dateModified": "2026-12-23T20:38:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "병원·의료",
+      "keywords": "차세대 병원 시스템, 병원 AX, 병원 시스템 개선, EMR OCS PACS 통합, HL7 표준, 의료 데이터 통합, AutoXML 병원, 병원 디지털 전환",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/next-generation-hospital-system-autoxml.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "차세대 병원 시스템"
+        },
+        {
+          "@type": "Thing",
+          "name": "병원 AX"
+        },
+        {
+          "@type": "Thing",
+          "name": "EMR 연동"
+        },
+        {
+          "@type": "Thing",
+          "name": "의료 데이터"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/next-generation-hospital-system-autoxml.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "기존 EMR을 새로 사야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3K소프트 자료는 기존 시스템 작동과 별도로 AutoXML 기반 시스템을 구축해 기존 DB·EMR·OCS·검색에 데이터를 연동하는 Hybrid 방식을 제시합니다. 기존 EMR을 유지하면서 연동하는 접근이 우선입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "차세대 병원 시스템의 핵심은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자료 기준으로는 데이터 활용중심 전환, 코드화·구조화된 임상정보, 비정형 데이터 통합, HL7 등 표준 데이터 지원, AI·빅데이터·블록체인 확장, AI 종합상황판을 통한 통합 관리를 제시합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "외부 기관과도 연계되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자료는 질병관리청, 국민건강보험, 건강보험심사평가원, 보험회사, 보건복지부 등 외부 시스템과의 통합을 TO-BE에 포함합니다. 실제 연계는 기관별 데이터 규격과 협의가 필요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "도입 기간과 비용은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연동 대상 시스템과 문서 범위에 따라 달라집니다. 대상 범위를 정리한 뒤 파일럿과 단계별 일정·견적을 제시하는 방식이 안전합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/next-generation-hospital-system-autoxml.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리",
+          "item": "https://3ksoft.kr/blog/next-generation-hospital-system-autoxml.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>병원·의료</p>
+        <h1 class="post-title">AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-23">2026년 12월 23일</time>
+          <span>읽는 시간 약 7분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/ind-hospital.webp" alt="병원·의료기관의 보안을 표현한 이미지" width="1200" height="675" fetchpriority="high">
+        <figcaption>병원 시스템의 과제는 데이터가 아니라 데이터를 담는 구조에서 시작됩니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>기존 병원 시스템은 정형 데이터(DB)와 비정형 데이터(PDF·PPT·이미지)가 나뉘어 있고, 화면을 위해 별도 프로그래밍이 필요합니다.</li>
+          <li>3K소프트는 <b>기존 시스템과 별도로 AutoXML 기반 시스템을 구축해 연동하는 Hybrid 방식</b>을 제시합니다.</li>
+          <li>목표(TO-BE)는 <b>AI 종합상황판</b>에서 검색·분석·교환·통합·보안·빅데이터를 한 플랫폼에서 처리하고, 내부(EMR·OCS·PACS·NIS·PIS)와 외부(질병관리청·심평원 등)를 통합하는 구조입니다.</li>
+          <li>데이터 신뢰성은 <b>메타 블록체인</b>과 표준 데이터(HL7) 지원으로 보강합니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">병원의 디지털 전환은 “전자차트를 새로 사는 일”이 아니라 <b>흩어진 데이터를 어떤 구조로 다시 담느냐</b>의 문제입니다. 3K소프트의 ‘차세대 병원 시스템’ 자료(2026.11)는 AS-IS의 문제를 9가지로 정리하고, Hybrid 방식과 TO-BE 구조를 제시합니다. 이 글은 자료의 순서를 따라 차세대 병원 시스템의 전체 그림을 정리합니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#asis">기존 병원 시스템(AS-IS)에는 어떤 문제가 있나요?</a></li>
+          <li><a href="#hybrid">Hybrid 병원 시스템은 어떻게 작동하나요?</a></li>
+          <li><a href="#tobe">TO-BE: 차세대 병원 시스템은 무엇을 하나요?</a></li>
+          <li><a href="#why-autoxml">왜 병원에 AutoXML이 어울리나요?</a></li>
+          <li><a href="#standard">HL7 등 표준 데이터와 외부 연계는 왜 중요한가요?</a></li>
+          <li><a href="#check">차세대 병원 시스템 검토 체크리스트</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="asis">기존 병원 시스템(AS-IS)에는 어떤 문제가 있나요?</h2>
+
+<p>자료는 기존 구조를 이렇게 설명합니다. <b>DB를 구축해 정형 데이터를 저장하고, 이를 보기 위해 프로그래밍으로 화면(View)을 구현</b>합니다. <b>비정형 데이터는 PDF·PPT·이미지 등 파일로 따로 저장</b>됩니다. 서비스를 구현하는 데 시간과 비용이 많이 들고 어려움이 많습니다.</p>
+<p>자료가 꼽는 과제는 아홉 가지입니다.</p>
+<ul>
+<li>입력 중심(Data Entry Focused) 시스템</li>
+<li>비구조화된(Free Text) 임상자료</li>
+<li>단순 Paperless 위주의 EMR, 서식 의존적 시스템</li>
+<li>MRI·CT·DICOM 등 비정형 데이터 처리 및 시스템 통합의 어려움</li>
+<li>시스템 통합·분석·정리 서비스의 어려움</li>
+<li>AI·빅데이터·블록체인 등 서비스 확장이 어렵고 비용이 많이 발생</li>
+<li>표준 데이터 지원의 어려움</li>
+<li>데이터 보안의 어려움</li>
+<li>서비스 수정이 어렵고 구축·수정 비용이 많이 발생</li>
+</ul>
+<p>이 과제들은 따로따로가 아니라 서로 얽혀 있습니다. 데이터가 입력 중심으로만 쌓이면 구조화된 임상정보가 부족하고, 구조가 없으면 통합·분석·AI 확장이 어려워집니다.</p>
+
+
+        <h2 id="hybrid">Hybrid 병원 시스템은 어떻게 작동하나요?</h2>
+
+<p>3K소프트의 해법은 <b>기존 시스템을 갈아엎지 않는 것</b>입니다. 자료는 “AutoXML 기반의 Hybrid 병원 시스템은 기존 시스템 작동과 별도로 시스템을 구축하여 원래 작동하는 시스템에 지장 없이 작동합니다. 또한 기존에 사용하는 시스템(기존 DB, EMR, OCS, 검색 등)에 데이터를 연동하여 시스템 간의 호환성을 보장합니다”라고 설명합니다.</p>
+<div class="table-wrap">
+<table>
+<caption>기존 병원 시스템(AS-IS)과 AutoXML 기반 하이브리드의 비교</caption>
+<thead><tr><th scope="col">항목</th><th scope="col">기존 병원 시스템(AS-IS)</th><th scope="col">AutoXML 기반 Hybrid·TO-BE</th></tr></thead>
+<tbody>
+<tr><th scope="row">데이터 중심</th><td>입력 중심(Data Entry Focused)</td><td>데이터 활용중심(Data Retrieval Focused)</td></tr>
+<tr><th scope="row">임상정보</th><td>비구조화된(Free Text) 임상자료</td><td>코드화·구조화된 임상정보, 구조화 입력 지원</td></tr>
+<tr><th scope="row">시스템 성격</th><td>서식 의존적 시스템</td><td>콘텐츠 기반 시스템(Contents Driven System)</td></tr>
+<tr><th scope="row">비정형 데이터</th><td>PDF·PPT·이미지 개별 저장, DICOM 처리 어려움</td><td>MRI·CT·DICOM 등 비정형 데이터 관리·통합</td></tr>
+<tr><th scope="row">확장성</th><td>AI·빅데이터·블록체인 확장 어렵고 비용 큼</td><td>확장이 쉽고 비용이 적게 발생</td></tr>
+<tr><th scope="row">표준</th><td>표준 데이터 지원 어려움</td><td>HL7 등 표준 데이터 지원</td></tr>
+<tr><th scope="row">보안</th><td>데이터 보안 어려움</td><td>데이터 보안이 쉬움</td></tr>
+<tr><th scope="row">수정·비용</th><td>서비스 수정 어렵고 구축·수정 비용 큼</td><td>서비스 수정 쉽고 구축·수정 비용 적게 발생</td></tr>
+</tbody></table></div>
+<p class="table-note">3K소프트 ‘차세대 병원 시스템’(2026.11)의 AS-IS·HOW-TO·TO-BE 페이지를 정리했습니다. 효과를 보장하는 수치가 아니라 자료가 제시하는 방향입니다.</p>
+
+        <h2 id="tobe">TO-BE: 차세대 병원 시스템은 무엇을 하나요?</h2>
+
+<p>자료의 TO-BE는 세 가지로 요약됩니다.</p>
+<ol class="steps"><li><b>AI 종합상황판</b><span>모든 데이터를 실시간으로 모니터링하고 통합 관리합니다.</span></li><li><b>하나의 플랫폼</b><span>검색, 분석, 교환, 통합, 보안, 빅데이터 처리를 하나의 플랫폼 안에서 수행합니다.</span></li><li><b>메타 블록체인</b><span>메타 블록체인 기술과 결합해 데이터 신뢰성을 강화합니다.</span></li><li><b>내부 통합</b><span>EMR(기록), OCS(처방), PACS(영상), NIS(간호), PIS(약제) 등 내부 시스템을 통합합니다.</span></li><li><b>외부 통합</b><span>질병관리청, 국민건강보험, 건강보험심사평가원, 보험회사, 보건복지부 등 외부 기관과 연계합니다.</span></li></ol>
+<p>여기서 중요한 점은 <b>내부 통합과 외부 통합을 같은 구조 위에서</b> 다룬다는 것입니다. 병원 안의 기록·처방·영상·간호·약제 데이터와 외부 기관 제출·심사 자료가 같은 표준 문서 구조를 쓰면, 별도 연계 프로그램을 계속 늘리지 않아도 됩니다.</p>
+<div class="callout"><b>도입 현실 점검.</b> 자료는 방향과 구조를 제시합니다. 실제 도입에서는 연동할 기존 시스템의 범위(EMR·OCS·PACS 중 무엇부터), 외부 연계 기관의 데이터 규격, 단계별 일정을 먼저 정해야 합니다.</div>
+
+        <h2 id="why-autoxml">왜 병원에 AutoXML이 어울리나요?</h2>
+
+<p>병원 데이터는 <b>정형과 비정형의 비중이 모두 큰</b> 영역입니다. 검사 수치·처방·진료 코드는 정형이지만, 진단서·소견서·영상 판독문·동의서·지침서는 문서와 파일입니다. 그래서 정형만 잘 다루는 구조로는 부족하고, 문서까지 표준 구조로 담는 AutoXML의 특성이 맞습니다.</p>
+<p>또한 병원은 <b>환자 식별 정보</b>를 다루기 때문에 태그 단위 선택 암호화가 유용합니다. 환자 이름·주민등록번호·진단명은 잠그고, 진료과·검사항목·통계코드는 평문으로 두어 연구·통계 활용을 유지할 수 있습니다. 진단서·수술확인서 같은 증명서는 블록체인 원본 검증으로 위변조를 막는 구조가 함께 제시됩니다. 이 내용은 <a href="hospital-aicms-ai-elibrary-guide.html">병원형 aiCMS</a>와 <a href="medical-records-certificate-integrity-blockchain.html">의무기록·증명서 원본 검증</a>에서 더 자세히 다뤘습니다.</p>
+
+
+        <h2 id="standard">HL7 등 표준 데이터와 외부 연계는 왜 중요한가요?</h2>
+
+<p>3K소프트 자료는 Hybrid·TO-BE의 도입효과로 <b>HL7 등 표준 데이터 지원</b>을 꼽습니다. HL7은 의료 정보 교환에 널리 쓰이는 표준으로, 외부 기관이나 다른 병원 시스템과 진료 정보를 주고받을 때 규격을 맞추는 데 쓰입니다. 자료는 여기에 더해 질병관리청·국민건강보험·건강보험심사평가원·보험회사·보건복지부 등 외부 기관과의 통합을 TO-BE 구조에 포함합니다.</p>
+<p>병원 입장에서 표준 데이터 지원은 두 가지 의미가 있습니다. 첫째, <b>외부 제출·심사 업무</b>에서 형식 오류로 인한 반복 작업을 줄입니다. 둘째, <b>새 시스템을 붙일 때마다 연계 프로그램을 새로 만드는 일</b>을 줄입니다. AutoXML이 태그 구조로 문서를 표준화하는 이유도 여기에 있습니다.</p>
+<p>다만 HL7 버전과 DICOM 등 영상 표준의 지원 범위는 제품·구축 범위에 따라 다르므로, 도입 검토에서는 어떤 표준 인터페이스가 지원되는지, 추가 개발이 필요한지를 문서로 확인하는 것이 좋습니다.</p>
+
+
+        <h2 id="check">차세대 병원 시스템 검토 체크리스트</h2>
+
+<div class="checklist"><h3>차세대 병원 시스템 도입 검토 체크리스트</h3><ul><li>현재 EMR·OCS·PACS·NIS·PIS 중 어디부터 연동할지 우선순위를 정했는가</li><li>정형·비정형 데이터 현황과 DICOM 등 영상 연계 범위를 파악했는가</li><li>HL7 등 표준 데이터 지원이 필요한 영역을 확인했는가</li><li>내부 통합과 외부 기관 연계(질병관리청·심평원 등)의 목표를 정했는가</li><li>환자 식별 항목 등 태그 단위로 잠글 항목을 정했는가</li><li>기존 시스템에 지장 없이 단계적으로 적용할 Hybrid 범위를 정했는가</li><li>라이브 데모에서 구조화 입력·검색·AI Q&amp;A 시나리오를 확인했는가</li></ul></div>
+<p>차세대 병원 시스템은 한 번에 완성되는 목표가 아니라 <b>기존 시스템 위에 구조를 한 겹씩 쌓는 과정</b>으로 보는 것이 현실적입니다.</p>
+
+
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="hospital-hybrid-system-emr-ocs-integration.html">기존 EMR을 바꾸지 않고 병원 시스템을 확장하는 법: Hybrid 병원 시스템 도입 전략</a> · <a href="hospital-aicms-ai-elibrary-guide.html">병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리</a> · <a href="hospital-ax-adoption-checklist.html">병원 AI 전환(AX) 도입 체크리스트: 중소·종합병원이 먼저 정할 10가지</a></div>
+
+        <div class="post-cta">
+          <h2>우리 병원 시스템의 AS-IS·TO-BE를 함께 정리해 드립니다</h2>
+          <p>병원 규모와 현재 사용 중인 EMR·OCS·PACS 구성을 알려 주시면 Hybrid 연동 범위와 데모 시나리오를 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>기존 EMR을 새로 사야 하나요?</summary>
+          <div class="answer">3K소프트 자료는 기존 시스템 작동과 별도로 AutoXML 기반 시스템을 구축해 기존 DB·EMR·OCS·검색에 데이터를 연동하는 Hybrid 방식을 제시합니다. 기존 EMR을 유지하면서 연동하는 접근이 우선입니다.</div>
+        </details>
+        <details>
+          <summary>차세대 병원 시스템의 핵심은 무엇인가요?</summary>
+          <div class="answer">자료 기준으로는 데이터 활용중심 전환, 코드화·구조화된 임상정보, 비정형 데이터 통합, HL7 등 표준 데이터 지원, AI·빅데이터·블록체인 확장, AI 종합상황판을 통한 통합 관리를 제시합니다.</div>
+        </details>
+        <details>
+          <summary>외부 기관과도 연계되나요?</summary>
+          <div class="answer">자료는 질병관리청, 국민건강보험, 건강보험심사평가원, 보험회사, 보건복지부 등 외부 시스템과의 통합을 TO-BE에 포함합니다. 실제 연계는 기관별 데이터 규격과 협의가 필요합니다.</div>
+        </details>
+        <details>
+          <summary>도입 기간과 비용은 어떻게 되나요?</summary>
+          <div class="answer">연동 대상 시스템과 문서 범위에 따라 달라집니다. 대상 범위를 정리한 뒤 파일럿과 단계별 일정·견적을 제시하는 방식이 안전합니다.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: 차세대 병원 시스템(Next-Generation Hospital System, 3K GROUP·AutoXML, 2026.11) — AS-IS 1. 기존 병원 시스템, HOW-TO 2. Hybrid 병원 시스템, TO-BE 3. 차세대 병원 시스템.</li>
+          <li>자료의 도입효과 항목은 방향성 서술이며, 실제 효과·일정·비용은 병원 환경과 연동 범위에 따라 달라집니다.</li>
+          <li>구축 사례·레퍼런스는 3K소프트 공개 자료가 기준이며 최근 실적은 상담에서 확인해 주세요.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 23일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

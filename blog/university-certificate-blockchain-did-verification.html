@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대학 증명서 위변조 방지와 DID·블록체인 학사 신뢰 시스템: 무엇을 기록하고 무엇을 검증하나 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="졸업장·성적증명서·학사 기록의 위변조를 블록체인과 DID로 검증하는 차세대 스마트 AI 대학의 구조를 정리했습니다. 원본 증명, DID 신원확인, 전자투표·설문 예시, 대리 학습·대리 시험 차단까지 자료 기준으로 설명합니다.">
+<meta name="keywords" content="증명서 위변조 방지, 블록체인 학위 증명, DID, 분산신원인증, 대학 증명서 발급, 학사 신뢰 시스템, 전자투표 블록체인, 대리시험 방지">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/university-certificate-blockchain-did-verification.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="대학 증명서 위변조 방지와 DID·블록체인 학사 신뢰 시스템: 무엇을 기록하고 무엇을 검증하나">
+<meta property="og:description" content="졸업장·성적증명서·학사 기록의 위변조를 블록체인과 DID로 검증하는 차세대 스마트 AI 대학의 구조를 정리했습니다. 원본 증명, DID 신원확인, 전자투표·설문 예시, 대리 학습·대리 시험 차단까지 자료 기준으로 설명합니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/university-certificate-blockchain-did-verification.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T20:32:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T20:32:00+09:00">
+<meta property="article:section" content="대학·공공 도입">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="대학 증명서 위변조 방지와 DID·블록체인 학사 신뢰 시스템: 무엇을 기록하고 무엇을 검증하나">
+<meta name="twitter:description" content="졸업장·성적증명서·학사 기록의 위변조를 블록체인과 DID로 검증하는 차세대 스마트 AI 대학의 구조를 정리했습니다. 원본 증명, DID 신원확인, 전자투표·설문 예시, 대리 학습·대리 시험 차단까지 자료 기준으로 설명합니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/university-certificate-blockchain-did-verification.html#article",
+      "headline": "대학 증명서 위변조 방지와 DID·블록체인 학사 신뢰 시스템: 무엇을 기록하고 무엇을 검증하나",
+      "description": "졸업장·성적증명서·학사 기록의 위변조를 블록체인과 DID로 검증하는 차세대 스마트 AI 대학의 구조를 정리했습니다. 원본 증명, DID 신원확인, 전자투표·설문 예시, 대리 학습·대리 시험 차단까지 자료 기준으로 설명합니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/ind-education.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-23T20:32:00+09:00",
+      "dateModified": "2026-12-23T20:32:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "대학·공공 도입",
+      "keywords": "증명서 위변조 방지, 블록체인 학위 증명, DID, 분산신원인증, 대학 증명서 발급, 학사 신뢰 시스템, 전자투표 블록체인, 대리시험 방지",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/university-certificate-blockchain-did-verification.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "증명서 위변조 방지"
+        },
+        {
+          "@type": "Thing",
+          "name": "블록체인"
+        },
+        {
+          "@type": "Thing",
+          "name": "DID"
+        },
+        {
+          "@type": "Thing",
+          "name": "학사 신뢰 시스템"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/university-certificate-blockchain-did-verification.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "블록체인 증명서는 위조가 불가능한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공식 자료는 블록체인 분산원장으로 진본을 증명해 위변조를 막는다고 설명합니다. 다만 기록 항목과 검증 절차가 어떻게 설계됐는지에 따라 실제 효과가 달라지므로, ‘불가능’이라는 표현보다 구현 범위를 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DID는 무엇이며 증명서와 어떤 관계가 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DID는 분산신원인증으로, 중앙기관 대신 분산원장 기반으로 신원을 확인하는 방식입니다. 자료는 DID 신원확인과 블록체인 원본 인증을 함께 설명하며, 증명서 인증·전자투표·설문조사에 같은 원리를 적용할 수 있다고 밝힙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "개인정보가 블록체인에 남지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "블록체인 기록은 삭제가 어렵기 때문에 일반적으로 원본 문서 전체가 아니라 검증에 필요한 정보만 기록합니다. 3K소프트 공개 자료에는 기록 항목이 상세히 나와 있지 않으므로 도입 상담에서 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "국제적으로도 통용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자료는 세계 어디서나 투명하게 검증이 가능하고 국제 취업·대학원 지원 시 경쟁력이 강화된다고 설명합니다. 실제 해외 기관의 검증 방식·호환성은 도입 검토에서 확인해야 합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/university-certificate-blockchain-did-verification.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "대학 증명서 위변조 방지와 DID·블록체인 학사 신뢰 시스템: 무엇을 기록하고 무엇을 검증하나",
+          "item": "https://3ksoft.kr/blog/university-certificate-blockchain-did-verification.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>대학·공공 도입</p>
+        <h1 class="post-title">대학 증명서 위변조 방지와 DID·블록체인 학사 신뢰 시스템: 무엇을 기록하고 무엇을 검증하나</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-23">2026년 12월 23일</time>
+          <span>읽는 시간 약 6분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/ind-education.webp" alt="교육·대학의 디지털 전환을 표현한 이미지" width="1200" height="675" fetchpriority="high">
+        <figcaption>증명서의 신뢰는 종이와 도장이 아니라 검증 가능한 기록에서 나옵니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>졸업장·성적증명서는 <b>위조 위험, 복잡한 발급 절차, 분실 시 재발급 비용</b> 문제를 갖고 있습니다.</li>
+          <li>3K소프트 자료는 <b>블록체인 분산원장</b>으로 진본을 증명하고 <b>DID 신원확인</b>으로 본인을 확인하는 구조를 제시합니다.</li>
+          <li>같은 원리를 <b>전자투표·설문조사·증명서 인증</b>에 적용할 수 있다고 설명합니다.</li>
+          <li>교육 시스템에서는 <b>실시간 감독 시스템</b>으로 대리 학습·대리 시험·데이터 변조를 차단하는 방향도 제시됩니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">기업과 대학원은 지원자가 낸 졸업장·성적증명서가 진짜인지 확인해야 합니다. 3K소프트의 ‘차세대 스마트 AI 대학’ 자료는 종이 기반 증명서의 위험을 짚고, <b>블록체인 분산원장과 DID(분산신원인증)</b>로 진본을 증명하는 구조를 제시합니다. 이 글은 무엇을 기록하고 무엇을 검증하는지, 그리고 어디까지 확인해야 하는지를 정리합니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#problem">종이 기반 증명서는 왜 신뢰하기 어렵나요?</a></li>
+          <li><a href="#blockchain">블록체인 원본 증명은 어떻게 작동하나요?</a></li>
+          <li><a href="#education">교육 시스템 전반으로 어떻게 확장되나요?</a></li>
+          <li><a href="#privacy">증명서에 개인정보가 들어가는데 괜찮나요?</a></li>
+          <li><a href="#office">입학·졸업 사무에서는 어떻게 쓰이나요?</a></li>
+          <li><a href="#check">대학 증명서 신뢰 시스템 체크리스트</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="problem">종이 기반 증명서는 왜 신뢰하기 어렵나요?</h2>
+
+<p>자료는 현재 증명서 체계의 문제를 이렇게 적습니다. 문서 조작이 가능하고 위변조 검증에 취약하며, 졸업장·성적증명서 같은 종이 기반 증명서는 위조 위험이 있고 국제적 신뢰도 추락의 요인이 됩니다. 신뢰 검증 절차도 복잡하고, 서류 발급 절차도 복잡하고 느리며 분실하면 재발급 비용이 듭니다.</p>
+<p>대학 입장에서도 부담입니다. 졸업생이 늘수록 발급 민원이 늘고, 해외 기관의 확인 요청에 대응할 행정 인력이 필요합니다. 종이 증명서는 발급 이후의 변경·폐기 이력도 남기 어렵습니다.</p>
+
+
+        <h2 id="blockchain">블록체인 원본 증명은 어떻게 작동하나요?</h2>
+
+<p>자료의 설명은 이렇습니다. <b>블록체인 분산원장을 활용해 진본을 증명하면 세계 어디서나 투명하게 검증이 가능하고, 증명서의 위변조를 막을 수 있으며, 서류 발급이 간편해진다</b>는 것입니다. 자료는 또 <b>DID(분산신원인증)</b> 신원 확인과 블록체인 원본 인증의 예로 전자투표를 듭니다. 본인 인증을 통해 전자 투표를 하고, 투표한 용지 원본이 블록체인에 기록되어 언제든지 원본을 확인할 수 있다는 것입니다.</p>
+<p>이처럼 투표뿐 아니라 <b>AutoXML 기술로 투명한 DID 신원확인, 설문조사, 증명서 인증</b> 등이 가능하다고 자료는 설명합니다. 핵심은 “원본이 무엇인지”를 기록해 두고, 누구나 그 기록과 제출된 문서를 대조할 수 있게 하는 것입니다.</p>
+<div class="table-wrap">
+<table>
+<caption>문서·기록별 기존 방식의 위험과 블록체인·DID 방식</caption>
+<thead><tr><th scope="col">구분</th><th scope="col">종이·기존 방식</th><th scope="col">블록체인·DID 방식</th></tr></thead>
+<tbody>
+<tr><th scope="row">졸업장·성적증명서</th><td>위조·변조 위험, 확인 절차 복잡</td><td>분산원장으로 진본 여부 검증</td></tr>
+<tr><th scope="row">발급 절차</th><td>방문·발급 대기, 분실 시 재발급 비용</td><td>간편 발급, 어디서나 확인</td></tr>
+<tr><th scope="row">본인 확인</th><td>대면·사본 확인</td><td>DID(분산신원인증)로 신원 확인</td></tr>
+<tr><th scope="row">투표·설문</th><td>용지 위조·집계 신뢰 문제</td><td>투표 용지 원본을 블록체인에 기록·확인</td></tr>
+<tr><th scope="row">시험·학습</th><td>대리 시험·데이터 변조 구분 어려움</td><td>실시간 감독 시스템·블록체인 인증(자료 제시)</td></tr>
+</tbody></table></div>
+<p class="table-note">3K소프트 ‘차세대 스마트 AI 대학’ 자료(Slide 7~8, 20)의 설명을 정리했습니다.</p>
+
+        <h2 id="education">교육 시스템 전반으로 어떻게 확장되나요?</h2>
+
+<p>자료(Slide 20)는 <b>AI 및 블록체인 기반 교육 시스템</b>을 설명합니다. 3K 교육 시스템은 <b>DID</b>와 <b>실시간 감독 시스템</b>을 탑재해 대리 학습, 대리 시험, 데이터 변조 등을 차단하며, <b>eBook·eTest와 블록체인 인증</b>을 통해 자격 취득의 대외적 신뢰성과 무결성을 확보하고 글로벌 수준의 검증 가능한 교육 생태계를 구현한다는 것입니다.</p>
+<p>증명서 원본 증명이 “결과”를 신뢰하게 한다면, eTest와 실시간 감독은 “과정”을 신뢰하게 합니다. 두 가지가 함께 있을 때 학위·자격의 신뢰가 완성됩니다.</p>
+<div class="callout"><b>확인할 점.</b> 자료에는 “원천적으로 차단”, “신뢰성을 확실히 확보” 같은 표현이 있습니다. 이런 표현은 자료의 주장으로 읽고, 실제로는 어떤 항목을 블록체인에 기록하는지, 검증 주체와 절차가 무엇인지, 개인정보가 블록체인에 남지 않는지를 확인하는 것이 중요합니다.</div>
+
+        <h2 id="privacy">증명서에 개인정보가 들어가는데 괜찮나요?</h2>
+
+<p>증명서에는 이름·생년월일·학번·성적 같은 개인정보가 들어갑니다. 그래서 블록체인 기록과 개인정보 보호는 함께 설계해야 합니다. 3K소프트 자료는 별도로 <b>AutoXML 보안 기술</b>과 <b>사용자별 보안 등급</b>을 제시합니다.</p>
+<ul>
+<li><b>태그 단위 암호화</b> — 증명서 안 민감한 태그 값을 암호화합니다.</li>
+<li><b>열람 조건</b> — 지역·시간·열람횟수 조건으로 열람 범위를 제한합니다.</li>
+<li><b>사용자별 보안 등급</b> — 사용자 유형별로 보안 등급을 다르게 적용합니다.</li>
+<li><b>기록 최소화</b> — 블록체인에는 원본 문서 전체가 아니라 검증에 필요한 정보만 기록하는 설계가 필요합니다.</li>
+</ul>
+<p>이 부분은 <a href="medical-records-certificate-integrity-blockchain.html">의무기록·진단서 위변조 방지</a>에서 병원 사례로 더 자세히 다뤘습니다.</p>
+
+
+        <h2 id="office">입학·졸업 사무에서는 어떻게 쓰이나요?</h2>
+
+<p>대학 행정에서 증명서·기록 신뢰는 입학부터 졸업까지 이어집니다.</p>
+<ul>
+<li><b>입학</b> — 지원자 국가별 입력폼과 실시간 AI 다국어 번역으로 전자 제출·접수를 자동화하고, 제출 서류의 진위 확인을 단순화합니다.</li>
+<li><b>재학·학사</b> — 성적·학적 기록을 표준 문서로 관리하고, 증명서 발급 절차를 간소화합니다.</li>
+<li><b>졸업</b> — 졸업장·성적증명서를 블록체인에 기록해 졸업생이 취업·대학원 지원에 쓸 수 있게 합니다.</li>
+<li><b>검증</b> — 기업·대학원·해외 기관이 DID와 블록체인 기록으로 원본을 확인합니다.</li>
+</ul>
+<p>3K소프트 자료는 세계 어디서나 투명하게 검증이 가능해 국제 취업과 대학원 지원 시 경쟁력이 강화된다고 설명합니다. 학사·정보전산 부서가 함께 발급·검증 절차를 정하는 것이 첫걸음입니다.</p>
+
+
+        <h2 id="check">대학 증명서 신뢰 시스템 체크리스트</h2>
+
+<div class="checklist"><h3>증명서 위변조 방지·DID 도입 체크리스트</h3><ul><li>블록체인으로 검증할 증명서·학사 기록의 범위를 정했는가</li><li>블록체인에 기록할 항목과 개인정보를 구분했는가</li><li>DID 신원확인을 적용할 대상(학생·졸업생·외부 검증기관)을 정했는가</li><li>발급·검증·이의 처리 절차와 담당 부서를 정했는가</li><li>해외 기관·기업이 검증할 수 있는 방법을 정했는가</li><li>증명서 열람 권한·열람 조건(시간·횟수)을 정했는가</li><li>데모에서 발급·검증·위변조 시나리오를 확인했는가</li></ul></div>
+<p>증명서의 디지털 전환은 기술보다 <b>업무 절차 합의</b>가 먼저입니다. 학사·정보전산·대외협력 부서가 같은 검증 절차를 쓰기로 정하는 것이 출발점입니다.</p>
+
+
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="smart-ai-university-transformation.html">차세대 스마트 AI 대학이란? 다국어 홈페이지부터 AI 시험지까지 7가지 혁신</a> · <a href="medical-records-certificate-integrity-blockchain.html">의무기록·진단서 위변조 방지: 병원 증명서 원본 검증과 블록체인·보안문서 설계</a> · <a href="ai-elibrary-public-university-adoption.html">대학·공공기관 AI eLibrary 도입 가이드: PDF·레거시 문서를 XML 디지털 콘텐츠로 바꾸는 방법</a></div>
+
+        <div class="post-cta">
+          <h2>대학 증명서 원본 검증과 DID 적용 범위를 정리해 드립니다</h2>
+          <p>증명서 종류와 현재 발급·검증 절차를 알려 주시면 블록체인 기록 범위, DID 적용 대상, 데모 시나리오를 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>블록체인 증명서는 위조가 불가능한가요?</summary>
+          <div class="answer">공식 자료는 블록체인 분산원장으로 진본을 증명해 위변조를 막는다고 설명합니다. 다만 기록 항목과 검증 절차가 어떻게 설계됐는지에 따라 실제 효과가 달라지므로, ‘불가능’이라는 표현보다 구현 범위를 확인해야 합니다.</div>
+        </details>
+        <details>
+          <summary>DID는 무엇이며 증명서와 어떤 관계가 있나요?</summary>
+          <div class="answer">DID는 분산신원인증으로, 중앙기관 대신 분산원장 기반으로 신원을 확인하는 방식입니다. 자료는 DID 신원확인과 블록체인 원본 인증을 함께 설명하며, 증명서 인증·전자투표·설문조사에 같은 원리를 적용할 수 있다고 밝힙니다.</div>
+        </details>
+        <details>
+          <summary>개인정보가 블록체인에 남지 않나요?</summary>
+          <div class="answer">블록체인 기록은 삭제가 어렵기 때문에 일반적으로 원본 문서 전체가 아니라 검증에 필요한 정보만 기록합니다. 3K소프트 공개 자료에는 기록 항목이 상세히 나와 있지 않으므로 도입 상담에서 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>국제적으로도 통용되나요?</summary>
+          <div class="answer">자료는 세계 어디서나 투명하게 검증이 가능하고 국제 취업·대학원 지원 시 경쟁력이 강화된다고 설명합니다. 실제 해외 기관의 검증 방식·호환성은 도입 검토에서 확인해야 합니다.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: 차세대 스마트 AI 대학 (AI 홈페이지) (한글) (PC) — Slide 7(증명서 무결성), Slide 8(DID·전자투표 예시), Slide 20(AI·블록체인 기반 교육 시스템).</li>
+          <li>AutoXML 보안 기술 포스터의 태그 값 암호화·열람 조건 설명을 개인정보 보호 관점에서 함께 참고했습니다.</li>
+          <li>기록 항목·검증 절차·개인정보 처리에 관한 세부 사항은 공개 자료에 제한적으로 나와 있으므로 상담에서 확인해 주세요.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 23일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

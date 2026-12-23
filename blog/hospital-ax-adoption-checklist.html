@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>병원 AI 전환(AX) 도입 체크리스트: 중소·종합병원이 먼저 정할 10가지 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="중소·종합병원이 AI 전환(AX)을 시작할 때 먼저 정해야 할 10가지 항목을 정리했습니다. 데이터 표준화, 비정형 데이터, HL7, 사용자별 권한, 기존 시스템 연동, 보안, 단계별 일정까지 차세대 병원 시스템 자료를 기준으로 설명합니다.">
+<meta name="keywords" content="병원 AI 전환, 병원 AX, 의료기관 디지털 전환, 병원 도입 체크리스트, 병원 AI 도입, EMR 고도화, 의료 데이터 표준화, 병원 시스템 구축">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/hospital-ax-adoption-checklist.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="병원 AI 전환(AX) 도입 체크리스트: 중소·종합병원이 먼저 정할 10가지">
+<meta property="og:description" content="중소·종합병원이 AI 전환(AX)을 시작할 때 먼저 정해야 할 10가지 항목을 정리했습니다. 데이터 표준화, 비정형 데이터, HL7, 사용자별 권한, 기존 시스템 연동, 보안, 단계별 일정까지 차세대 병원 시스템 자료를 기준으로 설명합니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/hospital-ax-adoption-checklist.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23T20:23:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T20:23:00+09:00">
+<meta property="article:section" content="병원·의료">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="병원 AI 전환(AX) 도입 체크리스트: 중소·종합병원이 먼저 정할 10가지">
+<meta name="twitter:description" content="중소·종합병원이 AI 전환(AX)을 시작할 때 먼저 정해야 할 10가지 항목을 정리했습니다. 데이터 표준화, 비정형 데이터, HL7, 사용자별 권한, 기존 시스템 연동, 보안, 단계별 일정까지 차세대 병원 시스템 자료를 기준으로 설명합니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/hospital-ax-adoption-checklist.html#article",
+      "headline": "병원 AI 전환(AX) 도입 체크리스트: 중소·종합병원이 먼저 정할 10가지",
+      "description": "중소·종합병원이 AI 전환(AX)을 시작할 때 먼저 정해야 할 10가지 항목을 정리했습니다. 데이터 표준화, 비정형 데이터, HL7, 사용자별 권한, 기존 시스템 연동, 보안, 단계별 일정까지 차세대 병원 시스템 자료를 기준으로 설명합니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/ind-hospital.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-23T20:23:00+09:00",
+      "dateModified": "2026-12-23T20:23:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "병원·의료",
+      "keywords": "병원 AI 전환, 병원 AX, 의료기관 디지털 전환, 병원 도입 체크리스트, 병원 AI 도입, EMR 고도화, 의료 데이터 표준화, 병원 시스템 구축",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/hospital-ax-adoption-checklist.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "병원 AX"
+        },
+        {
+          "@type": "Thing",
+          "name": "병원 AI 전환"
+        },
+        {
+          "@type": "Thing",
+          "name": "의료기관 디지털 전환"
+        },
+        {
+          "@type": "Thing",
+          "name": "도입 체크리스트"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/hospital-ax-adoption-checklist.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "중소병원도 AI 전환을 시작할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가능합니다. 3K소프트 자료는 기존 시스템과 별도로 AutoXML 기반 시스템을 구축해 연동하는 Hybrid 방식을 제시하므로, 한 부서·한 문서 유형부터 시작할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 챗봇부터 도입하면 안 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI가 답하려면 문서에 구조가 있어야 합니다. aiCMS 소개서는 구조가 없는 파일은 검색·분석·Q&amp;A에 바로 쓰기 어렵다고 짚습니다. 문서 변환·표준화를 먼저 하거나 함께 진행하는 것이 좋습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "HL7 같은 표준 지원은 꼭 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "외부 기관 연계나 다른 시스템과의 데이터 교환이 많다면 표준 데이터 지원이 중요합니다. 3K소프트 자료는 Hybrid·TO-BE의 효과로 HL7 등 표준 데이터 지원을 제시합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "도입 기간은 얼마나 걸리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "파일럿 범위와 연동 대상에 따라 달라집니다. 한 부서·한 문서 유형의 파일럿으로 시작하고 결과를 확인한 뒤 확대 일정을 정하는 방식을 권합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/hospital-ax-adoption-checklist.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "병원 AI 전환(AX) 도입 체크리스트: 중소·종합병원이 먼저 정할 10가지",
+          "item": "https://3ksoft.kr/blog/hospital-ax-adoption-checklist.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>병원·의료</p>
+        <h1 class="post-title">병원 AI 전환(AX) 도입 체크리스트: 중소·종합병원이 먼저 정할 10가지</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-23">2026년 12월 23일</time>
+          <span>읽는 시간 약 6분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/ind-hospital.webp" alt="병원·의료기관의 보안을 표현한 이미지" width="1200" height="675" fetchpriority="high">
+        <figcaption>병원 AX는 AI를 먼저 사는 일이 아니라 데이터 구조를 먼저 정하는 일입니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>병원 AX의 출발점은 AI 도구 구입이 아니라 <b>데이터 구조를 정하는 일</b>입니다.</li>
+          <li>3K소프트 자료의 순서는 <b>Hybrid 연동 → 표준 문서화·비정형 통합 → AI·빅데이터·블록체인 확장 → AI 종합상황판</b>입니다.</li>
+          <li>중소·종합병원은 <b>한 부서, 한 문서 유형</b>에서 시작해 범위를 넓히는 것이 현실적입니다.</li>
+          <li>보안·권한·외부 기관 연계는 처음부터 함께 정해야 나중에 되돌리지 않습니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">병원 AI 전환(AX)은 거창해 보이지만, 실제로는 답해야 할 질문이 정해져 있습니다. “어떤 데이터를, 어떤 구조로, 누가 볼 수 있게, 어디까지 연동할 것인가.” 이 글은 3K소프트의 차세대 병원 시스템·aiCMS 자료를 기준으로 <b>중소·종합병원이 먼저 정할 10가지</b>를 정리합니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#ten">병원 AX에서 먼저 정할 10가지는 무엇인가요?</a></li>
+          <li><a href="#stages">병원 AX는 어떤 순서로 진행되나요?</a></li>
+          <li><a href="#fit">중소병원과 종합병원은 무엇을 다르게 접근해야 하나요?</a></li>
+          <li><a href="#metrics">도입 효과는 무엇으로 확인하나요?</a></li>
+          <li><a href="#budget">예산 승인을 받으려면 무엇을 준비하나요?</a></li>
+          <li><a href="#check">도입 검토를 위한 실무 체크리스트</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="ten">병원 AX에서 먼저 정할 10가지는 무엇인가요?</h2>
+
+<div class="checklist"><h3>병원 AI 전환(AX) 도입 전 먼저 정할 10가지</h3><ul><li>① 목표 문서·업무 선정 — 진료 지침·매뉴얼·환자 안내 등 어디부터 AI로 다룰지</li><li>② 기존 시스템 현황 — EMR·OCS·PACS·NIS·PIS 중 연동 대상과 우선순위</li><li>③ 데이터 원본(마스터) — 데이터별로 어느 시스템이 원본인지</li><li>④ 표준 데이터 범위 — HL7 등 표준 데이터 지원이 필요한 영역</li><li>⑤ 비정형 데이터 범위 — MRI·CT·DICOM 등 영상과 문서 파일 처리 범위</li><li>⑥ 사용자 그룹·권한 — 의사·간호사·직원·의료기사·환자·보호자별 열람 범위</li><li>⑦ 민감 태그 — 태그 단위로 암호화할 개인정보·진단명 등 항목</li><li>⑧ 보안·원본 검증 — 증명서·동의서의 블록체인 원본 검증 대상</li><li>⑨ 외부 연계 — 질병관리청·심평원·보험사 등 외부 기관 연계 필요 여부</li><li>⑩ 단계별 일정·담당 — 파일럿 부서·문서, 검증 지표, 담당 조직</li></ul></div>
+<p>10가지 중 병원 AX의 성패를 가장 크게 가르는 것은 ①③⑥입니다. 무엇부터 할지, 원본이 어디인지, 누가 볼 수 있는지가 정해지지 않으면 AI 기능은 시연용으로 끝나기 쉽습니다.</p>
+
+
+        <h2 id="stages">병원 AX는 어떤 순서로 진행되나요?</h2>
+
+<p>3K소프트 자료가 제시하는 구조를 도입 순서로 다시 정리하면 세 단계가 됩니다.</p>
+<ol class="steps"><li><b>1단계 · 문서·데이터 표준화</b><span>기존 DB·EMR·OCS·검색과 연동하는 Hybrid로 시작해, 문서를 AutoXML 표준 콘텐츠로 변환하고 비정형 데이터를 통합합니다.</span></li><li><b>2단계 · 지식 AI</b><span>aiCMS·AI eLibrary로 진료 지침·매뉴얼·교육 자료를 검색·분석·Q&amp;A·AI 아바타로 서비스합니다.</span></li><li><b>3단계 · 통합 상황판</b><span>AI 종합상황판에서 내부(EMR·OCS·PACS·NIS·PIS)와 외부(질병관리청·심평원 등) 데이터를 모니터링하고 통합 관리합니다.</span></li></ol>
+<p>많은 병원이 2단계(AI 챗봇·Q&amp;A)부터 시작하고 싶어 하지만, 1단계가 없으면 AI가 읽을 구조가 없습니다. aiCMS 소개서가 “AI가 읽지 못하는 문서 구조가 없는 파일은 검색·분석·Q&amp;A 같은 AI 서비스에 바로 쓰기 어렵다”고 짚는 이유가 여기에 있습니다.</p>
+
+
+        <h2 id="fit">중소병원과 종합병원은 무엇을 다르게 접근해야 하나요?</h2>
+
+<div class="table-wrap">
+<table>
+<caption>병원 규모별 AX 접근 포인트</caption>
+<thead><tr><th scope="col">구분</th><th scope="col">중소병원</th><th scope="col">종합병원</th></tr></thead>
+<tbody>
+<tr><th scope="row">시작 범위</th><td>한 부서·한 문서 유형(간호 매뉴얼, 환자 안내 등)</td><td>진료과·본부 단위, 우선순위 부서부터</td></tr>
+<tr><th scope="row">시스템 구조</th><td>기존 EMR 유지 + Hybrid 문서 계층</td><td>기존 DB·EMR·OCS·PACS·검색 연동 범위 설계</td></tr>
+<tr><th scope="row">주요 목표</th><td>검색·매뉴얼 즉시 조회, 환자 안내, 문서 보안</td><td>통합 분석, AI Q&amp;A, 증명서 원본 검증, 외부 연계</td></tr>
+<tr><th scope="row">보안</th><td>사용자 유형별 보안 등급·태그 단위 암호화</td><td>사용자 유형별 등급 + 증명서 블록체인 검증</td></tr>
+<tr><th scope="row">일정</th><td>파일럿 문서로 빠르게 검증</td><td>단계별 로드맵과 부서 간 협의</td></tr>
+</tbody></table></div>
+<p class="table-note">3K소프트 공식 자료의 사용자별 서비스·Hybrid·TO-BE 구조를 규모별 관점으로 정리한 제안입니다.</p>
+<p>종합병원은 연동 대상이 많아 설계가 복잡하지만, 투자 여력과 조직이 있어 단계적 추진이 가능합니다. 중소병원은 범위를 좁혀 ‘한 달 안에 보이는 결과’를 만드는 것이 다음 단계로 가는 동력이 됩니다.</p>
+
+
+        <h2 id="metrics">도입 효과는 무엇으로 확인하나요?</h2>
+
+<p>3K소프트 자료가 제시하는 효과는 <b>데이터 활용중심 전환, 구조화된 임상정보, 비정형 데이터 통합, AI·빅데이터·블록체인 확장, 표준 데이터 지원, 데이터 보안, 수정·구축 비용 절감</b>입니다. 이를 실제 검증 지표로 바꾸면 다음과 같습니다.</p>
+<ul>
+<li><b>찾는 시간</b> — 매뉴얼·지침을 찾는 데 걸리던 시간이 줄었는가</li>
+<li><b>답변 정확도</b> — AI Q&amp;A가 근거 문서를 정확히 제시하는가</li>
+<li><b>문서 처리량</b> — 변환된 문서 수와 오류율</li>
+<li><b>보안</b> — 민감 태그 암호화 적용률, 권한 회수 이행률, 열람 기록 점검</li>
+<li><b>운영</b> — 문서 수정 요청 처리 시간, 사용자 만족도</li>
+</ul>
+<div class="callout callout--info"><b>표현에 주의.</b> “비용 절감”, “확장이 쉽다”는 3K소프트 자료의 방향성 서술입니다. 파일럿에서 위 지표를 측정해 기관에 맞는 근거를 만드는 것이 좋습니다.</div>
+
+        <h2 id="budget">예산 승인을 받으려면 무엇을 준비하나요?</h2>
+
+<ul>
+<li><b>현재 비용</b> — 매뉴얼·지침 검색에 드는 시간, 종이 문서·발급 비용, 별도 뷰어·프로그램 비용</li>
+<li><b>개선 목표</b> — 파일럿 후 줄일 시간·오류·민원 등 측정 가능한 지표</li>
+<li><b>단계별 범위</b> — 1단계 파일럿, 2단계 확대, 3단계 통합 상황판의 범위와 예상 비용</li>
+<li><b>기존 투자 보호</b> — EMR·OCS를 교체하지 않고 연동하는 Hybrid 방식임을 명시</li>
+<li><b>위험 관리</b> — 기존 시스템 무중단, 권한·보안 설계, 롤백 계획</li>
+</ul>
+<p>경영진에게는 “AI를 도입한다”보다 “찾는 시간을 줄이고, 기존 시스템을 유지하며, 민감 정보를 보호한다”는 세 문장이 설득력 있습니다. 3K소프트 자료의 도입효과 항목도 이 세 축으로 정리됩니다.</p>
+
+
+        <h2 id="check">도입 검토를 위한 실무 체크리스트</h2>
+
+<div class="checklist"><h3>병원 AX 실무 추진 체크리스트</h3><ul><li>파일럿 부서와 문서 유형을 정했는가</li><li>기존 EMR·OCS·PACS와의 연동 지점·원본 시스템을 정했는가</li><li>사용자 그룹별 권한과 태그 단위 암호화 대상을 정했는가</li><li>증명서·동의서 원본 검증 대상과 기록 항목을 정했는가</li><li>외부 기관 연계 필요 범위를 확인했는가</li><li>파일럿 검증 지표와 담당자를 정했는가</li><li>라이브 데모에서 변환·검색·AI Q&amp;A·권한 통제를 확인했는가</li><li>확대 일정과 예산 승인 절차를 정했는가</li></ul></div>
+<p>처음부터 큰 그림을 다 정하려 하기보다, <b>한 부서의 문서로 가치를 보여 주고 확대 근거를 만드는 것</b>이 병원 AX의 현실적인 성공 경로입니다.</p>
+
+
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="next-generation-hospital-system-autoxml.html">AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리</a> · <a href="hospital-hybrid-system-emr-ocs-integration.html">기존 EMR을 바꾸지 않고 병원 시스템을 확장하는 법: Hybrid 병원 시스템 도입 전략</a> · <a href="hospital-aicms-ai-elibrary-guide.html">병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리</a></div>
+
+        <div class="post-cta">
+          <h2>우리 병원의 AX 우선순위를 함께 정리해 드립니다</h2>
+          <p>병원 규모와 현재 시스템 구성을 알려 주시면 파일럿 범위, 검증 지표, 단계별 일정을 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>중소병원도 AI 전환을 시작할 수 있나요?</summary>
+          <div class="answer">가능합니다. 3K소프트 자료는 기존 시스템과 별도로 AutoXML 기반 시스템을 구축해 연동하는 Hybrid 방식을 제시하므로, 한 부서·한 문서 유형부터 시작할 수 있습니다.</div>
+        </details>
+        <details>
+          <summary>AI 챗봇부터 도입하면 안 되나요?</summary>
+          <div class="answer">AI가 답하려면 문서에 구조가 있어야 합니다. aiCMS 소개서는 구조가 없는 파일은 검색·분석·Q&amp;A에 바로 쓰기 어렵다고 짚습니다. 문서 변환·표준화를 먼저 하거나 함께 진행하는 것이 좋습니다.</div>
+        </details>
+        <details>
+          <summary>HL7 같은 표준 지원은 꼭 필요한가요?</summary>
+          <div class="answer">외부 기관 연계나 다른 시스템과의 데이터 교환이 많다면 표준 데이터 지원이 중요합니다. 3K소프트 자료는 Hybrid·TO-BE의 효과로 HL7 등 표준 데이터 지원을 제시합니다.</div>
+        </details>
+        <details>
+          <summary>도입 기간은 얼마나 걸리나요?</summary>
+          <div class="answer">파일럿 범위와 연동 대상에 따라 달라집니다. 한 부서·한 문서 유형의 파일럿으로 시작하고 결과를 확인한 뒤 확대 일정을 정하는 방식을 권합니다.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: 차세대 병원 시스템(2026.11) — AS-IS 과제, Hybrid 도입효과, TO-BE 내부·외부 통합, aiCMS 소개서(병원특화형)의 사용자별 서비스·AI 서비스·보안 설명.</li>
+          <li>10가지 항목·검증 지표는 공식 자료를 실무 체크리스트로 재구성한 것이며, 병원의 규모와 규정에 맞춰 조정해야 합니다.</li>
+          <li>구축 일정·비용·효과는 병원 환경과 연동 범위에 따라 달라지므로 상담에서 확인해 주세요.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 23일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>
