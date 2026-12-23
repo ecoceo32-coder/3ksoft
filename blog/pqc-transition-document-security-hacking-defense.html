@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>양자 내성 암호(PQC) 즉시 전환 권고가 나온 날 — AI 경주 시대, 기업 문서·계약·XML 데이터의 해킹 방지·해킹 대비 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="2026년 12월 2일 미국 NSA·ONCD·CISA가 양자 내성 암호(PQC)로의 즉시 전환을 권고했고, 아마존·앤스로픽·애플·클라우드플레어·구글·메타·마이크로소프트·오픈AI·오라클 9개사가 공동 성명을 냈습니다. 다음 날 MIT 대담에서 데미스 하사비스는 수학·암호의 변화가 특이점의 시작이라고 말했습니다. AI 경주 속 검증 공백과 기업 문서·계약·XML 데이터의 해킹 방지·해킹 대비, AutoXML의 태그 단위 암호화 역할을 정리했습니다.">
+<meta name="keywords" content="양자 내성 암호, PQC, 양자내성암호 전환, 해킹 방지, 해킹 대비, 문서 보안, XML 보안, 태그 단위 암호화, AutoXML, 데이터 유출 방지, 암호 민첩성, CNSA 2.0, NIST PQC, 제로트러스트 문서보안, 전자서명, 키 관리">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/pqc-transition-document-security-hacking-defense.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="양자 내성 암호(PQC) 즉시 전환 권고가 나온 날 — AI 경주 시대, 기업 문서·계약·XML 데이터의 해킹 방지·해킹 대비">
+<meta property="og:description" content="NSA·ONCD·CISA의 PQC 즉시 전환 권고와 빅테크 9개사 공동 성명, 다음 날 MIT 대담에서 하사비스가 말한 수학·암호의 변화. AI 경주 속 검증 공백과 기업 문서·계약·XML 데이터의 해킹 방지·해킹 대비를 정리했습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/pqc-transition-document-security-hacking-defense.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/blog/pqc-transition-document-security.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-24T08:10:00+09:00">
+<meta property="article:modified_time" content="2026-12-24T08:10:00+09:00">
+<meta property="article:section" content="문서 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="양자 내성 암호(PQC) 즉시 전환 권고가 나온 날 — AI 경주 시대, 기업 문서·계약·XML 데이터의 해킹 방지·해킹 대비">
+<meta name="twitter:description" content="NSA·ONCD·CISA의 PQC 즉시 전환 권고, 빅테크 9개사 공동 성명, AI 경주 속 검증 공백, 기업 문서·계약·XML 데이터의 해킹 방지·해킹 대비.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/blog/pqc-transition-document-security.webp">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/pqc-transition-document-security-hacking-defense.html#article",
+      "headline": "양자 내성 암호(PQC) 즉시 전환 권고가 나온 날 — AI 경주 시대, 기업 문서·계약·XML 데이터의 해킹 방지·해킹 대비",
+      "description": "2026년 12월 2일 미국 NSA·ONCD·CISA가 양자 내성 암호(PQC)로의 즉시 전환을 권고했고, 빅테크 9개사가 공동 성명을 냈습니다. 다음 날 MIT 대담에서 데미스 하사비스는 수학·암호의 변화가 특이점의 시작이라고 말했습니다. AI 경주 속 검증 공백과 기업 문서·계약·XML 데이터의 해킹 방지·해킹 대비를 정리했습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/blog/pqc-transition-document-security.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-24T08:10:00+09:00",
+      "dateModified": "2026-12-24T08:10:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "문서 보안",
+      "keywords": "양자 내성 암호, PQC, 양자내성암호 전환, 해킹 방지, 해킹 대비, 문서 보안, XML 보안, 태그 단위 암호화, AutoXML, 데이터 유출 방지, 암호 민첩성, CNSA 2.0, NIST PQC, 제로트러스트 문서보안, 전자서명, 키 관리",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/pqc-transition-document-security-hacking-defense.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        { "@type": "Thing", "name": "양자 내성 암호(PQC)" },
+        { "@type": "Thing", "name": "해킹 방지·해킹 대비" },
+        { "@type": "Thing", "name": "문서 보안" },
+        { "@type": "Thing", "name": "XML 데이터 보안" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/pqc-transition-document-security-hacking-defense.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "양자 내성 암호(PQC)란 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "양자 컴퓨터의 계산 능력으로도 쉽게 풀리지 않도록 설계한 공개키 암호 알고리즘과 표준을 말합니다. 미국 국립표준기술연구소(NIST)가 PQC 표준을 공표했고, NSA는 국가안보체계에 CNSA 2.0 적용을 권고했습니다. 세부 표준 목록과 적용 대상은 기관의 최신 지침으로 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 때문에 암호가 이미 깨진 건가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 2026년 12월 2일 ONCD·NSA·CISA 공동 성명은 최근 AI 진전이 현재 사용 중인 일부 암호의 보안에 영향을 주지만 즉시 광범위한 위협은 아니라고 밝혔습니다. 다만 NSA는 국가안보체계에 양자 내성 암호로의 전환을 즉시 가속하라고 권고했고, 주요 기술 기업 9개사도 전환을 서둘러야 한다는 공동 성명을 냈습니다. 핵심은 이미 깨진 알고리즘이 아니라 전환 일정을 앞당기라는 것입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AutoXML Security는 양자 내성 암호(PQC)를 지원하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AutoXML Security의 PQC 적용 여부와 공인 인증 보유 여부는 공개 자료로 확인되지 않았습니다. 도입 검토 시 상담에서 최신 기술 자료와 암호 알고리즘·키 교체 구조를 요청해 확인해 주세요. 이 글은 AutoXML이 PQC를 지원한다고 주장하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "문서 태그 단위 암호화만 하면 PQC 전환이 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 문서 태그 단위 암호화는 저장소가 유출됐을 때 민감한 값의 노출 피해를 줄이는 통제입니다. PQC 전환은 전송 구간, 전자서명, 인증서, 키 관리, 펌웨어 검증 같은 알고리즘 계층의 과제이며 서로 대체재가 아닙니다. 태그 단위 암호화와 함께 암호 의존성 목록화, 키 교체 절차, 열람 조건 설계를 함께 점검해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "당장 무엇부터 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개키 알고리즘, 전자서명, 인증서, DB·백업 암호화, 문서 암호화, 펌웨어 검증처럼 암호에 의존하는 자산을 먼저 목록으로 만드는 것입니다. 그다음 문서별 보관·활용 기간과 민감 등급을 정해 오래 남는 데이터부터 우선순위를 정합니다. NSA도 첫 단계로 암호 의존성 목록화를 권고했습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/pqc-transition-document-security-hacking-defense.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "3K소프트 AutoXML Security", "item": "https://3ksoft.kr/" },
+        { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://3ksoft.kr/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "양자 내성 암호(PQC) 즉시 전환 권고가 나온 날 — AI 경주 시대, 기업 문서·계약·XML 데이터의 해킹 방지·해킹 대비" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>문서 보안</p>
+        <h1 class="post-title">양자 내성 암호(PQC) 즉시 전환 권고가 나온 날 — AI 경주 시대, 기업 문서·계약·XML 데이터의 해킹 방지·해킹 대비</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-24">2026년 12월 24일</time>
+          <span>읽는 시간 약 9분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/blog/pqc-transition-document-security.webp" alt="어두운 남색 배경에 빛나는 방패와 자물쇠가 문서와 데이터 태그를 지키고, 열쇠가 새로운 열쇠로 바뀌는 보안 이미지" width="1200" height="675" fetchpriority="high">
+        <figcaption>암호 전환은 열쇠를 바꾸는 일이고, 문서 보안은 열쇠가 뚫린 뒤에도 문서 안의 값을 읽지 못하게 하는 일입니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>2026년 12월 2일 미국 <b>NSA</b>가 국가안보체계에 <b>양자 내성 암호(PQC)</b>로의 즉시 가속을 권고했고, 같은 날 <b>ONCD·NSA·CISA 공동 성명</b>과 빅테크 9개사 공동 성명이 이어졌습니다.</li>
+          <li>다음 날 MIT 대담에서 데미스 하사비스는 수학의 돌파구와 암호의 변화를 두고 "특이점 초입에서 느껴지는 시작일 뿐"이라고 말했습니다. 그는 AI 경쟁이 신중한 검증의 시간을 줄인다고 짚었습니다.</li>
+          <li>문서·계약·XML 데이터는 보관 기간이 길어 <b>"지금 모은 암호문이 나중에 풀리는"</b> 위험에 직접 놓입니다. 암호 자산 목록화와 데이터 수명 분류, <b>태그 단위 암호화</b>와 열람 조건 설계가 먼저입니다.</li>
+          <li>AutoXML Security의 PQC 적용 여부·공인 인증 보유 여부는 <b>공개 자료로 확인되지 않았습니다.</b> 도입 검토 시 상담에서 최신 기술 자료를 요청해 확인해 주세요.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">2026년 12월 2일(현지) 미국 국가안보국(NSA)은 국가안보체계(NSS) 운영·공급 기관에 양자 내성 암호(PQC)로의 전환을 "즉시 가속"하라고 권고했습니다. 같은 날 국가사이버총괄국(ONCD)·NSA·CISA 공동 성명과 아마존·앤스로픽·애플·클라우드플레어·구글·메타·마이크로소프트·오픈AI·오라클 9개사의 공동 성명이 이어졌습니다. 다음 날인 12월 3일 MIT 대담에서 데미스 하사비스는 수학의 돌파구와 암호의 변화를 두고 "특이점 초입에서 느껴지는 시작일 뿐"이라고 말했습니다. 기술이 빨라질수록 기업이 지켜야 할 것은 무엇이고, 문서·계약·XML 데이터 보안은 무엇부터 손봐야 할까요.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#pqc-news">2026년 12월, 양자 내성 암호(PQC) 전환은 왜 갑자기 화제가 됐나요?</a></li>
+          <li><a href="#ai-race">AI 개발 경주는 왜 보안 검증의 시간을 줄이나요?</a></li>
+          <li><a href="#meaning">양자 내성 암호(PQC) 전환은 기업 문서·계약·XML 데이터에 어떤 의미인가요?</a></li>
+          <li><a href="#checklist">지금 기업이 점검할 해킹 방지·해킹 대비 항목 12가지</a></li>
+          <li><a href="#autoxml">AutoXML의 태그 단위 암호화는 이 전환에서 무엇을 맡나요?</a></li>
+          <li><a href="#start">PQC 전환과 문서 보안, 무엇부터 시작하면 되나요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+        <h2 id="pqc-news">2026년 12월, 양자 내성 암호(PQC) 전환은 왜 갑자기 화제가 됐나요?</h2>
+<p>2026년 12월 2일 하루 동안 세 가지 발표가 겹쳤습니다. 첫째, NSA가 「NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems」 보도자료를 냈습니다. 국가안보체계의 운영자·공급자·벤더에 <b>PQC로의 전환을 즉시 가속</b>하라고 권고하고, 암호 의존성 목록화, 양자 내성 펌웨어 서명·하드웨어 루트 오브 트러스트 우선 적용, CNSA 2.0 요구, <b>암호 민첩성(cryptographic agility)</b> 확보를 요구했습니다. 보도자료는 "적대자는 이미 암호화된 정보를 모으고 있다가 능력이 생기면 복호화한다"고 설명합니다.</p>
+<p>둘째, 같은 날 ONCD·NSA·CISA가 공동 성명을 냈습니다. 최근 미국의 첨단 AI 모델이 풀기 어려웠던 수학 문제를 풀면서 암호 체계에 실질적인 영향이 생겼고, 일부 기업이 현재 쓰이는 일부 암호의 보안에 영향을 주는 발견을 공개했다는 내용입니다. 다만 성명은 "현재 평가로는 최근의 AI 진전이 그 암호에 즉시·광범위한 위협이 되지는 않는다"면서도, 산업계와 정부가 디지털 인프라를 <b>신속하게 업그레이드</b>해야 한다고 강조했습니다. 2026년 6월 서명된 행정명령 14412(「Securing the Nation Against Advanced Cryptographic Attacks」)가 전환을 가속하는 배경으로 언급됐습니다.</p>
+<p>셋째, 아마존·앤스로픽·애플·클라우드플레어·구글·메타·마이크로소프트·오픈AI·오라클 9개사가 공동 성명을 내고, 미국 정부가 권고한 <b>NIST 양자 내성 암호(PQC) 표준</b>으로 조직이 옮겨가도록 "가능한 한 빨리 전환을 가속"하겠다고 밝혔습니다.</p>
+<p>배경에는 최근의 AI·암호 연구가 있습니다. 매체 보도에 따르면 앤스로픽은 격자 기반 암호를 공격할 수 있는 연구 결과를 공개했고(실제 적용에는 은하 크기의 양자컴퓨터가 필요하다는 분석), 암호학자들은 11월 30일 PQC 표준이 적어도 당분간은 안전하다고 결론지었습니다. 다만 주요 기업과 클라우드플레어는 전환 목표 시점을 앞당겨 <b>2027년 초</b>로 잡았다는 보도가 나왔습니다.</p>
+<p>그리고 다음 날인 12월 3일, MIT 맥거번 연구소 대담에서 MIT 총장 샐리 콘블루스는 하사비스에게 "어제 정부의 경고와 주요 기술 기업들의 공동 성명이 양자 내성 암호로의 긴급한 전환을 촉구한 것"을 언급하며 함의를 물었습니다. 하사비스는 "우리는 특이점의 초입에 있다"며 "수학의 돌파구와 암호(cryptography)의 변화는 우리가 앞으로 볼 것의 시작일 뿐이고, 그 속도는 특이점 한가운데서 기대할 만한 속도"라고 답했습니다.</p>
+
+<div class="table-wrap">
+<table>
+<caption>2026년 12월 2일 미국 정부·업계 발표 정리</caption>
+<thead><tr><th scope="col">주체</th><th scope="col">발표 내용</th><th scope="col">기업에 주는 의미</th></tr></thead>
+<tbody>
+<tr><th scope="row">NSA (단독 보도자료)</th><td>국가안보체계 운영·공급 기관에 PQC 즉시 가속 권고. 암호 의존성 목록화, CNSA 2.0, 암호 민첩성 확보</td><td>첫 단계는 암호 자산 목록화. 장비·펌웨어처럼 나중에 바꾸기 어려운 것부터 확인</td></tr>
+<tr><th scope="row">ONCD·NSA·CISA 공동 성명</th><td>최근 AI 진전은 즉시·광범위한 위협은 아니지만 신속한 업그레이드가 필요</td><td>공포가 아니라 일정 관리의 문제. 전환 계획과 우선순위를 문서로 남길 때</td></tr>
+<tr><th scope="row">빅테크 9개사 공동 성명</th><td>NIST PQC 표준으로의 전환을 지지하고 가능한 한 빨리 가속</td><td>공급사·클라우드·계약서에 PQC 전환 요구가 들어올 수 있음</td></tr>
+<tr><th scope="row">행정명령 14412 (2026년 6월)</th><td>양자 내성 암호 대비 가속</td><td>공공·국방·금융 협력 업무부터 요구 가능</td></tr>
+</tbody></table></div>
+<p class="table-note">각 기관·기업의 공개 발표와 보도를 정리한 것이며, 실제 적용 범위와 일정은 기관의 최신 지침으로 확인해야 합니다.</p>
+
+<div class="callout"><b>핵심 문장.</b> "암호가 이미 깨졌다"는 발표가 아닙니다. 정부는 "즉시 광범위한 위협은 아니지만 전환을 서둘러야 한다"고 했고, NSA는 국가안보체계에 즉시 가속을 권고했습니다. 기업에 주는 메시지는 <b>지금 저장된 암호문의 수명을 다시 보라</b>는 것입니다.</div>
+
+        <h2 id="ai-race">AI 개발 경주는 왜 보안 검증의 시간을 줄이나요?</h2>
+<p>하사비스는 MIT 대담에서 "AI가 생각보다 빨리 상업 기술이 됐다"고 말했습니다. 긍정적인 면도 있지만, 기업 간·연구 그룹 간·미국과 중국 간의 <b>다층적 경주 구도</b>가 생겨 협력과 "신중하고 깊이 있는 과학적 검토"에 불리한 환경이 됐다는 것입니다. 그는 AI의 두 위험으로 <b>오용(misuse)</b>과 <b>정렬 실패(misalignment)</b>를 꼽았습니다.</p>
+<p>그가 해법으로 든 것 중 하나는 검증 연구의 확대였습니다. 시스템의 벤치마크, 테스트, 형식 검증(formal verification) 작업이 "10배, 100배 더" 필요하고, 이는 연구실 밖 중립적인 기관에서 하는 편이 낫다고 말했습니다. 같은 논리를 보안에 옮기면 이렇습니다. <b>공격자가 발견하는 속도가 빨라질수록, 방어자는 바꾸는 속도를 줄일 수 없습니다.</b> "아직 괜찮다"는 판단에 기대는 대신, 목록을 만들고 위험을 매기고 전환하는 주기를 짧게 가져가야 합니다.</p>
+<p>그는 2026년 7월 14일 에세이에서도 이 기술의 충격을 "산업혁명의 10배, 10배의 속도"로 추정하면서, AI가 이미 사이버보안에서 도전을 보여주고 있다고 썼습니다. 사이버보안은 그가 말한 "정답을 검증할 수 있는 영역"에 가깝습니다. 그래서 수학·암호 분야의 변화가 가장 먼저, 가장 빠르게 나타납니다.</p>
+
+        <h2 id="meaning">양자 내성 암호(PQC) 전환은 기업 문서·계약·XML 데이터에 어떤 의미인가요?</h2>
+<p>PQC 전환은 "서버 담당자의 일"처럼 보이지만, 기업이 오래 보관하는 문서의 문제이기도 합니다. 이유는 세 가지입니다.</p>
+<ul>
+<li><b>보관 기간이 알고리즘 수명보다 길 수 있다.</b> 계약서·인사·급여·진료·학적·세무 자료는 5년, 10년, 30년까지 남습니다. NSA가 "적대자는 이미 암호화된 정보를 모으고 있다"고 말한 이유가 여기에 있습니다. 지금 모인 암호문은 나중에 복호화될 수 있다고 가정해야 합니다.</li>
+<li><b>전자서명·진본 확인도 암호에 기댄다.</b> 전자계약, 전자서명, 증명서, 펌웨어 서명은 나중에 "이 문서가 원본이 맞다"고 검증해야 합니다. 서명에 쓰인 알고리즘과 인증서의 수명이 함께 관리되지 않으면 장기 검증이 흔들립니다.</li>
+<li><b>키를 바꿀 수 있는 구조가 필요하다.</b> 문서가 이미 암호화돼 있어도 알고리즘·키를 교체할 수 없으면 전환 비용이 급격히 커집니다. NSA가 강조한 <b>암호 민첩성</b>이 이 문제입니다.</li>
+</ul>
+<p>XML 데이터는 기업 시스템 사이를 오가는 정형 데이터의 대표입니다. ERP·MES·EMR·계약·세무 연계에서 XML 문서 안에는 이름·주민번호·진단명·단가 같은 민감한 태그 값이 들어갑니다. 문서 전체를 통째로 암호화하면 검색·통계·연동이 막히고, 아무것도 하지 않으면 저장소가 유출됐을 때 원문이 그대로 노출됩니다. 그래서 <b>어떤 태그를 잠그고 어떤 태그를 열어 둘지</b>와 함께 <b>그 키를 어떤 알고리즘으로 어떻게 교체할지</b>를 같이 설계해야 합니다.</p>
+
+<div class="table-wrap">
+<table>
+<caption>문서 유형별 PQC 전환 관점의 점검 항목</caption>
+<thead><tr><th scope="col">문서 유형</th><th scope="col">보관·활용 기간 예시</th><th scope="col">위험 포인트</th><th scope="col">지금 할 일</th></tr></thead>
+<tbody>
+<tr><th scope="row">계약서·단가·견적</th><td>5~10년</td><td>장기 보관 중 전송·보관 암호문이 남음</td><td>보관 위치·암호화 방식·열람 권한 목록화</td></tr>
+<tr><th scope="row">인사·급여·신분 정보</th><td>법정 보존 기간</td><td>유출 시 피해가 장기간 지속</td><td>민감 태그 암호화, 열람 조건, 보존 기간 설정</td></tr>
+<tr><th scope="row">환자·진료 기록</th><td>장기</td><td>민감정보·진본성·열람 통제</td><td>ACL·열람 기록·전자서명 검증 절차</td></tr>
+<tr><th scope="row">XML 연계 데이터(ERP·MES·EMR)</th><td>상시</td><td>시스템 간 전송 구간과 저장소 노출</td><td>전송 암호화·서명·태그 암호화 현황 확인</td></tr>
+<tr><th scope="row">전자계약·전자서명·증명서</th><td>10년 이상</td><td>서명 검증의 장기 유효성</td><td>서명 알고리즘·인증서·발급 기록 목록화</td></tr>
+<tr><th scope="row">펌웨어·설비·단말</th><td>설비 수명 10~20년</td><td>교체가 어려운 하드웨어 루트 오브 트러스트</td><td>구매·계약 조건에 PQC 준비와 업데이트 가능성 확인</td></tr>
+<tr><th scope="row">백업·DB 덤프</th><td>보존 기간</td><td>통째로 유출될 때 원문 노출</td><td>백업 암호화, 키 보관 분리, 재암호화 계획</td></tr>
+</tbody></table></div>
+<p class="table-note">보관 기간은 일반적인 예시이며, 실제 기간은 관련 법령과 기관 규정에 따라 확인해야 합니다.</p>
+
+        <h2 id="checklist">지금 기업이 점검할 해킹 방지·해킹 대비 항목 12가지</h2>
+<p>아래 체크리스트는 <b>① 암호 자산 파악 → ② 데이터 등급 → ③ 문서·키 통제 → ④ 운영·점검</b> 순으로 우선순위를 정해 보라는 것입니다. 모든 항목을 한 번에 갖추기는 어렵습니다.</p>
+<div class="checklist"><h3>양자 내성 암호 전환과 문서 보안 체크리스트</h3><ul>
+<li>공개키 알고리즘·전자서명·인증서·펌웨어 검증 목록을 문서화했는가</li>
+<li>데이터별 보관·활용 기간과 민감 등급을 정했는가</li>
+<li>NIST PQC 표준·CNSA 2.0 적용 대상인지 확인했는가</li>
+<li>암호 알고리즘을 교체할 수 있는 구조(암호 민첩성)인가</li>
+<li>키 관리·교체·폐기 절차와 책임자가 있는가</li>
+<li>문서 안 민감 태그만 골라 암호화하고 있는가</li>
+<li>ACL·등급별 키·열람 조건(지역·시간·횟수)을 설계했는가</li>
+<li>MFA·세션 보호·이상 로그인 탐지가 있는가</li>
+<li>DB 덤프·백업에도 같은 암호화와 키 분리가 적용되는가</li>
+<li>전자서명·증명서의 원본 검증 절차가 있는가</li>
+<li>위탁·협력사·반출 문서에 열람 기간과 권한 회수 절차가 있는가</li>
+<li>침해 시 문서·키의 상태와 열람 기록을 확인할 수 있는가</li>
+</ul></div>
+<p>1~5번은 알고리즘·키 계층의 항목이고, 6~12번은 문서·권한·운영 계층의 항목입니다. 두 계층은 서로 대체하지 못합니다. 전송 구간을 PQC로 바꿔도 저장소가 유출되면 평문 문서는 그대로 읽히고, 문서를 태그 단위로 암호화해도 세션이 탈취되면 정상 권한으로 열람당할 수 있습니다.</p>
+
+        <h2 id="autoxml">AutoXML의 태그 단위 암호화는 이 전환에서 무엇을 맡나요?</h2>
+<p>AutoXML Security는 W3C XML 표준 위에서 <b>데이터(Data)와 화면(View)을 분리</b>하고, 문서 전체가 아니라 <b>민감한 태그 값(Tag Value)만 골라 암호화</b>하는 문서·데이터 보안 솔루션입니다. 공개 안내 기준의 5단계 보안은 PKI 인증 기반 보안, 애플리케이션 기반 암호 보안, 인증 서버 기반 사용자 인증 옵션, ACL 사용자 분류 제한, AutoXML 문서 기반 보안으로 구성됩니다. 암·복호화는 사용자 브라우저에서 처리하고, 열람 조건(지역·시간·열람 횟수)과 등급별 키 관리(KMS), 기존 시스템에 덧대는 Add-on 연동을 함께 제시합니다.</p>
+<p>PQC 전환 관점에서 AutoXML이 맡는 역할은 <b>알고리즘 교체</b>가 아니라 <b>유출 후 피해를 줄이는 문서 계층</b>입니다. 저장소와 DB에 남는 것이 암호문이므로, 해킹으로 저장소가 유출돼도 민감한 태그 값은 원문으로 보이지 않습니다. 권한 밖의 사용자에게는 열람 자체가 제한됩니다. 문서 유형이 바뀌어도 태그 단위로 잠글 대상을 옮길 수 있고, 기존 ERP·EMR·그룹웨어를 바꾸지 않고 문서가 생성·변환되는 지점에 적용하는 방식입니다.</p>
+
+<div class="table-wrap">
+<table>
+<caption>계층별 통제와 PQC 전환에서 확인할 것</caption>
+<thead><tr><th scope="col">계층</th><th scope="col">대표 수단</th><th scope="col">PQC 전환에서 확인할 것</th><th scope="col">한계</th></tr></thead>
+<tbody>
+<tr><th scope="row">전송 구간</th><td>TLS</td><td>사용 중인 키 교환·서명 알고리즘, PQC 지원 일정</td><td>서버와 단말 양쪽이 함께 전환해야 함</td></tr>
+<tr><th scope="row">저장·백업</th><td>DB·백업 암호화</td><td>알고리즘·키 교체 절차, 기존 백업의 재암호화</td><td>복호화 권한이 남으면 위험은 키 관리에 달림</td></tr>
+<tr><th scope="row">문서</th><td>태그 단위 암호화(AutoXML)</td><td>PQC 적용 여부·키 교체 구조, 열람 조건</td><td>세션 탈취·화면 캡처는 별도 통제 필요</td></tr>
+<tr><th scope="row">신원·권한</th><td>PKI·MFA·ACL</td><td>인증서 알고리즘·유효기간·발급 절차</td><td>운영자·사용자 교육과 절차가 필요</td></tr>
+<tr><th scope="row">단말·설비</th><td>EDR·펌웨어 서명</td><td>공급사의 PQC 지원과 장비 수명</td><td>교체가 어려운 설비는 구매 단계에서 확인</td></tr>
+</tbody></table></div>
+<p class="table-note">AutoXML Security의 공인 인증 보유 여부와 양자 내성 암호(PQC) 적용 여부는 공개 자료로 확인되지 않았습니다. 도입 검토 시 상담에서 최신 기술 자료를 요청해 확인해 주세요.</p>
+
+<p>한계도 분명히 해야 합니다. 계정이 탈취돼 정상 권한으로 로그인한 뒤 브라우저에서 복호화해 보는 행동, 단말 악성코드, 화면 캡처는 문서 암호화만으로 막기 어렵습니다. MFA, 세션 보호, EDR, 전송 구간 암호화와 함께 설계해야 합니다. DRM·DLP와의 역할 차이는 <a href="drm-vs-dlp-vs-autoxml-hacking-defense.html">기존 DRM vs DLP vs AutoXML 비교 글</a>에서 더 자세히 다뤘습니다.</p>
+
+        <h2 id="start">PQC 전환과 문서 보안, 무엇부터 시작하면 되나요?</h2>
+<p>시작 순서는 어렵지 않습니다. 90일 기준으로 네 단계면 충분합니다.</p>
+<ol class="steps"><li><b>0~2주: 암호 자산 목록 만들기</b><span>전송 구간(TLS), 인증서, 전자서명, DB·백업 암호화, 문서 암호화, 펌웨어·단말 검증을 한 표에 적습니다. NSA가 첫 단계로 권고한 일입니다.</span></li><li><b>2~4주: 데이터 수명·민감 등급 나누기</b><span>5년·10년·30년처럼 보관 기간을 나누고, 유출 시 피해가 큰 문서(계약 단가, 인사·급여, 진료·학적)를 표시합니다.</span></li><li><b>4~8주: 우선순위 정하기</b><span>국가안보·공공·금융 협력 업무, 장수명 설비, 장기 보관 개인정보처럼 전환이 늦으면 되돌릴 수 없는 자산부터 잡습니다.</span></li><li><b>8~12주: 요구사항을 계약·구매에 반영하기</b><span>NIST PQC·CNSA 2.0 적용 여부, 암호 민첩성, 키 교체 절차, 업데이트 가능성을 구매·계약 조건에 넣습니다.</span></li></ol>
+<p>문서 보안은 그와 별개로 <b>오늘</b> 시작할 수 있습니다. 유출 시 피해가 가장 큰 문서 하나와 민감 태그 세 개를 고르고, 태그만 암호화했을 때 검색·연동이 어떻게 달라지는지 확인하는 것부터입니다. PQC 전환은 알고리즘을 바꾸는 일이고, 문서 보안은 유출됐을 때 읽히지 않게 하는 일입니다. 둘은 대체재가 아니라 함께 가는 두 축입니다.</p>
+<div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="enterprise-hacking-prevention-checklist-file-security.html">기업 해킹 방지·해킹 대비 체크리스트</a> · <a href="autoxml-tag-value-encryption-security-engine.html">AutoXML 보안 기술 개요: 태그 단위 암호화와 보안 엔진</a> · <a href="autoxml-security-poc-evaluation-guide.html">AutoXML Security POC·도입 검토 가이드</a></div>
+
+        <div class="post-cta">
+          <h2>우리 기관의 암호 자산과 문서 보호 범위를 정리해 드립니다</h2>
+          <p>보관 중인 문서 종류와 우려되는 해킹 시나리오를 알려 주시면 태그 단위 암호화 적용 범위, 열람 조건, 함께 갖춰야 할 통제와 PQC 전환 확인 항목을 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>양자 내성 암호(PQC)란 무엇인가요?</summary>
+          <div class="answer">양자 컴퓨터의 계산 능력으로도 쉽게 풀리지 않도록 설계한 공개키 암호 알고리즘과 표준을 말합니다. 미국 국립표준기술연구소(NIST)가 PQC 표준을 공표했고, NSA는 국가안보체계에 CNSA 2.0 적용을 권고했습니다. 세부 표준 목록과 적용 대상은 기관의 최신 지침으로 확인해야 합니다.</div>
+        </details>
+        <details>
+          <summary>AI 때문에 암호가 이미 깨진 건가요?</summary>
+          <div class="answer">아닙니다. 2026년 12월 2일 ONCD·NSA·CISA 공동 성명은 최근 AI 진전이 현재 사용 중인 일부 암호의 보안에 영향을 주지만 <b>즉시 광범위한 위협은 아니라고</b> 밝혔습니다. 다만 NSA는 국가안보체계에 양자 내성 암호로의 전환을 즉시 가속하라고 권고했고, 주요 기술 기업 9개사도 전환을 서둘러야 한다는 공동 성명을 냈습니다. 핵심은 이미 깨진 알고리즘이 아니라 전환 일정을 앞당기라는 것입니다.</div>
+        </details>
+        <details>
+          <summary>AutoXML Security는 양자 내성 암호(PQC)를 지원하나요?</summary>
+          <div class="answer">AutoXML Security의 PQC 적용 여부와 공인 인증 보유 여부는 공개 자료로 확인되지 않았습니다. 도입 검토 시 상담에서 최신 기술 자료와 암호 알고리즘·키 교체 구조를 요청해 확인해 주세요. 이 글은 AutoXML이 PQC를 지원한다고 주장하지 않습니다.</div>
+        </details>
+        <details>
+          <summary>문서 태그 단위 암호화만 하면 PQC 전환이 되나요?</summary>
+          <div class="answer">아닙니다. 문서 태그 단위 암호화는 저장소가 유출됐을 때 민감한 값의 노출 피해를 줄이는 통제입니다. PQC 전환은 전송 구간, 전자서명, 인증서, 키 관리, 펌웨어 검증 같은 알고리즘 계층의 과제이며 서로 대체재가 아닙니다. 태그 단위 암호화와 함께 암호 의존성 목록화, 키 교체 절차, 열람 조건 설계를 함께 점검해야 합니다.</div>
+        </details>
+        <details>
+          <summary>당장 무엇부터 해야 하나요?</summary>
+          <div class="answer">공개키 알고리즘, 전자서명, 인증서, DB·백업 암호화, 문서 암호화, 펌웨어 검증처럼 암호에 의존하는 자산을 먼저 목록으로 만드는 것입니다. 그다음 문서별 보관·활용 기간과 민감 등급을 정해 오래 남는 데이터부터 우선순위를 정합니다. NSA도 첫 단계로 암호 의존성 목록화를 권고했습니다.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>NSA, 「NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems」 (2026-12-02) — <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">nsa.gov</a></li>
+          <li>ONCD·NSA·CISA, 「Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities」 (2026-12-02) — <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener">cisa.gov</a></li>
+          <li>Amazon·Anthropic·Apple·Cloudflare·Google·Meta·Microsoft·OpenAI·Oracle, 「Joint statement on transition to post-quantum cryptography」 (2026-12-02) — <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/" target="_blank" rel="noopener">openai.com</a></li>
+          <li>MIT Technology Review (2026-12-07) · The Boston Globe (2026-12-21) — 최근 암호 연구와 업계 전환 일정 보도</li>
+          <li>MIT McGovern Institute, 「What does it mean to be a scientist in a world with AI?」 (2026-12-07) / 대담 영상 「Demis Hassabis in Conversation with MIT President Sally Kornbluth」 (2026-12-08 공개) — <a href="https://mcgovern.mit.edu/2026/12/07/what-does-it-mean-to-be-a-scientist-in-a-world-with-ai/" target="_blank" rel="noopener">mcgovern.mit.edu</a> · <a href="https://www.youtube.com/watch?v=G7MF3xXwti8" target="_blank" rel="noopener">YouTube</a></li>
+          <li>Demis Hassabis, 「A Framework for Frontier AI and the Dawning of a New Age」 (2026-07-14) — <a href="https://demishassabis.substack.com/p/a-framework-for-frontier-ai-and-the-dawning-of-a-new-age" target="_blank" rel="noopener">Substack</a></li>
+          <li>3K소프트 공식 자료: AutoXML 보안 기술 포스터(개인정보 보안), AutoXML Security 공개 안내의 5단계 보안·ACL·PKI·열람 조건.</li>
+          <li>AutoXML의 공인 인증·PQC 적용 여부는 공개 자료로 확인되지 않았으므로 상담에서 최신 기술 자료를 요청해 주세요.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 24일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>
