@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리 | 3K소프트 AutoXML Security 블로그</title>
-<meta name="description" content="3K소프트의 차세대 병원 시스템 자료를 기준으로 기존 병원 시스템(AS-IS)의 9가지 과제, 기존 DB·EMR·OCS와 연동하는 Hybrid 방식, AI 종합상황판·내부·외부 통합으로 가는 TO-BE 구조를 정리했습니다.">
-<meta name="keywords" content="차세대 병원 시스템, 병원 AX, 병원 시스템 개선, EMR OCS PACS 통합, HL7 표준, 의료 데이터 통합, AutoXML 병원, 병원 디지털 전환">
+<meta name="description" content="3K소프트의 차세대 병원 시스템 자료를 기준으로 기존 병원 시스템(AS-IS)의 9가지 과제, 기존 DB·EMR·OCS와 연동하는 Hybrid 방식, AI 종합상황판·내부·외부 통합으로 가는 TO-BE 구조를 정리했습니다. 해킹 방지·해킹 대비와 제로트러스트 문서보안 관점의 요구사항도 덧붙였습니다.">
+<meta name="keywords" content="차세대 병원 시스템, 병원 AX, 병원 시스템 개선, EMR OCS PACS 통합, HL7 표준, 의료 데이터 통합, AutoXML 병원, 병원 디지털 전환, 해킹 방지, 해킹 대비, 병원 해킹 대비, 제로트러스트 문서보안, 파일 단위 보안, 랜섬웨어 대응">
 <meta name="author" content="(주)에이비비">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#2970ff">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="3K소프트 AutoXML Security">
 <meta property="og:title" content="AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리">
-<meta property="og:description" content="3K소프트의 차세대 병원 시스템 자료를 기준으로 기존 병원 시스템(AS-IS)의 9가지 과제, 기존 DB·EMR·OCS와 연동하는 Hybrid 방식, AI 종합상황판·내부·외부 통합으로 가는 TO-BE 구조를 정리했습니다.">
+<meta property="og:description" content="3K소프트의 차세대 병원 시스템 자료를 기준으로 기존 병원 시스템(AS-IS)의 9가지 과제, 기존 DB·EMR·OCS와 연동하는 Hybrid 방식, AI 종합상황판·내부·외부 통합으로 가는 TO-BE 구조를 정리했습니다. 해킹 방지·해킹 대비와 제로트러스트 문서보안 관점의 요구사항도 덧붙였습니다.">
 <meta property="og:url" content="https://3ksoft.kr/blog/next-generation-hospital-system-autoxml.html">
 <meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="article:section" content="병원·의료">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리">
-<meta name="twitter:description" content="3K소프트의 차세대 병원 시스템 자료를 기준으로 기존 병원 시스템(AS-IS)의 9가지 과제, 기존 DB·EMR·OCS와 연동하는 Hybrid 방식, AI 종합상황판·내부·외부 통합으로 가는 TO-BE 구조를 정리했습니다.">
+<meta name="twitter:description" content="3K소프트의 차세대 병원 시스템 자료를 기준으로 기존 병원 시스템(AS-IS)의 9가지 과제, 기존 DB·EMR·OCS와 연동하는 Hybrid 방식, AI 종합상황판·내부·외부 통합으로 가는 TO-BE 구조를 정리했습니다. 해킹 방지·해킹 대비와 제로트러스트 문서보안 관점의 요구사항도 덧붙였습니다.">
 <meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -40,7 +40,7 @@
       "@type": "Article",
       "@id": "https://3ksoft.kr/blog/next-generation-hospital-system-autoxml.html#article",
       "headline": "AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리",
-      "description": "3K소프트의 차세대 병원 시스템 자료를 기준으로 기존 병원 시스템(AS-IS)의 9가지 과제, 기존 DB·EMR·OCS와 연동하는 Hybrid 방식, AI 종합상황판·내부·외부 통합으로 가는 TO-BE 구조를 정리했습니다.",
+      "description": "3K소프트의 차세대 병원 시스템 자료를 기준으로 기존 병원 시스템(AS-IS)의 9가지 과제, 기존 DB·EMR·OCS와 연동하는 Hybrid 방식, AI 종합상황판·내부·외부 통합으로 가는 TO-BE 구조를 정리했습니다. 해킹 방지·해킹 대비와 제로트러스트 문서보안 관점의 요구사항도 덧붙였습니다.",
       "image": {
         "@type": "ImageObject",
         "url": "https://3ksoft.kr/assets/img/ind-hospital.webp",
@@ -52,7 +52,7 @@
       "inLanguage": "ko-KR",
       "isAccessibleForFree": true,
       "articleSection": "병원·의료",
-      "keywords": "차세대 병원 시스템, 병원 AX, 병원 시스템 개선, EMR OCS PACS 통합, HL7 표준, 의료 데이터 통합, AutoXML 병원, 병원 디지털 전환",
+      "keywords": "차세대 병원 시스템, 병원 AX, 병원 시스템 개선, EMR OCS PACS 통합, HL7 표준, 의료 데이터 통합, AutoXML 병원, 병원 디지털 전환, 해킹 방지, 해킹 대비, 병원 해킹 대비, 제로트러스트 문서보안, 파일 단위 보안, 랜섬웨어 대응",
       "author": {
         "@type": "Organization",
         "@id": "https://3ksoft.kr/#operator",
@@ -223,7 +223,7 @@
         </ul>
       </div>
 
-      <p class="post-lead">병원의 디지털 전환은 “전자차트를 새로 사는 일”이 아니라 <b>흩어진 데이터를 어떤 구조로 다시 담느냐</b>의 문제입니다. 3K소프트의 ‘차세대 병원 시스템’ 자료(2026.11)는 AS-IS의 문제를 9가지로 정리하고, Hybrid 방식과 TO-BE 구조를 제시합니다. 이 글은 자료의 순서를 따라 차세대 병원 시스템의 전체 그림을 정리합니다.</p>
+      <p class="post-lead">병원의 디지털 전환은 “전자차트를 새로 사는 일”이 아니라 <b>흩어진 데이터를 어떤 구조로 다시 담느냐</b>의 문제입니다. 3K소프트의 ‘차세대 병원 시스템’ 자료(2026.11)는 AS-IS의 문제를 9가지로 정리하고, Hybrid 방식과 TO-BE 구조를 제시합니다. 이 글은 자료의 순서를 따라 차세대 병원 시스템의 전체 그림을 정리합니다. 차세대 병원 시스템을 설계할 때는 해킹 방지·해킹 대비와 제로트러스트 문서보안을 처음부터 요구사항에 넣는 것이 좋습니다.</p>
 
       <nav class="toc" aria-label="글 목차">
         <h2>이 글에서 다루는 것</h2>
@@ -302,7 +302,7 @@
 <p>차세대 병원 시스템은 한 번에 완성되는 목표가 아니라 <b>기존 시스템 위에 구조를 한 겹씩 쌓는 과정</b>으로 보는 것이 현실적입니다.</p>
 
 
-        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="hospital-hybrid-system-emr-ocs-integration.html">기존 EMR을 바꾸지 않고 병원 시스템을 확장하는 법: Hybrid 병원 시스템 도입 전략</a> · <a href="hospital-aicms-ai-elibrary-guide.html">병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리</a> · <a href="hospital-ax-adoption-checklist.html">병원 AI 전환(AX) 도입 체크리스트: 중소·종합병원이 먼저 정할 10가지</a></div>
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="hospital-hybrid-system-emr-ocs-integration.html">기존 EMR을 바꾸지 않고 병원 시스템을 확장하는 법: Hybrid 병원 시스템 도입 전략</a> · <a href="hospital-aicms-ai-elibrary-guide.html">병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리</a> · <a href="hospital-ax-adoption-checklist.html">병원 AI 전환(AX) 도입 체크리스트: 중소·종합병원이 먼저 정할 10가지</a> · <a href="n2sf-network-separation-hacking-defense-document-security.html">망분리 개선(N2SF) 시대, 병원·공공기관의 해킹 대비 문서보안 전략</a></div>
 
         <div class="post-cta">
           <h2>우리 병원 시스템의 AS-IS·TO-BE를 함께 정리해 드립니다</h2>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoXML 원천기술이란? 데이터와 화면을 분리해 문서 하나에 담는 XML 표준 기술 | 3K소프트 AutoXML Security 블로그</title>
-<meta name="description" content="HTML5의 반쪽짜리 웹을 넘어 데이터(Data)와 화면(View)을 분리하는 W3C XML 표준, 그리고 XML을 자동 완성하는 3K소프트 AutoXML 원천기술의 작동 원리와 기존 DB·HTML 대비 차별점을 공식 자료를 기준으로 정리했습니다.">
-<meta name="keywords" content="AutoXML, AutoXML 원천기술, 데이터 화면 분리, Data View 분리, XML 표준, W3C XML, HTML5 한계, 3K소프트, 정형 비정형 데이터">
+<meta name="description" content="HTML5의 반쪽짜리 웹을 넘어 데이터(Data)와 화면(View)을 분리하는 W3C XML 표준, 그리고 XML을 자동 완성하는 3K소프트 AutoXML 원천기술의 작동 원리와 기존 DB·HTML 대비 차별점을 공식 자료를 기준으로 정리했습니다. 해킹 방지·해킹 대비 관점에서 태그 구조가 파일 단위 보안에 어떻게 쓰이는지도 덧붙였습니다.">
+<meta name="keywords" content="AutoXML, AutoXML 원천기술, 데이터 화면 분리, Data View 분리, XML 표준, W3C XML, HTML5 한계, 3K소프트, 정형 비정형 데이터, 해킹 방지, 해킹 대비, 제로트러스트 문서보안, 파일 단위 암호화, 태그 단위 보안">
 <meta name="author" content="(주)에이비비">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#2970ff">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="3K소프트 AutoXML Security">
 <meta property="og:title" content="AutoXML 원천기술이란? 데이터와 화면을 분리해 문서 하나에 담는 XML 표준 기술">
-<meta property="og:description" content="HTML5의 반쪽짜리 웹을 넘어 데이터(Data)와 화면(View)을 분리하는 W3C XML 표준, 그리고 XML을 자동 완성하는 3K소프트 AutoXML 원천기술의 작동 원리와 기존 DB·HTML 대비 차별점을 공식 자료를 기준으로 정리했습니다.">
+<meta property="og:description" content="HTML5의 반쪽짜리 웹을 넘어 데이터(Data)와 화면(View)을 분리하는 W3C XML 표준, 그리고 XML을 자동 완성하는 3K소프트 AutoXML 원천기술의 작동 원리와 기존 DB·HTML 대비 차별점을 공식 자료를 기준으로 정리했습니다. 해킹 방지·해킹 대비 관점에서 태그 구조가 파일 단위 보안에 어떻게 쓰이는지도 덧붙였습니다.">
 <meta property="og:url" content="https://3ksoft.kr/blog/autoxml-core-technology-data-view-separation.html">
 <meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="article:section" content="AutoXML 기술">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AutoXML 원천기술이란? 데이터와 화면을 분리해 문서 하나에 담는 XML 표준 기술">
-<meta name="twitter:description" content="HTML5의 반쪽짜리 웹을 넘어 데이터(Data)와 화면(View)을 분리하는 W3C XML 표준, 그리고 XML을 자동 완성하는 3K소프트 AutoXML 원천기술의 작동 원리와 기존 DB·HTML 대비 차별점을 공식 자료를 기준으로 정리했습니다.">
+<meta name="twitter:description" content="HTML5의 반쪽짜리 웹을 넘어 데이터(Data)와 화면(View)을 분리하는 W3C XML 표준, 그리고 XML을 자동 완성하는 3K소프트 AutoXML 원천기술의 작동 원리와 기존 DB·HTML 대비 차별점을 공식 자료를 기준으로 정리했습니다. 해킹 방지·해킹 대비 관점에서 태그 구조가 파일 단위 보안에 어떻게 쓰이는지도 덧붙였습니다.">
 <meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -40,7 +40,7 @@
       "@type": "Article",
       "@id": "https://3ksoft.kr/blog/autoxml-core-technology-data-view-separation.html#article",
       "headline": "AutoXML 원천기술이란? 데이터와 화면을 분리해 문서 하나에 담는 XML 표준 기술",
-      "description": "HTML5의 반쪽짜리 웹을 넘어 데이터(Data)와 화면(View)을 분리하는 W3C XML 표준, 그리고 XML을 자동 완성하는 3K소프트 AutoXML 원천기술의 작동 원리와 기존 DB·HTML 대비 차별점을 공식 자료를 기준으로 정리했습니다.",
+      "description": "HTML5의 반쪽짜리 웹을 넘어 데이터(Data)와 화면(View)을 분리하는 W3C XML 표준, 그리고 XML을 자동 완성하는 3K소프트 AutoXML 원천기술의 작동 원리와 기존 DB·HTML 대비 차별점을 공식 자료를 기준으로 정리했습니다. 해킹 방지·해킹 대비 관점에서 태그 구조가 파일 단위 보안에 어떻게 쓰이는지도 덧붙였습니다.",
       "image": {
         "@type": "ImageObject",
         "url": "https://3ksoft.kr/assets/img/tech-tag.webp",
@@ -52,7 +52,7 @@
       "inLanguage": "ko-KR",
       "isAccessibleForFree": true,
       "articleSection": "AutoXML 기술",
-      "keywords": "AutoXML, AutoXML 원천기술, 데이터 화면 분리, Data View 분리, XML 표준, W3C XML, HTML5 한계, 3K소프트, 정형 비정형 데이터",
+      "keywords": "AutoXML, AutoXML 원천기술, 데이터 화면 분리, Data View 분리, XML 표준, W3C XML, HTML5 한계, 3K소프트, 정형 비정형 데이터, 해킹 방지, 해킹 대비, 제로트러스트 문서보안, 파일 단위 암호화, 태그 단위 보안",
       "author": {
         "@type": "Organization",
         "@id": "https://3ksoft.kr/#operator",
@@ -223,7 +223,7 @@
         </ul>
       </div>
 
-      <p class="post-lead">지금의 웹은 <b>보여 주는 절반</b>만 표준으로 만들고, <b>데이터를 담는 절반</b>은 RDB와 PDF·오피스 파일로 흩어 두었습니다. 3K소프트는 이 간극을 XML 표준과 자동 생성 기술로 메우는 AutoXML을 원천기술로 설명합니다. 이 글은 공식 자료를 기준으로 AutoXML이 무엇을 해결하려는 기술인지, 기존 DB·HTML 구조와 무엇이 다른지를 정리합니다.</p>
+      <p class="post-lead">지금의 웹은 <b>보여 주는 절반</b>만 표준으로 만들고, <b>데이터를 담는 절반</b>은 RDB와 PDF·오피스 파일로 흩어 두었습니다. 3K소프트는 이 간극을 XML 표준과 자동 생성 기술로 메우는 AutoXML을 원천기술로 설명합니다. 이 글은 공식 자료를 기준으로 AutoXML이 무엇을 해결하려는 기술인지, 기존 DB·HTML 구조와 무엇이 다른지를 정리합니다. AutoXML의 태그 구조는 해킹이 발생해도 데이터 노출 피해를 줄이는 파일 단위 보안과 제로트러스트 문서보안의 기반이기도 합니다.</p>
 
       <nav class="toc" aria-label="글 목차">
         <h2>이 글에서 다루는 것</h2>
@@ -299,7 +299,7 @@
 <p>AutoXML은 화면을 바꾸는 기술이 아니라 <b>데이터를 표준 문서로 다루게 하는 기반 기술</b>입니다. 그래서 효과를 보려면 대상 문서와 연동 범위를 먼저 정하는 것이 중요합니다. XML 검증과 자동화의 일반적인 점검 항목은 <a href="enterprise-xml-security-automation-checklist.html">기업 문서·데이터 보안에서 XML 검증과 자동화가 중요한 이유</a>에서 더 자세히 다뤘습니다.</p>
 
 
-        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="autoxml-vs-html5-xml-structured-unstructured.html">HTML5 vs XML vs AutoXML: 정형·비정형 데이터를 하나의 문서로 다루는 구조 비교</a> · <a href="legacy-data-dx-to-ai-ready-xml.html">레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략</a> · <a href="autoxml-automatic-xml-generation-engine.html">수동 XML 개발은 왜 어렵고, AutoXML 자동 생성 엔진은 무엇을 바꾸나</a></div>
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="autoxml-vs-html5-xml-structured-unstructured.html">HTML5 vs XML vs AutoXML: 정형·비정형 데이터를 하나의 문서로 다루는 구조 비교</a> · <a href="legacy-data-dx-to-ai-ready-xml.html">레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략</a> · <a href="autoxml-automatic-xml-generation-engine.html">수동 XML 개발은 왜 어렵고, AutoXML 자동 생성 엔진은 무엇을 바꾸나</a> · <a href="enterprise-hacking-prevention-checklist-file-security.html">기업 해킹 방지·해킹 대비 체크리스트: 침해가 일어나도 문서를 지키는 파일 단위 보안</a></div>
 
         <div class="post-cta">
           <h2>우리 기관 데이터에 AutoXML을 어떻게 적용할 수 있을지 확인해 보세요</h2>

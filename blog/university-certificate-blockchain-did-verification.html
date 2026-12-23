@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>대학 증명서 위변조 방지와 DID·블록체인 학사 신뢰 시스템: 무엇을 기록하고 무엇을 검증하나 | 3K소프트 AutoXML Security 블로그</title>
-<meta name="description" content="졸업장·성적증명서·학사 기록의 위변조를 블록체인과 DID로 검증하는 차세대 스마트 AI 대학의 구조를 정리했습니다. 원본 증명, DID 신원확인, 전자투표·설문 예시, 대리 학습·대리 시험 차단까지 자료 기준으로 설명합니다.">
-<meta name="keywords" content="증명서 위변조 방지, 블록체인 학위 증명, DID, 분산신원인증, 대학 증명서 발급, 학사 신뢰 시스템, 전자투표 블록체인, 대리시험 방지">
+<meta name="description" content="졸업장·성적증명서·학사 기록의 위변조를 블록체인과 DID로 검증하는 차세대 스마트 AI 대학의 구조를 정리했습니다. 원본 증명, DID 신원확인, 전자투표·설문 예시, 대리 학습·대리 시험 차단까지 자료 기준으로 설명합니다. 해킹 대비 관점에서 증명서 개인정보의 파일 단위 보안 시사점도 덧붙였습니다.">
+<meta name="keywords" content="증명서 위변조 방지, 블록체인 학위 증명, DID, 분산신원인증, 대학 증명서 발급, 학사 신뢰 시스템, 전자투표 블록체인, 대리시험 방지, 해킹 방지, 해킹 대비, 대학 해킹 대비, 제로트러스트 문서보안, 파일 단위 보안, 개인정보 유출 방지">
 <meta name="author" content="(주)에이비비">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#2970ff">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="3K소프트 AutoXML Security">
 <meta property="og:title" content="대학 증명서 위변조 방지와 DID·블록체인 학사 신뢰 시스템: 무엇을 기록하고 무엇을 검증하나">
-<meta property="og:description" content="졸업장·성적증명서·학사 기록의 위변조를 블록체인과 DID로 검증하는 차세대 스마트 AI 대학의 구조를 정리했습니다. 원본 증명, DID 신원확인, 전자투표·설문 예시, 대리 학습·대리 시험 차단까지 자료 기준으로 설명합니다.">
+<meta property="og:description" content="졸업장·성적증명서·학사 기록의 위변조를 블록체인과 DID로 검증하는 차세대 스마트 AI 대학의 구조를 정리했습니다. 원본 증명, DID 신원확인, 전자투표·설문 예시, 대리 학습·대리 시험 차단까지 자료 기준으로 설명합니다. 해킹 대비 관점에서 증명서 개인정보의 파일 단위 보안 시사점도 덧붙였습니다.">
 <meta property="og:url" content="https://3ksoft.kr/blog/university-certificate-blockchain-did-verification.html">
 <meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="article:section" content="대학·공공 도입">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="대학 증명서 위변조 방지와 DID·블록체인 학사 신뢰 시스템: 무엇을 기록하고 무엇을 검증하나">
-<meta name="twitter:description" content="졸업장·성적증명서·학사 기록의 위변조를 블록체인과 DID로 검증하는 차세대 스마트 AI 대학의 구조를 정리했습니다. 원본 증명, DID 신원확인, 전자투표·설문 예시, 대리 학습·대리 시험 차단까지 자료 기준으로 설명합니다.">
+<meta name="twitter:description" content="졸업장·성적증명서·학사 기록의 위변조를 블록체인과 DID로 검증하는 차세대 스마트 AI 대학의 구조를 정리했습니다. 원본 증명, DID 신원확인, 전자투표·설문 예시, 대리 학습·대리 시험 차단까지 자료 기준으로 설명합니다. 해킹 대비 관점에서 증명서 개인정보의 파일 단위 보안 시사점도 덧붙였습니다.">
 <meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -40,7 +40,7 @@
       "@type": "Article",
       "@id": "https://3ksoft.kr/blog/university-certificate-blockchain-did-verification.html#article",
       "headline": "대학 증명서 위변조 방지와 DID·블록체인 학사 신뢰 시스템: 무엇을 기록하고 무엇을 검증하나",
-      "description": "졸업장·성적증명서·학사 기록의 위변조를 블록체인과 DID로 검증하는 차세대 스마트 AI 대학의 구조를 정리했습니다. 원본 증명, DID 신원확인, 전자투표·설문 예시, 대리 학습·대리 시험 차단까지 자료 기준으로 설명합니다.",
+      "description": "졸업장·성적증명서·학사 기록의 위변조를 블록체인과 DID로 검증하는 차세대 스마트 AI 대학의 구조를 정리했습니다. 원본 증명, DID 신원확인, 전자투표·설문 예시, 대리 학습·대리 시험 차단까지 자료 기준으로 설명합니다. 해킹 대비 관점에서 증명서 개인정보의 파일 단위 보안 시사점도 덧붙였습니다.",
       "image": {
         "@type": "ImageObject",
         "url": "https://3ksoft.kr/assets/img/ind-education.webp",
@@ -52,7 +52,7 @@
       "inLanguage": "ko-KR",
       "isAccessibleForFree": true,
       "articleSection": "대학·공공 도입",
-      "keywords": "증명서 위변조 방지, 블록체인 학위 증명, DID, 분산신원인증, 대학 증명서 발급, 학사 신뢰 시스템, 전자투표 블록체인, 대리시험 방지",
+      "keywords": "증명서 위변조 방지, 블록체인 학위 증명, DID, 분산신원인증, 대학 증명서 발급, 학사 신뢰 시스템, 전자투표 블록체인, 대리시험 방지, 해킹 방지, 해킹 대비, 대학 해킹 대비, 제로트러스트 문서보안, 파일 단위 보안, 개인정보 유출 방지",
       "author": {
         "@type": "Organization",
         "@id": "https://3ksoft.kr/#operator",
@@ -223,7 +223,7 @@
         </ul>
       </div>
 
-      <p class="post-lead">기업과 대학원은 지원자가 낸 졸업장·성적증명서가 진짜인지 확인해야 합니다. 3K소프트의 ‘차세대 스마트 AI 대학’ 자료는 종이 기반 증명서의 위험을 짚고, <b>블록체인 분산원장과 DID(분산신원인증)</b>로 진본을 증명하는 구조를 제시합니다. 이 글은 무엇을 기록하고 무엇을 검증하는지, 그리고 어디까지 확인해야 하는지를 정리합니다.</p>
+      <p class="post-lead">기업과 대학원은 지원자가 낸 졸업장·성적증명서가 진짜인지 확인해야 합니다. 3K소프트의 ‘차세대 스마트 AI 대학’ 자료는 종이 기반 증명서의 위험을 짚고, <b>블록체인 분산원장과 DID(분산신원인증)</b>로 진본을 증명하는 구조를 제시합니다. 이 글은 무엇을 기록하고 무엇을 검증하는지, 그리고 어디까지 확인해야 하는지를 정리합니다. 증명서 원본 검증과 더불어 해킹 대비 관점에서 개인정보를 태그 단위로 암호화하는 제로트러스트 문서보안을 함께 설계할 수 있습니다.</p>
 
       <nav class="toc" aria-label="글 목차">
         <h2>이 글에서 다루는 것</h2>
@@ -298,7 +298,7 @@
 <p>증명서의 디지털 전환은 기술보다 <b>업무 절차 합의</b>가 먼저입니다. 학사·정보전산·대외협력 부서가 같은 검증 절차를 쓰기로 정하는 것이 출발점입니다.</p>
 
 
-        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="smart-ai-university-transformation.html">차세대 스마트 AI 대학이란? 다국어 홈페이지부터 AI 시험지까지 7가지 혁신</a> · <a href="medical-records-certificate-integrity-blockchain.html">의무기록·진단서 위변조 방지: 병원 증명서 원본 검증과 블록체인·보안문서 설계</a> · <a href="ai-elibrary-public-university-adoption.html">대학·공공기관 AI eLibrary 도입 가이드: PDF·레거시 문서를 XML 디지털 콘텐츠로 바꾸는 방법</a></div>
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="smart-ai-university-transformation.html">차세대 스마트 AI 대학이란? 다국어 홈페이지부터 AI 시험지까지 7가지 혁신</a> · <a href="medical-records-certificate-integrity-blockchain.html">의무기록·진단서 위변조 방지: 병원 증명서 원본 검증과 블록체인·보안문서 설계</a> · <a href="ai-elibrary-public-university-adoption.html">대학·공공기관 AI eLibrary 도입 가이드: PDF·레거시 문서를 XML 디지털 콘텐츠로 바꾸는 방법</a> · <a href="n2sf-network-separation-hacking-defense-document-security.html">망분리 개선(N2SF) 시대, 병원·공공기관의 해킹 대비 문서보안 전략</a></div>
 
         <div class="post-cta">
           <h2>대학 증명서 원본 검증과 DID 적용 범위를 정리해 드립니다</h2>

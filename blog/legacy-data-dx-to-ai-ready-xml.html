@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략 | 3K소프트 AutoXML Security 블로그</title>
-<meta name="description" content="aiCMS(AI Content Management System)가 PDF·PPT·DOC·EXCEL·HWP 같은 기존 자료를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&amp;A·AI 서비스로 연결하는 DX 전략을 정리했습니다. 변환 대상, 4단계 구조, 도입 체크리스트를 담았습니다.">
-<meta name="keywords" content="aiCMS, AI Content Management System, 레거시 데이터 변환, DX 변환, AI-ready 콘텐츠, 문서 디지털 전환, HWP 변환, 정형 비정형 통합 저장, AI Q&amp;A">
+<meta name="description" content="aiCMS(AI Content Management System)가 PDF·PPT·DOC·EXCEL·HWP 같은 기존 자료를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&amp;A·AI 서비스로 연결하는 DX 전략을 정리했습니다. 변환 대상, 4단계 구조, 도입 체크리스트를 담았습니다. 해킹 방지·해킹 대비 관점에서 태그 기반 파일 단위 보안으로의 전환 시사점도 덧붙였습니다.">
+<meta name="keywords" content="aiCMS, AI Content Management System, 레거시 데이터 변환, DX 변환, AI-ready 콘텐츠, 문서 디지털 전환, HWP 변환, 정형 비정형 통합 저장, AI Q&amp;A, 해킹 방지, 해킹 대비, 제로트러스트 문서보안, 파일 단위 보안, 태그 단위 암호화">
 <meta name="author" content="(주)에이비비">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#2970ff">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="3K소프트 AutoXML Security">
 <meta property="og:title" content="레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략">
-<meta property="og:description" content="aiCMS(AI Content Management System)가 PDF·PPT·DOC·EXCEL·HWP 같은 기존 자료를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&amp;A·AI 서비스로 연결하는 DX 전략을 정리했습니다. 변환 대상, 4단계 구조, 도입 체크리스트를 담았습니다.">
+<meta property="og:description" content="aiCMS(AI Content Management System)가 PDF·PPT·DOC·EXCEL·HWP 같은 기존 자료를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&amp;A·AI 서비스로 연결하는 DX 전략을 정리했습니다. 변환 대상, 4단계 구조, 도입 체크리스트를 담았습니다. 해킹 방지·해킹 대비 관점에서 태그 기반 파일 단위 보안으로의 전환 시사점도 덧붙였습니다.">
 <meta property="og:url" content="https://3ksoft.kr/blog/legacy-data-dx-to-ai-ready-xml.html">
 <meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="article:section" content="AutoXML 기술">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략">
-<meta name="twitter:description" content="aiCMS(AI Content Management System)가 PDF·PPT·DOC·EXCEL·HWP 같은 기존 자료를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&amp;A·AI 서비스로 연결하는 DX 전략을 정리했습니다. 변환 대상, 4단계 구조, 도입 체크리스트를 담았습니다.">
+<meta name="twitter:description" content="aiCMS(AI Content Management System)가 PDF·PPT·DOC·EXCEL·HWP 같은 기존 자료를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&amp;A·AI 서비스로 연결하는 DX 전략을 정리했습니다. 변환 대상, 4단계 구조, 도입 체크리스트를 담았습니다. 해킹 방지·해킹 대비 관점에서 태그 기반 파일 단위 보안으로의 전환 시사점도 덧붙였습니다.">
 <meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -223,7 +223,7 @@
         </ul>
       </div>
 
-      <p class="post-lead">기관이 이미 가진 자료는 버릴 수 없지만, 그대로는 AI가 읽지 못합니다. 3K소프트의 <b>aiCMS(AI Content Management System)</b>는 형식이 제각각인 기존 문서를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&amp;A로 연결하는 플랫폼입니다. 이 글은 aiCMS 소개서(병원특화형)를 기준으로 DX 변환의 구조와 도입 시 확인할 점을 정리합니다.</p>
+      <p class="post-lead">기관이 이미 가진 자료는 버릴 수 없지만, 그대로는 AI가 읽지 못합니다. 3K소프트의 <b>aiCMS(AI Content Management System)</b>는 형식이 제각각인 기존 문서를 W3C 표준 XML 콘텐츠로 변환해 검색·분석·Q&amp;A로 연결하는 플랫폼입니다. 이 글은 aiCMS 소개서(병원특화형)를 기준으로 DX 변환의 구조와 도입 시 확인할 점을 정리합니다. 레거시 문서를 XML로 바꾸는 과정은 해킹 방지·해킹 대비 관점에서 문서에 태그 기반 파일 단위 보안을 적용할 기회이기도 합니다.</p>
 
       <nav class="toc" aria-label="글 목차">
         <h2>이 글에서 다루는 것</h2>
@@ -306,7 +306,7 @@
 <p>aiCMS는 “문서를 AI가 이해하는 지식으로 바꾸는 가장 빠른 방법”이라는 문구로 소개됩니다. 다만 변환·AI·보안 모두 대상 범위를 정하는 일이 먼저이므로, 소규모 파일럿 문서로 결과를 확인한 뒤 확대하는 접근이 안전합니다.</p>
 
 
-        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="autoxml-vs-html5-xml-structured-unstructured.html">HTML5 vs XML vs AutoXML: 정형·비정형 데이터를 하나의 문서로 다루는 구조 비교</a> · <a href="hospital-aicms-ai-elibrary-guide.html">병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리</a> · <a href="ai-elibrary-public-university-adoption.html">대학·공공기관 AI eLibrary 도입 가이드: PDF·레거시 문서를 XML 디지털 콘텐츠로 바꾸는 방법</a></div>
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="autoxml-vs-html5-xml-structured-unstructured.html">HTML5 vs XML vs AutoXML: 정형·비정형 데이터를 하나의 문서로 다루는 구조 비교</a> · <a href="hospital-aicms-ai-elibrary-guide.html">병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리</a> · <a href="ai-elibrary-public-university-adoption.html">대학·공공기관 AI eLibrary 도입 가이드: PDF·레거시 문서를 XML 디지털 콘텐츠로 바꾸는 방법</a> · <a href="enterprise-hacking-prevention-checklist-file-security.html">기업 해킹 방지·해킹 대비 체크리스트: 침해가 일어나도 문서를 지키는 파일 단위 보안</a></div>
 
         <div class="post-cta">
           <h2>기존 문서를 AI가 읽는 콘텐츠로 바꾸는 방법을 확인해 보세요</h2>

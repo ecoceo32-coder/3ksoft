@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>의무기록·진단서 위변조 방지: 병원 증명서 원본 검증과 블록체인·보안문서 설계 | 3K소프트 AutoXML Security 블로그</title>
-<meta name="description" content="병원의 진단서·수술확인서·진료확인서·입퇴원확인서·동의서를 블록체인에 기록해 원본을 검증하는 방식과, 사용자별 보안 등급·태그 단위 암호화·열람 조건을 함께 설계하는 방법을 정리했습니다.">
-<meta name="keywords" content="의무기록 보안, 진단서 위변조, 증명서 원본 검증, 블록체인 증명서, 의료 데이터 보안, 병원 문서 보안, 태그 단위 암호화, 동의서 위변조 방지">
+<meta name="description" content="병원의 진단서·수술확인서·진료확인서·입퇴원확인서·동의서를 블록체인에 기록해 원본을 검증하는 방식과, 사용자별 보안 등급·태그 단위 암호화·열람 조건을 함께 설계하는 방법을 정리했습니다. 해킹 대비 관점에서 환자 식별 정보의 파일 단위 보안 설계 시사점도 덧붙였습니다.">
+<meta name="keywords" content="의무기록 보안, 진단서 위변조, 증명서 원본 검증, 블록체인 증명서, 의료 데이터 보안, 병원 문서 보안, 태그 단위 암호화, 동의서 위변조 방지, 해킹 방지, 해킹 대비, 병원 해킹 대비, 제로트러스트 문서보안, 파일 단위 보안, 개인정보 유출 방지">
 <meta name="author" content="(주)에이비비">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#2970ff">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="3K소프트 AutoXML Security">
 <meta property="og:title" content="의무기록·진단서 위변조 방지: 병원 증명서 원본 검증과 블록체인·보안문서 설계">
-<meta property="og:description" content="병원의 진단서·수술확인서·진료확인서·입퇴원확인서·동의서를 블록체인에 기록해 원본을 검증하는 방식과, 사용자별 보안 등급·태그 단위 암호화·열람 조건을 함께 설계하는 방법을 정리했습니다.">
+<meta property="og:description" content="병원의 진단서·수술확인서·진료확인서·입퇴원확인서·동의서를 블록체인에 기록해 원본을 검증하는 방식과, 사용자별 보안 등급·태그 단위 암호화·열람 조건을 함께 설계하는 방법을 정리했습니다. 해킹 대비 관점에서 환자 식별 정보의 파일 단위 보안 설계 시사점도 덧붙였습니다.">
 <meta property="og:url" content="https://3ksoft.kr/blog/medical-records-certificate-integrity-blockchain.html">
 <meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="article:section" content="병원·의료">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="의무기록·진단서 위변조 방지: 병원 증명서 원본 검증과 블록체인·보안문서 설계">
-<meta name="twitter:description" content="병원의 진단서·수술확인서·진료확인서·입퇴원확인서·동의서를 블록체인에 기록해 원본을 검증하는 방식과, 사용자별 보안 등급·태그 단위 암호화·열람 조건을 함께 설계하는 방법을 정리했습니다.">
+<meta name="twitter:description" content="병원의 진단서·수술확인서·진료확인서·입퇴원확인서·동의서를 블록체인에 기록해 원본을 검증하는 방식과, 사용자별 보안 등급·태그 단위 암호화·열람 조건을 함께 설계하는 방법을 정리했습니다. 해킹 대비 관점에서 환자 식별 정보의 파일 단위 보안 설계 시사점도 덧붙였습니다.">
 <meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -40,7 +40,7 @@
       "@type": "Article",
       "@id": "https://3ksoft.kr/blog/medical-records-certificate-integrity-blockchain.html#article",
       "headline": "의무기록·진단서 위변조 방지: 병원 증명서 원본 검증과 블록체인·보안문서 설계",
-      "description": "병원의 진단서·수술확인서·진료확인서·입퇴원확인서·동의서를 블록체인에 기록해 원본을 검증하는 방식과, 사용자별 보안 등급·태그 단위 암호화·열람 조건을 함께 설계하는 방법을 정리했습니다.",
+      "description": "병원의 진단서·수술확인서·진료확인서·입퇴원확인서·동의서를 블록체인에 기록해 원본을 검증하는 방식과, 사용자별 보안 등급·태그 단위 암호화·열람 조건을 함께 설계하는 방법을 정리했습니다. 해킹 대비 관점에서 환자 식별 정보의 파일 단위 보안 설계 시사점도 덧붙였습니다.",
       "image": {
         "@type": "ImageObject",
         "url": "https://3ksoft.kr/assets/img/ind-legal.webp",
@@ -52,7 +52,7 @@
       "inLanguage": "ko-KR",
       "isAccessibleForFree": true,
       "articleSection": "병원·의료",
-      "keywords": "의무기록 보안, 진단서 위변조, 증명서 원본 검증, 블록체인 증명서, 의료 데이터 보안, 병원 문서 보안, 태그 단위 암호화, 동의서 위변조 방지",
+      "keywords": "의무기록 보안, 진단서 위변조, 증명서 원본 검증, 블록체인 증명서, 의료 데이터 보안, 병원 문서 보안, 태그 단위 암호화, 동의서 위변조 방지, 해킹 방지, 해킹 대비, 병원 해킹 대비, 제로트러스트 문서보안, 파일 단위 보안, 개인정보 유출 방지",
       "author": {
         "@type": "Organization",
         "@id": "https://3ksoft.kr/#operator",
@@ -223,7 +223,7 @@
         </ul>
       </div>
 
-      <p class="post-lead">환자가 제출한 진단서가 진짜인지 확인하는 데 시간이 걸리고, 위조된 증명서는 보험·입사·학교 제출 과정에서 문제를 일으킵니다. 3K소프트 자료는 <b>블록체인 원본 검증</b>과 <b>AutoXML 보안 기술</b>로 이 문제를 다룹니다. 이 글은 의무기록·증명서의 <b>무결성</b>과 <b>기밀성</b>을 어떻게 나눠 설계하는지 정리합니다.</p>
+      <p class="post-lead">환자가 제출한 진단서가 진짜인지 확인하는 데 시간이 걸리고, 위조된 증명서는 보험·입사·학교 제출 과정에서 문제를 일으킵니다. 3K소프트 자료는 <b>블록체인 원본 검증</b>과 <b>AutoXML 보안 기술</b>로 이 문제를 다룹니다. 이 글은 의무기록·증명서의 <b>무결성</b>과 <b>기밀성</b>을 어떻게 나눠 설계하는지 정리합니다. 위변조 방지에 더해 해킹 대비 관점에서 환자 식별 정보를 태그 단위로 암호화해 유출 피해를 줄이는 설계를 함께 검토합니다.</p>
 
       <nav class="toc" aria-label="글 목차">
         <h2>이 글에서 다루는 것</h2>
@@ -303,7 +303,7 @@
 <p>증명서 원본 검증은 “무엇을 기록하고 무엇을 기록하지 않을지”를 정하는 일이 가장 중요합니다. 그 설계를 상담에서 함께 정리해 드립니다.</p>
 
 
-        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="hospital-aicms-ai-elibrary-guide.html">병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리</a> · <a href="autoxml-tag-value-encryption-security-engine.html">AutoXML 보안 기술 개요: 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식</a> · <a href="university-certificate-blockchain-did-verification.html">대학 증명서 위변조 방지와 DID·블록체인 학사 신뢰 시스템: 무엇을 기록하고 무엇을 검증하나</a></div>
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="hospital-aicms-ai-elibrary-guide.html">병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리</a> · <a href="autoxml-tag-value-encryption-security-engine.html">AutoXML 보안 기술 개요: 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식</a> · <a href="university-certificate-blockchain-did-verification.html">대학 증명서 위변조 방지와 DID·블록체인 학사 신뢰 시스템: 무엇을 기록하고 무엇을 검증하나</a> · <a href="n2sf-network-separation-hacking-defense-document-security.html">망분리 개선(N2SF) 시대, 병원·공공기관의 해킹 대비 문서보안 전략</a></div>
 
         <div class="post-cta">
           <h2>병원 증명서의 원본 검증·보안 설계를 함께 정리해 드립니다</h2>

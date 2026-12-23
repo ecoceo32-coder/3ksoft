@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리 | 3K소프트 AutoXML Security 블로그</title>
-<meta name="description" content="3K소프트 aiCMS 소개서(병원특화형)를 기준으로 병원형 AI eLibrary의 구조, 사용자별 맞춤 서비스(의사·간호사·직원·환자), 콘텐츠 유형(e-Book·e-Manual·e-Lecture Notes·e-Magazine), AI Q&amp;A와 권한별 보안을 정리했습니다.">
-<meta name="keywords" content="병원 aiCMS, AI eLibrary, 병원 지식관리, 진료지침 검색, 의료 AI Q&amp;A, 병원 매뉴얼, 의료 교육 콘텐츠, 병원 문서 통합, 병원 디지털 전환">
+<meta name="description" content="3K소프트 aiCMS 소개서(병원특화형)를 기준으로 병원형 AI eLibrary의 구조, 사용자별 맞춤 서비스(의사·간호사·직원·환자), 콘텐츠 유형(e-Book·e-Manual·e-Lecture Notes·e-Magazine), AI Q&amp;A와 권한별 보안을 정리했습니다. 해킹 대비 관점에서 병원 지식 콘텐츠의 파일 단위 보안 시사점도 덧붙였습니다.">
+<meta name="keywords" content="병원 aiCMS, AI eLibrary, 병원 지식관리, 진료지침 검색, 의료 AI Q&amp;A, 병원 매뉴얼, 의료 교육 콘텐츠, 병원 문서 통합, 병원 디지털 전환, 해킹 방지, 해킹 대비, 병원 해킹 대비, 제로트러스트 문서보안, 파일 단위 보안">
 <meta name="author" content="(주)에이비비">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#2970ff">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="3K소프트 AutoXML Security">
 <meta property="og:title" content="병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리">
-<meta property="og:description" content="3K소프트 aiCMS 소개서(병원특화형)를 기준으로 병원형 AI eLibrary의 구조, 사용자별 맞춤 서비스(의사·간호사·직원·환자), 콘텐츠 유형(e-Book·e-Manual·e-Lecture Notes·e-Magazine), AI Q&amp;A와 권한별 보안을 정리했습니다.">
+<meta property="og:description" content="3K소프트 aiCMS 소개서(병원특화형)를 기준으로 병원형 AI eLibrary의 구조, 사용자별 맞춤 서비스(의사·간호사·직원·환자), 콘텐츠 유형(e-Book·e-Manual·e-Lecture Notes·e-Magazine), AI Q&amp;A와 권한별 보안을 정리했습니다. 해킹 대비 관점에서 병원 지식 콘텐츠의 파일 단위 보안 시사점도 덧붙였습니다.">
 <meta property="og:url" content="https://3ksoft.kr/blog/hospital-aicms-ai-elibrary-guide.html">
 <meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="article:section" content="병원·의료">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="병원형 aiCMS(AI eLibrary)란? 진료 지침·매뉴얼·교육 자료를 AI Q&amp;A로 잇는 병원 지식관리">
-<meta name="twitter:description" content="3K소프트 aiCMS 소개서(병원특화형)를 기준으로 병원형 AI eLibrary의 구조, 사용자별 맞춤 서비스(의사·간호사·직원·환자), 콘텐츠 유형(e-Book·e-Manual·e-Lecture Notes·e-Magazine), AI Q&amp;A와 권한별 보안을 정리했습니다.">
+<meta name="twitter:description" content="3K소프트 aiCMS 소개서(병원특화형)를 기준으로 병원형 AI eLibrary의 구조, 사용자별 맞춤 서비스(의사·간호사·직원·환자), 콘텐츠 유형(e-Book·e-Manual·e-Lecture Notes·e-Magazine), AI Q&amp;A와 권한별 보안을 정리했습니다. 해킹 대비 관점에서 병원 지식 콘텐츠의 파일 단위 보안 시사점도 덧붙였습니다.">
 <meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -223,7 +223,7 @@
         </ul>
       </div>
 
-      <p class="post-lead">병원에는 좋은 지침과 매뉴얼이 이미 많습니다. 문제는 <b>필요할 때 찾기 어렵다</b>는 것입니다. 3K소프트의 <b>aiCMS(AI Content Management System) 병원 특화형</b>은 흩어진 진료 지침·매뉴얼·교육 자료를 하나의 <b>AI eLibrary</b>로 통합하고, 의료진과 환자가 필요한 정보를 AI로 바로 찾을 수 있게 하는 구조를 제시합니다. 소개서를 기준으로 정리합니다.</p>
+      <p class="post-lead">병원에는 좋은 지침과 매뉴얼이 이미 많습니다. 문제는 <b>필요할 때 찾기 어렵다</b>는 것입니다. 3K소프트의 <b>aiCMS(AI Content Management System) 병원 특화형</b>은 흩어진 진료 지침·매뉴얼·교육 자료를 하나의 <b>AI eLibrary</b>로 통합하고, 의료진과 환자가 필요한 정보를 AI로 바로 찾을 수 있게 하는 구조를 제시합니다. 소개서를 기준으로 정리합니다. 병원 지식 콘텐츠도 해킹 대비 관점에서 민감 항목을 파일 단위 보안으로 잠그고 열람 권한을 분리하는 설계를 함께 검토하는 것이 좋습니다.</p>
 
       <nav class="toc" aria-label="글 목차">
         <h2>이 글에서 다루는 것</h2>
@@ -297,7 +297,7 @@
 <p>시작할 때는 <b>한 부서, 한 콘텐츠 유형</b>이면 충분합니다. 예를 들어 간호 매뉴얼과 프로토콜을 e-Manual·e-Book으로 통합하고 즉시 조회·Q&amp;A를 검증한 뒤 의사·환자 쪽으로 넓히는 방식이 부담이 적습니다.</p>
 
 
-        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="legacy-data-dx-to-ai-ready-xml.html">레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략</a> · <a href="next-generation-hospital-system-autoxml.html">AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리</a> · <a href="medical-records-certificate-integrity-blockchain.html">의무기록·진단서 위변조 방지: 병원 증명서 원본 검증과 블록체인·보안문서 설계</a></div>
+        <div class="callout callout--info"><b>함께 읽으면 좋은 글.</b> <a href="legacy-data-dx-to-ai-ready-xml.html">레거시 RDB·PDF·오피스 문서를 AI가 읽는 XML 콘텐츠로: aiCMS DX 변환 전략</a> · <a href="next-generation-hospital-system-autoxml.html">AutoXML 기반 차세대 병원 시스템: AS-IS 문제와 TO-BE 구조 총정리</a> · <a href="medical-records-certificate-integrity-blockchain.html">의무기록·진단서 위변조 방지: 병원 증명서 원본 검증과 블록체인·보안문서 설계</a> · <a href="n2sf-network-separation-hacking-defense-document-security.html">망분리 개선(N2SF) 시대, 병원·공공기관의 해킹 대비 문서보안 전략</a></div>
 
         <div class="post-cta">
           <h2>병원 지식 자료를 AI eLibrary로 묶는 범위를 정리해 드립니다</h2>

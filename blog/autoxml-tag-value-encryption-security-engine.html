@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AutoXML 보안 기술 개요: 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식 | 3K소프트 AutoXML Security 블로그</title>
-<meta name="description" content="AutoXML 보안 기술이 기존 문서와 웹 폼을 어떻게 보안문서로 바꾸는지, 태그 값(Tag Value) 단위 암호화·보안 엔진·KMS·키 전송·Meta Blockchain의 역할을 공식 포스터를 기준으로 정리했습니다.">
-<meta name="keywords" content="AutoXML 보안, 태그 단위 암호화, Tag Value 암호화, 문서 보안 엔진, KMS, 문서 키 관리, OTP, 메타 블록체인, 키 전송, 개인정보 암호화">
+<title>AutoXML 보안 기술 개요: 해킹 방지·해킹 대비 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="AutoXML 보안 기술이 기존 문서와 웹 폼을 어떻게 보안문서로 바꾸는지, 태그 값(Tag Value) 단위 암호화·보안 엔진·KMS·키 전송·Meta Blockchain의 역할을 공식 포스터를 기준으로 정리했습니다. 해킹 방지·해킹 대비 관점에서 파일 단위 보안이 DRM·DLP와 어떻게 다른지도 짚습니다.">
+<meta name="keywords" content="AutoXML 보안, 태그 단위 암호화, Tag Value 암호화, 문서 보안 엔진, KMS, 문서 키 관리, OTP, 메타 블록체인, 키 전송, 개인정보 암호화, 해킹 방지, 해킹 대비, 해킹 대응, 해킹 피해 최소화, 제로트러스트 문서보안, 파일 단위 암호화, DRM 대체, DLP, 내부정보 유출 방지">
 <meta name="author" content="(주)에이비비">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#2970ff">
 <link rel="canonical" href="https://3ksoft.kr/blog/autoxml-tag-value-encryption-security-engine.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="3K소프트 AutoXML Security">
-<meta property="og:title" content="AutoXML 보안 기술 개요: 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식">
-<meta property="og:description" content="AutoXML 보안 기술이 기존 문서와 웹 폼을 어떻게 보안문서로 바꾸는지, 태그 값(Tag Value) 단위 암호화·보안 엔진·KMS·키 전송·Meta Blockchain의 역할을 공식 포스터를 기준으로 정리했습니다.">
+<meta property="og:title" content="AutoXML 보안 기술 개요: 해킹 방지·해킹 대비 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식">
+<meta property="og:description" content="AutoXML 보안 기술이 기존 문서와 웹 폼을 어떻게 보안문서로 바꾸는지, 태그 값(Tag Value) 단위 암호화·보안 엔진·KMS·키 전송·Meta Blockchain의 역할을 공식 포스터를 기준으로 정리했습니다. 해킹 방지·해킹 대비 관점에서 파일 단위 보안이 DRM·DLP와 어떻게 다른지도 짚습니다.">
 <meta property="og:url" content="https://3ksoft.kr/blog/autoxml-tag-value-encryption-security-engine.html">
 <meta property="og:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-23T20:39:00+09:00">
-<meta property="article:modified_time" content="2026-12-23T20:39:00+09:00">
+<meta property="article:modified_time" content="2026-12-23T21:20:00+09:00">
 <meta property="article:section" content="문서 보안">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AutoXML 보안 기술 개요: 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식">
-<meta name="twitter:description" content="AutoXML 보안 기술이 기존 문서와 웹 폼을 어떻게 보안문서로 바꾸는지, 태그 값(Tag Value) 단위 암호화·보안 엔진·KMS·키 전송·Meta Blockchain의 역할을 공식 포스터를 기준으로 정리했습니다.">
+<meta name="twitter:title" content="AutoXML 보안 기술 개요: 해킹 방지·해킹 대비 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식">
+<meta name="twitter:description" content="AutoXML 보안 기술이 기존 문서와 웹 폼을 어떻게 보안문서로 바꾸는지, 태그 값(Tag Value) 단위 암호화·보안 엔진·KMS·키 전송·Meta Blockchain의 역할을 공식 포스터를 기준으로 정리했습니다. 해킹 방지·해킹 대비 관점에서 파일 단위 보안이 DRM·DLP와 어떻게 다른지도 짚습니다.">
 <meta name="twitter:image" content="https://3ksoft.kr/assets/img/og-cover.png">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -39,8 +39,8 @@
     {
       "@type": "Article",
       "@id": "https://3ksoft.kr/blog/autoxml-tag-value-encryption-security-engine.html#article",
-      "headline": "AutoXML 보안 기술 개요: 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식",
-      "description": "AutoXML 보안 기술이 기존 문서와 웹 폼을 어떻게 보안문서로 바꾸는지, 태그 값(Tag Value) 단위 암호화·보안 엔진·KMS·키 전송·Meta Blockchain의 역할을 공식 포스터를 기준으로 정리했습니다.",
+      "headline": "AutoXML 보안 기술 개요: 해킹 방지·해킹 대비 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식",
+      "description": "AutoXML 보안 기술이 기존 문서와 웹 폼을 어떻게 보안문서로 바꾸는지, 태그 값(Tag Value) 단위 암호화·보안 엔진·KMS·키 전송·Meta Blockchain의 역할을 공식 포스터를 기준으로 정리했습니다. 해킹 방지·해킹 대비 관점에서 파일 단위 보안이 DRM·DLP와 어떻게 다른지도 짚습니다.",
       "image": {
         "@type": "ImageObject",
         "url": "https://3ksoft.kr/assets/img/band-encrypt.webp",
@@ -48,11 +48,11 @@
         "height": 675
       },
       "datePublished": "2026-12-23T20:39:00+09:00",
-      "dateModified": "2026-12-23T20:39:00+09:00",
+      "dateModified": "2026-12-23T21:20:00+09:00",
       "inLanguage": "ko-KR",
       "isAccessibleForFree": true,
       "articleSection": "문서 보안",
-      "keywords": "AutoXML 보안, 태그 단위 암호화, Tag Value 암호화, 문서 보안 엔진, KMS, 문서 키 관리, OTP, 메타 블록체인, 키 전송, 개인정보 암호화",
+      "keywords": "AutoXML 보안, 태그 단위 암호화, Tag Value 암호화, 문서 보안 엔진, KMS, 문서 키 관리, OTP, 메타 블록체인, 키 전송, 개인정보 암호화, 해킹 방지, 해킹 대비, 해킹 대응, 해킹 피해 최소화, 제로트러스트 문서보안, 파일 단위 암호화, DRM 대체, DLP, 내부정보 유출 방지",
       "author": {
         "@type": "Organization",
         "@id": "https://3ksoft.kr/#operator",
@@ -126,6 +126,14 @@
             "@type": "Answer",
             "text": "포스터에는 ‘초강력 3K 보안 알고리즘’이라는 표현만 있고 알고리즘 명칭·키 길이는 적혀 있지 않습니다. 도입 검토 시 표준 규격과 알고리즘 자료를 요청해 확인해 주세요."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "해킹 방지·해킹 대비 관점에서 DRM·DLP와 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DRM은 문서 열람 자체를 통제하고 DLP는 유출 시도를 탐지·차단하는 데 초점이 있습니다. AutoXML 보안은 문서 안의 민감 태그 값을 암호화해 저장소가 유출돼도 원문 노출을 줄이는 파일 단위 보안 방식입니다. 세 기술은 서로 대체하기보다 함께 쓰는 보완 관계입니다."
+          }
         }
       ]
     },
@@ -148,7 +156,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "AutoXML 보안 기술 개요: 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식",
+          "name": "AutoXML 보안 기술 개요: 해킹 방지·해킹 대비 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식",
           "item": "https://3ksoft.kr/blog/autoxml-tag-value-encryption-security-engine.html"
         }
       ]
@@ -195,7 +203,7 @@
     <div class="wrap">
       <div class="post-col">
         <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>문서 보안</p>
-        <h1 class="post-title">AutoXML 보안 기술 개요: 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식</h1>
+        <h1 class="post-title">AutoXML 보안 기술 개요: 해킹 방지·해킹 대비 태그(Tag Value) 단위 암호화와 보안 엔진 작동 방식</h1>
         <div class="post-meta">
           <time datetime="2026-12-23">2026년 12월 23일</time>
           <span>읽는 시간 약 7분</span>
@@ -223,7 +231,7 @@
         </ul>
       </div>
 
-      <p class="post-lead">문서 보안에서 가장 어려운 질문은 “무엇을 잠글 것인가”입니다. 전부 잠그면 검색과 업무가 막히고, 아무것도 잠그지 않으면 유출에 무방비가 됩니다. 3K소프트의 <b>AutoXML 보안 기술</b>은 문서 안의 <b>태그 값(Tag Value)</b>만 골라 암호화하는 방식으로 이 문제를 다룹니다. 공식 보안 포스터를 기준으로 작동 방식을 정리합니다.</p>
+      <p class="post-lead">문서 보안에서 가장 어려운 질문은 “무엇을 잠글 것인가”입니다. 전부 잠그면 검색과 업무가 막히고, 아무것도 잠그지 않으면 유출에 무방비가 됩니다. 3K소프트의 <b>AutoXML 보안 기술</b>은 문서 안의 <b>태그 값(Tag Value)</b>만 골라 암호화하는 방식으로 이 문제를 다룹니다. 공식 보안 포스터를 기준으로 작동 방식을 정리합니다. 해킹이 발생해도 데이터 노출 피해를 줄이는 파일 단위 보안이자 해킹 대비 다층 방어의 한 축으로 어떻게 쓰이는지도 함께 짚습니다.</p>
 
       <nav class="toc" aria-label="글 목차">
         <h2>이 글에서 다루는 것</h2>
@@ -341,6 +349,10 @@
         <details>
           <summary>어떤 암호 알고리즘을 쓰나요?</summary>
           <div class="answer">포스터에는 ‘초강력 3K 보안 알고리즘’이라는 표현만 있고 알고리즘 명칭·키 길이는 적혀 있지 않습니다. 도입 검토 시 표준 규격과 알고리즘 자료를 요청해 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>해킹 방지·해킹 대비 관점에서 DRM·DLP와 무엇이 다른가요?</summary>
+          <div class="answer">DRM은 문서 열람 자체를 통제하고 DLP는 유출 시도를 탐지·차단하는 데 초점이 있습니다. AutoXML 보안은 문서 안의 민감 태그 값을 암호화해 저장소가 유출돼도 원문 노출을 줄이는 파일 단위 보안 방식입니다. 세 기술은 서로 대체하기보다 함께 쓰는 보완 관계입니다.</div>
         </details>
       </section>
 
