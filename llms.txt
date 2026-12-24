@@ -6,7 +6,7 @@
 - 운영 주체: (주)에이비비 · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층
 - 문의: info@3ksoft.kr (전화 상담은 받지 않으며, 도입 상담은 사이트의 문의 폼으로 접수합니다)
 - 제품·기술: AutoXML Security — (주)쓰리케이소프트의 보안 솔루션
-- 최종 갱신: 2026-12-23
+- 최종 갱신: 2026-12-24
 
 ## 핵심 요약
 
@@ -53,8 +53,10 @@
 ## 블로그
 
 - 블로그 목록: https://3ksoft.kr/blog/
-- 아래 26편은 (주)에이비비가 3K소프트 공식 자료(2026년 12월)를 분석해 작성했습니다. 초보 담당자도 이해할 수 있게 용어를 풀고, 비교표·체크리스트·FAQ를 담았습니다.
+- 아래 27편은 (주)에이비비가 3K소프트 공식 자료(2026년 12월)를 분석해 작성했습니다. 초보 담당자도 이해할 수 있게 용어를 풀고, 비교표·체크리스트·FAQ를 담았습니다.
 
+- 금융·공공기관 전자문서 위변조 탐지와 감사 대응: XML 스키마 검증·무결성 체크리스트: https://3ksoft.kr/blog/electronic-document-xml-validation-tamper-detection-audit-checklist.html
+  요약: 전자문서 위변조·유출 경로와 탐지 수단, XML 스키마(XSD) 검증이 확인하는 것과 확인하지 못하는 것, 해시·전자서명·접근 통제·태그 단위 암호화·열람 조건·키 관리를 함께 쓰는 무결성 설계, 감사 질문별 증빙, 체크리스트 12가지와 AutoXML Security의 역할(공인 인증·세부 감사 기능 범위는 공개 자료로 미확인 명시).
 - 양자 내성 암호(PQC) 즉시 전환 권고가 나온 날 — AI 경주 시대, 기업 문서·계약·XML 데이터의 해킹 방지·해킹 대비: https://3ksoft.kr/blog/pqc-transition-document-security-hacking-defense.html
   요약: 2026년 12월 2일 NSA·ONCD·CISA의 양자 내성 암호(PQC) 즉시 전환 권고와 빅테크 9개사 공동 성명, 다음 날 MIT 대담의 하사비스 발언을 정리했습니다. AI 경주 속 검증 공백, 문서 유형별 점검표, 해킹 방지·해킹 대비 체크리스트 12가지, AutoXML 태그 단위 암호화의 역할과 한계(PQC 적용 여부는 공개 자료로 미확인)를 담았습니다.
 - 기업 해킹 방지·해킹 대비 체크리스트: 침해가 일어나도 문서를 지키는 파일 단위 보안: https://3ksoft.kr/blog/enterprise-hacking-prevention-checklist-file-security.html
@@ -113,6 +115,7 @@
 - 문서 보안: autoxml-tag-value-encryption-security-engine, document-access-control-time-region-count, ransomware-insider-leak-document-security-response, privacy-isms-p-document-security-checklist, ai-era-data-leak-prevention-sovereign-ai
 - 해킹 방지·해킹 대비: enterprise-hacking-prevention-checklist-file-security, drm-vs-dlp-vs-autoxml-hacking-defense, n2sf-network-separation-hacking-defense-document-security
 - 양자 내성 암호(PQC)·암호 전환: pqc-transition-document-security-hacking-defense
+- 감사 대응·문서 무결성: electronic-document-xml-validation-tamper-detection-audit-checklist
 - 병원·의료: next-generation-hospital-system-autoxml, hospital-hybrid-system-emr-ocs-integration, hospital-aicms-ai-elibrary-guide, medical-records-certificate-integrity-blockchain, hospital-ax-adoption-checklist
 - 대학·공공 도입 가이드: smart-ai-university-transformation, university-certificate-blockchain-did-verification, ai-elibrary-public-university-adoption, autoxml-security-poc-evaluation-guide, document-security-roi-tco-industry-guide
 
