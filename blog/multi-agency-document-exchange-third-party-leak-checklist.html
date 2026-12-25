@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>병원·대학·지자체 협력사 문서 교환의 제3자 유출 경로: 파일 단위·필드 단위 통제 체크리스트 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="병원·대학·지자체 등 다기관이 외부 협력사·수탁사와 전자문서(XML·PDF·첨부)를 주고받을 때 생기는 제3자 유출 경로와 파일 단위·필드(태그) 단위 통제, AutoXML의 역할, 공개 자료로 확인되지 않은 항목을 정리했습니다. 협력사 문서 교환 체크리스트와 FAQ를 담았습니다.">
+<meta name="keywords" content="제3자 유출, 협력사 문서 교환, 수탁사 보안, 전자문서 유출, XML 보안, PDF 유출, 첨부파일 보안, 필드 단위 암호화, 태그 단위 암호화, 파일 단위 보안, AutoXML Security, 접근 통제, ACL, 위탁 관리, 개인정보 유출, 문서 보안 체크리스트">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/multi-agency-document-exchange-third-party-leak-checklist.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="병원·대학·지자체 협력사 문서 교환의 제3자 유출 경로: 파일 단위·필드 단위 통제 체크리스트">
+<meta property="og:description" content="다기관이 외부 협력사·수탁사와 전자문서(XML·PDF·첨부)를 주고받을 때 생기는 제3자 유출 경로와 파일 단위·필드 단위 통제, AutoXML의 역할과 확인이 필요한 항목을 정리했습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/multi-agency-document-exchange-third-party-leak-checklist.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/blog/office-document-review.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-25T11:15:00+09:00">
+<meta property="article:modified_time" content="2026-12-25T11:15:00+09:00">
+<meta property="article:section" content="문서 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="병원·대학·지자체 협력사 문서 교환의 제3자 유출 경로: 파일 단위·필드 단위 통제 체크리스트">
+<meta name="twitter:description" content="다기관·협력사 문서 교환의 제3자 유출 경로와 파일 단위·필드 단위 통제 체크리스트를 정리했습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/blog/office-document-review.webp">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/multi-agency-document-exchange-third-party-leak-checklist.html#article",
+      "headline": "병원·대학·지자체 협력사 문서 교환의 제3자 유출 경로: 파일 단위·필드 단위 통제 체크리스트",
+      "description": "병원·대학·지자체 등 다기관이 외부 협력사·수탁사와 전자문서(XML·PDF·첨부)를 주고받을 때 생기는 제3자 유출 경로와 파일 단위·필드(태그) 단위 통제, AutoXML의 역할, 공개 자료로 확인되지 않은 항목을 정리했습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/blog/office-document-review.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-25T11:15:00+09:00",
+      "dateModified": "2026-12-25T11:15:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "문서 보안",
+      "keywords": "제3자 유출, 협력사 문서 교환, 수탁사 보안, 전자문서 유출, XML 보안, PDF 유출, 첨부파일 보안, 필드 단위 암호화, 태그 단위 암호화, 파일 단위 보안, AutoXML Security, 접근 통제, ACL, 위탁 관리, 개인정보 유출, 문서 보안 체크리스트",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/multi-agency-document-exchange-third-party-leak-checklist.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        { "@type": "Thing", "name": "협력사·수탁사 문서 교환 제3자 유출" },
+        { "@type": "Thing", "name": "파일 단위·필드 단위 통제" },
+        { "@type": "Thing", "name": "AutoXML 태그 단위 암호화" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/multi-agency-document-exchange-third-party-leak-checklist.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "협력사에 문서를 보낼 때 가장 먼저 막아야 할 경로는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "무분별한 메일 첨부와 공개 공유 링크, 권한이 회수되지 않은 협력사 계정이 대표적입니다. 수신자와 범위를 확인하고, 링크에는 만료 기간과 열람 조건을 두며, 협력사 담당자 변경·계약 종료 시 권한을 회수하는 절차를 먼저 정하는 것이 좋습니다. 그다음 문서 안의 민감 필드를 어떤 단위로 잠글지 정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PDF 한 파일만 암호화하면 안 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "파일 단위 암호화·DRM은 문서 전체를 보호하는 데 유용하지만, 파일이 정상 권한으로 열린 뒤의 화면 캡처·재저장과 검색·연동의 불편이 남습니다. 문서 전체가 아니라 일부 항목만 외부에 보여야 하는 경우에는 필드(태그) 단위 통제가 더 적합할 수 있습니다. 두 방식은 대체재가 아니라 함께 쓰는 통제입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "XML 필드(태그) 단위로 암호화하면 검색이 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AutoXML Security는 문서 전체가 아니라 민감한 태그 값만 골라 암호화하므로, 나머지 태그는 원문으로 남아 검색·통계·시스템 연동에 쓸 수 있습니다. 다만 암호화된 민감 태그 값 자체를 검색하는 것은 제한됩니다. 어느 태그를 잠그고 어느 태그를 열어 둘지는 업무 목적과 개인정보 최소화 원칙에 맞춰 정해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AutoXML의 공인 인증이나 양자 내성 암호(PQC) 지원 여부는 확인되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 자료로는 AutoXML Security의 공인 인증(CC·ISMS 등) 보유 여부와 양자 내성 암호(PQC) 적용 여부가 확인되지 않았습니다. 도입 검토 시 상담에서 최신 기술 자료와 인증 현황, 암호 알고리즘·키 교체 구조를 요청해 확인해 주세요. 이 글은 AutoXML이 해당 인증이나 PQC를 지원한다고 주장하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "협력사·수탁사와 주고받는 문서에 AutoXML은 어떻게 적용하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AutoXML은 기존 ERP·EMR·그룹웨어를 바꾸지 않고, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에 Add-on 방식으로 덧댑니다. 암·복호화는 사용자 브라우저에서 처리되고, ACL·PKI·열람 조건(지역·시간·열람 횟수)·등급별 키 관리(KMS)를 함께 설계합니다. 적용 범위와 연동 방식은 상담에서 확인해야 합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/multi-agency-document-exchange-third-party-leak-checklist.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "3K소프트 AutoXML Security", "item": "https://3ksoft.kr/" },
+        { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://3ksoft.kr/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "병원·대학·지자체 협력사 문서 교환의 제3자 유출 경로: 파일 단위·필드 단위 통제 체크리스트" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>문서 보안</p>
+        <h1 class="post-title">병원·대학·지자체 협력사 문서 교환의 제3자 유출 경로: 파일 단위·필드 단위 통제 체크리스트</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-25">2026년 12월 25일</time>
+          <span>읽는 시간 약 11분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/blog/office-document-review.webp" alt="자연광이 드는 회의실에서 여러 담당자가 종이 문서와 폴더를 함께 검토하는 모습" width="1200" height="675" fetchpriority="high">
+        <figcaption>기관 밖으로 오가는 문서는 메일·공유 링크·수탁사 저장소 등 여러 경로를 거치며, 각 경로마다 다른 통제가 필요합니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>병원·대학·지자체가 협력사·수탁사와 문서를 주고받을 때 유출은 <b>생성·변환, 전송, 외부 저장소, 협력사 내부, 반출·출력, 백업·회수</b> 단계마다 다른 형태로 생깁니다.</li>
+          <li><b>XML·PDF·첨부파일</b>은 구조가 달라 유출 경로와 남는 위험이 다릅니다. 정형 XML은 <b>필드(태그) 단위</b>, PDF·첨부는 <b>파일 단위</b> 통제와 함께 봐야 합니다.</li>
+          <li>파일 단위 통제와 필드 단위 통제는 대체재가 아닙니다. <b>최소 권한, 열람 기간·횟수, 회수·파기 확인, 감사 기록</b>을 함께 겹쳐야 합니다.</li>
+          <li>AutoXML Security의 공인 인증 보유 여부와 양자 내성 암호(PQC) 적용 여부, 가격·기간은 <b>공개 자료로 확인되지 않았습니다.</b> 도입 검토 시 상담에서 최신 기술 자료를 요청해 확인해 주세요.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">기관 안에서 아무리 접근 권한을 잘 나눠 두어도, 문서가 협력사·수탁사로 넘어가는 순간 통제는 끊기기 쉽습니다. 메일 첨부 한 통, 공유 드라이브 링크 하나, 수탁사 담당자에게 전달된 명단 파일 하나가 곧 제3자 유출 경로가 됩니다. 이 글은 병원·대학·지자체 등 다기관이 외부 협력사·수탁사와 XML·PDF·첨부파일을 주고받을 때 생기는 제3자 유출 경로와 파일 단위·필드 단위 통제, AutoXML이 이 구조에서 맡는 역할과 공개 자료로 확인되지 않은 항목을 정리한 안내입니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#routes">다기관·협력사 문서 교환에서 유출은 어디서 생기나요?</a></li>
+          <li><a href="#formats">XML·PDF·첨부파일은 유출 경로가 어떻게 다른가요?</a></li>
+          <li><a href="#file-vs-field">파일 단위 통제와 필드(태그) 단위 통제는 어떻게 다른가요?</a></li>
+          <li><a href="#partner">외부 협력사·수탁사에 넘길 때 어떤 통제를 겹쳐야 하나요?</a></li>
+          <li><a href="#autoxml">AutoXML은 이 구조에서 무엇을 맡고, 무엇은 확인이 필요한가요?</a></li>
+          <li><a href="#checklist">협력사 문서 교환 전 최종 체크리스트는 무엇인가요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="routes">다기관·협력사 문서 교환에서 유출은 어디서 생기나요?</h2>
+        <p>제3자 유출은 “해커가 뚫었다”는 한 가지 시나리오만이 아닙니다. 실무에서 더 자주 보는 것은 <b>업무 절차 안에서 정상 권한으로 문서가 흘러나가는 경우</b>입니다. 문서가 만들어지고, 전달되고, 외부에 저장되고, 다시 회수·파기되는 전 단계를 나눠 보면 막아야 할 지점이 보입니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>문서 교환 단계별 제3자 유출 경로와 통제 예시</caption>
+            <thead>
+              <tr>
+                <th scope="col">단계</th>
+                <th scope="col">대표 유출 경로</th>
+                <th scope="col">통제 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">생성·변환</th>
+                <td>원본 PDF·오피스·RDB 값이 서버·임시 폴더·변환 로그에 평문으로 남음</td>
+                <td>변환 단계에서 민감 태그 암호화, 임시 파일·로그 보존 기간·삭제 정책</td>
+              </tr>
+              <tr>
+                <th scope="row">전송(메일·메신저)</th>
+                <td>수신자 오발송, 회신 시 전체 인원 노출, 외부 공개 링크</td>
+                <td>수신자·범위 확인, 링크 만료·비밀번호, 첨부 암호화, 외부 발송 승인</td>
+              </tr>
+              <tr>
+                <th scope="row">외부 저장소</th>
+                <td>협력사 개인 클라우드·드라이브에 평문 저장</td>
+                <td>저장 위치·기간 계약 명시, 열람 조건, 반출 기록</td>
+              </tr>
+              <tr>
+                <th scope="row">협력사 내부</th>
+                <td>수탁사 직원·하도급사·퇴사자 계정 권한 잔존, 재위탁</td>
+                <td>최소 권한, 열람 기간·횟수 제한, 권한 회수·재위탁 제한, 보안 서약</td>
+              </tr>
+              <tr>
+                <th scope="row">반출·출력</th>
+                <td>화면 캡처·사진 촬영·인쇄물 유출</td>
+                <td>출처 표시·워터마크, 열람 기록, 인쇄·반출 승인, 단말·화면 정책</td>
+              </tr>
+              <tr>
+                <th scope="row">보관·백업</th>
+                <td>백업·DB 덤프·감사 로그에 원문이 남아 통째로 유출</td>
+                <td>백업 암호화, 키 보관 분리, 보존 기간 설정, 로그 마스킹</td>
+              </tr>
+              <tr>
+                <th scope="row">회수·파기</th>
+                <td>계약 종료 후에도 협력사 보관 사본이 남음</td>
+                <td>회수·파기 확인서, 보유 목록 대조, 권한 회수 후 재확인</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 표는 일반적인 문서 교환 절차를 기준으로 정리한 점검 항목이며, 기관별 업무 절차와 법령·규정에 따라 달라집니다.</p>
+
+        <h2 id="formats">XML·PDF·첨부파일은 유출 경로가 어떻게 다른가요?</h2>
+        <p>문서 형식마다 구조가 다르기 때문에, 같은 통제를 모든 문서에 똑같이 적용하면 비용은 늘고 효과는 줄어듭니다. 정형 XML은 <b>필드(태그) 값을 골라 보호</b>할 수 있는 반면, PDF·오피스·이미지 첨부는 <b>파일 전체가 하나의 덩어리</b>로 이동합니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>문서 형식별 특징과 남는 위험, 통제 예시</caption>
+            <thead>
+              <tr>
+                <th scope="col">형식</th>
+                <th scope="col">구조</th>
+                <th scope="col">남는 위험</th>
+                <th scope="col">통제 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">XML (정형 데이터)</th>
+                <td>태그와 값으로 나뉜 구조. 시스템 간 연계·검색에 유리</td>
+                <td>전체를 통째로 암호화하면 검색·통계·연동이 막히고, 아무것도 하지 않으면 저장소·로그에 민감 값이 평문으로 남음</td>
+                <td>민감 태그 값만 암호화, ACL·열람 조건, 로그 마스킹, 전송 구간 암호화</td>
+              </tr>
+              <tr>
+                <th scope="row">PDF</th>
+                <td>페이지 단위 완성 문서. 서명·워터마크·DRM 적용 가능</td>
+                <td>파일 전체가 이동·재저장될 수 있고, 정상 권한으로 연 뒤 화면 캡처·재촬영은 남음</td>
+                <td>파일 단위 암호화·DRM, 다운로드·인쇄 제한, 출처 표시, 반출 승인</td>
+              </tr>
+              <tr>
+                <th scope="row">오피스·첨부파일 (HWP 포함)</th>
+                <td>편집 가능한 문서·이미지·압축 파일</td>
+                <td>메일·메신저로 쉽게 재전달, 사진 촬영, 개인 기기 저장</td>
+                <td>DLP·첨부 암호화, 외부 반출 승인, 수신 범위 확인, 모바일·USB 정책</td>
+              </tr>
+              <tr>
+                <th scope="row">웹 폼 입력 데이터</th>
+                <td>브라우저에서 입력해 저장되는 구조화 값</td>
+                <td>입력 값이 평문 DB·로그에 남음</td>
+                <td>입력 단계부터 태그 단위 암호화, 열람 조건, 접속 기록</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">형식별 통제는 문서의 용도와 상대방에 따라 달라집니다. 법령·기관 규정상 보존·제출 요건이 있는 문서는 별도 확인이 필요합니다.</p>
+
+        <h2 id="file-vs-field">파일 단위 통제와 필드(태그) 단위 통제는 어떻게 다른가요?</h2>
+        <p><b>파일 단위 통제</b>는 문서 파일 전체를 잠그거나 열람 자체를 제한하는 방식입니다(DRM, 전체 파일 암호화, 다운로드 차단 등). <b>필드(태그) 단위 통제</b>는 문서 안에서 민감한 항목의 값만 골라 암호화하고 나머지는 원문으로 두는 방식입니다. 어느 쪽이 더 좋다고 말하기보다, 문서를 <b>어떻게 쓰고 누구에게 보여 줄지</b>에 따라 고릅니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>파일 단위 통제와 필드(태그) 단위 통제 비교</caption>
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">파일 단위 통제 (DRM·전체 암호화·DLP)</th>
+                <th scope="col">필드(태그) 단위 통제 (AutoXML)</th>
+                <th scope="col">함께 쓰는 통제</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">보호 대상</th>
+                <td>문서 파일 전체</td>
+                <td>민감한 태그 값만</td>
+                <td>계정·세션·단말</td>
+              </tr>
+              <tr>
+                <th scope="row">유출 시 피해</th>
+                <td>파일이 열리면 문서 전체가 노출될 수 있음</td>
+                <td>저장소가 유출돼도 민감 태그 값은 암호문으로 남음</td>
+                <td>MFA·EDR·출력물 관리</td>
+              </tr>
+              <tr>
+                <th scope="row">검색·통계·연동</th>
+                <td>전체 암호화 시 검색·연동이 제한될 수 있음</td>
+                <td>암호화하지 않은 태그는 검색·통계·시스템 연동에 사용 가능</td>
+                <td>업무 시스템 연계 설계</td>
+              </tr>
+              <tr>
+                <th scope="row">열람 조건</th>
+                <td>파일 열람 권한 중심</td>
+                <td>ACL, PKI, 인증 서버 옵션, 지역·시간·열람 횟수, 등급별 키 관리(KMS)</td>
+                <td>권한 신청·승인·회수 절차</td>
+              </tr>
+              <tr>
+                <th scope="row">남는 한계</th>
+                <td>정상 권한 열람 후 캡처·재저장</td>
+                <td>세션 탈취·화면 캡처·단말 악성코드</td>
+                <td>세션 보호·화면 워터마크·단말 통제</td>
+              </tr>
+              <tr>
+                <th scope="row">적합한 문서</th>
+                <td>통째로만 전달하는 완성 문서·계약서·도면</td>
+                <td>일부 항목만 민감한 업무 양식·연계 XML·증명서·명단</td>
+                <td>두 방식을 문서 유형별로 조합</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">AutoXML Security의 공개 안내에 따른 특징을 일반적인 파일 단위 통제와 비교한 정리입니다. 기관의 기존 DRM·DLP·EDR 구성에 따라 조합 방식이 달라집니다.</p>
+
+        <div class="callout"><b>AutoXML Security 공개 안내 기준.</b> AutoXML Security는 W3C XML 표준 위에서 <b>데이터(Data)와 화면(View)을 분리</b>하고, 문서 전체가 아니라 <b>민감한 태그 값(Tag Value)만 골라 암호화</b>합니다. 5단계 보안은 ① PKI 인증 기반 보안 ② 애플리케이션 기반 암호 보안 ③ 인증 서버에 따른 사용자 인증 옵션 ④ ACL 사용자 분류 제한 ⑤ AutoXML 문서 기반 보안으로 구성됩니다. 암·복호화는 사용자 브라우저에서 처리하고, 열람 조건(지역·시간·열람 횟수)과 등급별 키 관리(KMS), 기존 시스템에 덧대는 Add-on 연동을 함께 제시합니다.</div>
+
+        <p>한계도 분명히 해야 합니다. 계정이 탈취돼 정상 권한으로 로그인한 뒤 브라우저에서 복호화해 보는 행동, 단말 악성코드, 화면 캡처는 문서 안의 태그 암호화만으로 막기 어렵습니다. MFA, 세션 보호, EDR, 인쇄·반출 정책을 함께 설계해야 합니다. DRM·DLP·AutoXML의 역할 차이는 <a href="drm-vs-dlp-vs-autoxml-hacking-defense.html">기존 DRM vs DLP vs AutoXML 비교 글</a>에서 더 자세히 다뤘습니다.</p>
+
+        <h2 id="partner">외부 협력사·수탁사에 넘길 때 어떤 통제를 겹쳐야 하나요?</h2>
+        <p>협력사·수탁사 문서 교환은 기술 통제만으로 끝나지 않습니다. <b>계약·관리 절차</b>와 <b>문서 통제</b>를 함께 겹쳐야 합니다. 개인정보를 위탁하는 경우 관련 법령과 기관 규정에 따른 위탁 관리·감독 의무가 있으므로, 계약서와 내부 관리 절차를 함께 확인해야 합니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>기관 유형별 협력사 교환 문서와 통제 포인트</caption>
+            <thead>
+              <tr>
+                <th scope="col">기관</th>
+                <th scope="col">자주 오가는 문서 예시</th>
+                <th scope="col">유출 위험 포인트</th>
+                <th scope="col">통제 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">병원·의료기관</th>
+                <td>진료의뢰·검사 결과·보험 청구·급여·인사 위탁 문서</td>
+                <td>환자 식별 정보가 첨부·메일로 이동, 수탁사 내부 저장</td>
+                <td>태그 단위 암호화, 열람 조건, 수탁사 계약·교육, 반출 기록</td>
+              </tr>
+              <tr>
+                <th scope="row">대학</th>
+                <td>학적·성적·시험·장학·인쇄·IT 유지보수 문서</td>
+                <td>명단 파일·학번·연락처가 평문으로 공유, 용역사 계정 잔존</td>
+                <td>파일·필드 단위 통제 조합, 권한 기간·회수, 시험지 반출 승인</td>
+              </tr>
+              <tr>
+                <th scope="row">지자체·공공기관</th>
+                <td>민원·복지·시설·SI·용역 문서</td>
+                <td>주민 정보가 용역사·협력업체로 전달, 공개 링크 사용</td>
+                <td>위탁 관리 절차, 열람 조건, 감사 로그, 회수·파기 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">계약·구매 담당 부서</th>
+                <td>견적·단가표·계약서·납품 명세</td>
+                <td>단가·계약 조건이 외부로 유출</td>
+                <td>민감 필드 암호화, 계약 범위 제한, 반출 승인, 출처 표시</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">기관 유형별 문서 예시는 일반적인 예이며, 실제 적용 범위는 기관의 업무와 계약 구조에 따라 정해야 합니다.</p>
+
+        <p>협력사 통제에서 자주 빠지는 항목은 <b>기간과 회수</b>입니다. 권한을 줄 때는 “언제까지, 몇 번까지 열람하는지”를 정하고, 담당자 변경·계약 종료 시 권한을 회수하며, 회수 결과를 확인합니다. 계약서에는 저장 위치·보관 기간·재위탁 제한·파기 확인·감사 협조 조항을 넣습니다. 이 내용은 <a href="privacy-isms-p-document-security-checklist.html">개인정보보호·ISMS-P 관점의 문서 보안 체크포인트</a>와 <a href="ransomware-insider-leak-document-security-response.html">랜섬웨어·내부 유출 대응 글</a>에서도 이어서 다뤘습니다.</p>
+
+        <h2 id="autoxml">AutoXML은 이 구조에서 무엇을 맡고, 무엇은 확인이 필요한가요?</h2>
+        <p>AutoXML은 기존 ERP·EMR·그룹웨어를 바꾸지 않고, <b>PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에 Add-on 방식으로 덧대는</b> 구조입니다. 협력사에 보내는 문서라면 내부에서 만들어지는 시점부터 민감 태그 값을 암호문으로 저장하고, 권한과 열람 조건을 붙여 전달하는 방식입니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>계층별 통제와 AutoXML의 역할</caption>
+            <thead>
+              <tr>
+                <th scope="col">계층</th>
+                <th scope="col">기관·협력사 공통 통제</th>
+                <th scope="col">AutoXML이 돕는 부분</th>
+                <th scope="col">한계</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">생성·변환</th>
+                <td>원본 보관 정책, 임시 파일·로그 삭제</td>
+                <td>PDF·오피스·RDB를 AutoXML 보안문서로 변환, 웹 폼 생성 시 태그 단위 암호화</td>
+                <td>변환 전 원본이 남는 저장소는 별도 통제 필요</td>
+              </tr>
+              <tr>
+                <th scope="row">전송</th>
+                <td>전송 구간 암호화, 수신자 확인</td>
+                <td>문서 자체가 암호문 상태로 이동</td>
+                <td>전송 구간(TLS)은 별도</td>
+              </tr>
+              <tr>
+                <th scope="row">열람·인증</th>
+                <td>MFA, 계정 관리, 권한 승인·회수</td>
+                <td>PKI·ACL·인증 서버 옵션, 지역·시간·열람 횟수, 등급별 키 관리(KMS)</td>
+                <td>세션 탈취·계정 공유는 별도 통제</td>
+              </tr>
+              <tr>
+                <th scope="row">저장·백업</th>
+                <td>DB·백업 암호화, 키 분리</td>
+                <td>저장소에 민감 태그 값이 암호문으로 남음</td>
+                <td>암호화되지 않은 다른 태그·메타데이터는 노출 가능</td>
+              </tr>
+              <tr>
+                <th scope="row">반출·출력</th>
+                <td>인쇄·반출 승인, 워터마크, 단말 통제</td>
+                <td>권한 밖 사용자에게 열람 제한</td>
+                <td>화면 캡처·사진 촬영은 별도 통제</td>
+              </tr>
+              <tr>
+                <th scope="row">감사·기록</th>
+                <td>접속·반출 로그, 정기 점검</td>
+                <td>열람 조건·권한 설정을 문서에 적용</td>
+                <td>감사 로그 적용 범위·보존 기간은 공개 자료로 확인되지 않음</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">AutoXML Security 공개 안내(5단계 보안·ACL·PKI·열람 조건·KMS·키 전송·Meta Blockchain·Add-on 연동)와 AutoXML 보안 기술 포스터를 기준으로 정리했습니다.</p>
+
+        <div class="callout callout--info"><b>공개 자료로 확인되지 않은 항목.</b> AutoXML Security의 공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았습니다. 도입 검토 시 상담에서 최신 기술 자료와 인증 현황, 암호 알고리즘·키 교체 구조를 요청해 확인해 주세요. 이 글은 해당 항목을 지원한다고 주장하지 않습니다.</div>
+
+        <p>함께 읽으면 좋은 글: <a href="electronic-document-xml-validation-tamper-detection-audit-checklist.html">금융·공공기관 전자문서 위변조 탐지와 감사 대응</a> · <a href="autoxml-tag-value-encryption-security-engine.html">AutoXML 보안 기술 개요: 태그 단위 암호화와 보안 엔진</a> · <a href="autoxml-legacy-addon-security-guide.html">레거시 Add-on 연동과 DB 유출 방어 가이드</a></p>
+
+        <h2 id="checklist">협력사 문서 교환 전 최종 체크리스트는 무엇인가요?</h2>
+        <p>협력사·수탁사와 문서를 주고받기 전에 아래 열두 가지를 확인해 보면 빠진 항목을 줄일 수 있습니다.</p>
+
+        <div class="checklist">
+          <h3>협력사·수탁사 문서 교환 보안 체크리스트</h3>
+          <ul>
+            <li>협력사에 보내는 문서 목록과 각 문서의 민감 항목(태그)을 정리했는가</li>
+            <li>수신자·범위를 확인하고 외부 공개 링크 대신 만료·열람 조건이 있는 경로를 쓰는가</li>
+            <li>민감한 태그 값만 골라 암호화하고 나머지 태그는 업무에 맞게 열어 두었는가</li>
+            <li>ACL·PKI·인증 서버 옵션으로 사용자 분류와 열람 범위를 제한했는가</li>
+            <li>열람 기간·시간·횟수와 등급별 키 관리(KMS)를 설정했는가</li>
+            <li>PDF·오피스·RDB 원본과 변환 임시 파일·로그의 보관·삭제 정책이 있는가</li>
+            <li>협력사 담당자 변경·계약 종료 시 권한 회수 절차와 확인 방법이 있는가</li>
+            <li>계약서에 저장 위치·보관 기간·재위탁 제한·파기 확인·감사 협조 조항이 있는가</li>
+            <li>화면 캡처·인쇄·반출에 대한 승인 절차와 출처 표시(워터마크 등)가 있는가</li>
+            <li>백업·DB 덤프에 같은 암호화와 키 분리가 적용되는가</li>
+            <li>MFA·세션 보호·EDR 등 계정·단말 계층 통제를 함께 적용했는가</li>
+            <li>유출 의심 시 차단·회수·신고 절차와 담당자가 정해져 있는가</li>
+          </ul>
+        </div>
+
+        <div class="post-cta">
+          <h2>협력사와 주고받는 문서의 보호 범위를 정리해 드립니다</h2>
+          <p>병원·대학·지자체에서 협력사·수탁사와 주고받는 문서 유형과 우려되는 유출 경로를 알려 주시면 태그 단위 암호화 적용 범위, 열람 조건, 함께 갖춰야 할 통제와 확인 항목을 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>협력사에 문서를 보낼 때 가장 먼저 막아야 할 경로는 무엇인가요?</summary>
+          <div class="answer">무분별한 메일 첨부와 공개 공유 링크, 권한이 회수되지 않은 협력사 계정이 대표적입니다. 수신자와 범위를 확인하고, 링크에는 만료 기간과 열람 조건을 두며, 협력사 담당자 변경·계약 종료 시 권한을 회수하는 절차를 먼저 정하는 것이 좋습니다. 그다음 문서 안의 민감 필드를 어떤 단위로 잠글지 정합니다.</div>
+        </details>
+        <details>
+          <summary>PDF 한 파일만 암호화하면 안 되나요?</summary>
+          <div class="answer">파일 단위 암호화·DRM은 문서 전체를 보호하는 데 유용하지만, 파일이 정상 권한으로 열린 뒤의 화면 캡처·재저장과 검색·연동의 불편이 남습니다. 문서 전체가 아니라 일부 항목만 외부에 보여야 하는 경우에는 필드(태그) 단위 통제가 더 적합할 수 있습니다. 두 방식은 대체재가 아니라 함께 쓰는 통제입니다.</div>
+        </details>
+        <details>
+          <summary>XML 필드(태그) 단위로 암호화하면 검색이 되나요?</summary>
+          <div class="answer">AutoXML Security는 문서 전체가 아니라 민감한 태그 값만 골라 암호화하므로, 나머지 태그는 원문으로 남아 검색·통계·시스템 연동에 쓸 수 있습니다. 다만 암호화된 민감 태그 값 자체를 검색하는 것은 제한됩니다. 어느 태그를 잠그고 어느 태그를 열어 둘지는 업무 목적과 개인정보 최소화 원칙에 맞춰 정해야 합니다.</div>
+        </details>
+        <details>
+          <summary>AutoXML의 공인 인증이나 양자 내성 암호(PQC) 지원 여부는 확인되나요?</summary>
+          <div class="answer">공개 자료로는 AutoXML Security의 공인 인증(CC·ISMS 등) 보유 여부와 양자 내성 암호(PQC) 적용 여부가 확인되지 않았습니다. 도입 검토 시 상담에서 최신 기술 자료와 인증 현황, 암호 알고리즘·키 교체 구조를 요청해 확인해 주세요. 이 글은 AutoXML이 해당 인증이나 PQC를 지원한다고 주장하지 않습니다.</div>
+        </details>
+        <details>
+          <summary>협력사·수탁사와 주고받는 문서에 AutoXML은 어떻게 적용하나요?</summary>
+          <div class="answer">AutoXML은 기존 ERP·EMR·그룹웨어를 바꾸지 않고, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에 Add-on 방식으로 덧댑니다. 암·복호화는 사용자 브라우저에서 처리되고, ACL·PKI·열람 조건(지역·시간·열람 횟수)·등급별 키 관리(KMS)를 함께 설계합니다. 적용 범위와 연동 방식은 상담에서 확인해야 합니다.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: AutoXML 보안 기술 포스터(개인정보 보안), AutoXML Security 공개 안내의 5단계 보안·ACL·PKI·열람 조건·KMS·키 전송·Meta Blockchain·Add-on 연동.</li>
+          <li>AutoXML Security의 공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았으므로 상담에서 최신 기술 자료를 요청해 주세요.</li>
+          <li>제3자 유출 경로와 파일·필드 단위 통제, 협력사 관리 항목은 일반적인 문서 보안 실무를 기준으로 정리한 안내이며, 법률 자문이 아닙니다. 개인정보 위탁·보존·파기 등 법령상 의무는 관련 법령과 기관 규정, 전문가 확인을 거쳐 적용해 주세요.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 25일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>
