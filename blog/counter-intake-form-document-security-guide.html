@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>민원 창구·웹 폼 접수 신청서·상담 기록 보안: 접수 시점 태그 단위 암호화와 열람 통제 체크리스트 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="지자체 민원 창구, 금융 상담 창구, 대학 행정실과 홈페이지 웹 폼으로 접수되는 신청서·상담 기록이 어디에서 새는지, 접수 시점의 태그 단위 암호화와 열람 통제를 어떻게 설계하는지, AutoXML의 역할과 공개 자료로 확인되지 않은 항목을 정리했습니다. 체크리스트와 FAQ를 담았습니다.">
+<meta name="keywords" content="민원 창구 문서 보안, 웹 폼 개인정보 보호, 접수 신청서 보안, 상담 기록 보안, 신청서 개인정보, 태그 단위 암호화, AutoXML Security, 접수 시점 암호화, 열람 통제, ACL, 열람 조건, KMS, 웹 폼 암호화, 문서 보안 체크리스트">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/counter-intake-form-document-security-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="민원 창구·웹 폼 접수 신청서·상담 기록 보안: 접수 시점 태그 단위 암호화와 열람 통제 체크리스트">
+<meta property="og:description" content="창구·웹 폼으로 접수되는 신청서·상담 기록이 어디에서 새는지, 접수 시점의 태그 단위 암호화와 열람 통제 설계, AutoXML의 역할과 확인이 필요한 항목을 정리했습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/counter-intake-form-document-security-guide.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/blog/civil-service-counter-intake.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26T11:15:00+09:00">
+<meta property="article:modified_time" content="2026-12-26T11:15:00+09:00">
+<meta property="article:section" content="문서 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="민원 창구·웹 폼 접수 신청서·상담 기록 보안: 접수 시점 태그 단위 암호화와 열람 통제 체크리스트">
+<meta name="twitter:description" content="창구·웹 폼 접수 신청서·상담 기록의 유출 지점과 접수 시점 태그 단위 암호화·열람 통제 체크리스트를 정리했습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/blog/civil-service-counter-intake.webp">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/counter-intake-form-document-security-guide.html#article",
+      "headline": "민원 창구·웹 폼 접수 신청서·상담 기록 보안: 접수 시점 태그 단위 암호화와 열람 통제 체크리스트",
+      "description": "지자체 민원 창구, 금융 상담 창구, 대학 행정실과 홈페이지 웹 폼으로 접수되는 신청서·상담 기록이 어디에서 새는지, 접수 시점의 태그 단위 암호화와 열람 통제를 어떻게 설계하는지, AutoXML의 역할과 공개 자료로 확인되지 않은 항목을 정리했습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/blog/civil-service-counter-intake.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-26T11:15:00+09:00",
+      "dateModified": "2026-12-26T11:15:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "문서 보안",
+      "keywords": "민원 창구 문서 보안, 웹 폼 개인정보 보호, 접수 신청서 보안, 상담 기록 보안, 신청서 개인정보, 태그 단위 암호화, AutoXML Security, 접수 시점 암호화, 열람 통제, ACL, 열람 조건, KMS, 웹 폼 암호화, 문서 보안 체크리스트",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/counter-intake-form-document-security-guide.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        { "@type": "Thing", "name": "창구·웹 폼 접수 신청서 보안" },
+        { "@type": "Thing", "name": "접수 시점 태그 단위 암호화" },
+        { "@type": "Thing", "name": "열람 권한·열람 조건 통제" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/counter-intake-form-document-security-guide.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "웹 폼에서 입력받은 개인정보는 어느 시점부터 암호화해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가능하면 입력 단계에서부터 민감한 항목만 골라 암호화하는 것이 안전합니다. AutoXML Security는 웹 폼에서 새 문서를 생성하는 지점에 Add-on 방식으로 덧대어 태그 값 단위로 암호문을 만들고, 암·복호화를 사용자의 웹 브라우저에서 처리합니다. 다만 어떤 항목을 잠글지와 기존 DB·그룹웨어 연동 방식은 상담에서 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "창구에서 받은 종이 신청서는 어떻게 보호하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원본 종이의 보관·파기 절차와 함께, 스캔·변환한 PDF가 임시 폴더나 공유 드라이브에 평문으로 남지 않게 해야 합니다. PDF·오피스 문서를 AutoXML 보안문서로 변환해 저장·전송하는 방식을 검토하고, 원본 종이의 보관 기간·파쇄 담당·대장 기록을 함께 정합니다. 법령·기관 규정에 따른 보존 기간은 별도로 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "창구 담당자와 다른 부서가 같은 신청서를 다 봐야 할 때는 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AutoXML Security는 ACL로 사용자를 분류해 열람 범위를 제한하고, PKI·인증 서버 옵션과 열람 조건(지역·시간·열람 횟수), 등급별 키 관리(KMS)를 함께 설계합니다. 담당자·부서·목적별로 볼 수 있는 태그를 나누고, 열람 기간과 횟수를 정해 두면 같은 문서라도 필요한 항목만 보이게 할 수 있습니다. 권한 신청·승인·회수 절차는 기관 규정으로 함께 정해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AutoXML의 공인 인증이나 양자 내성 암호(PQC) 지원 여부는 확인되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 자료로는 AutoXML Security의 공인 인증(CC·ISMS 등) 보유 여부와 양자 내성 암호(PQC) 적용 여부가 확인되지 않았습니다. 도입 검토 시 상담에서 최신 기술 자료와 인증 현황, 암호 알고리즘·키 교체 구조를 요청해 확인해 주세요. 이 글은 AutoXML이 해당 인증이나 PQC를 지원한다고 주장하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기존 창구 시스템·홈페이지를 바꿔야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AutoXML은 기존 ERP·그룹웨어·전자결재를 그대로 두고, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에 Add-on 방식으로 덧대는 구조입니다. 연동 범위와 방법, 일정은 기관의 시스템 구성에 따라 달라지므로 상담에서 확인해야 합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/counter-intake-form-document-security-guide.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "3K소프트 AutoXML Security", "item": "https://3ksoft.kr/" },
+        { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://3ksoft.kr/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "민원 창구·웹 폼 접수 신청서·상담 기록 보안: 접수 시점 태그 단위 암호화와 열람 통제 체크리스트" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>문서 보안</p>
+        <h1 class="post-title">민원 창구·웹 폼 접수 신청서·상담 기록 보안: 접수 시점 태그 단위 암호화와 열람 통제 체크리스트</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-26">2026년 12월 26일</time>
+          <span>읽는 시간 약 11분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/blog/civil-service-counter-intake.webp" alt="유리 파티션 너머 민원 창구에서 담당자가 방문객에게서 종이 신청서를 받아 확인하는 밝은 공공 서비스 센터 풍경" width="1200" height="675" fetchpriority="high">
+        <figcaption>민원·상담 창구에서 오가는 신청서와 상담 기록은 접수되는 순간부터 개인정보가 여러 시스템과 서류철로 복제됩니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>창구·웹 폼으로 접수된 신청서는 <b>종이 원본, 스캔 PDF, 웹 폼 입력값(DB), 담당자 메일·메신저, 부서 공유 폴더</b>로 복제되며, 각 경로마다 다른 유출 위험이 생깁니다.</li>
+          <li>접수 문서의 보호 대상은 이름·연락처·주민등록번호 같은 식별 정보뿐 아니라 <b>상담 내용, 진단·복지 정보, 계좌, 소득·재산, 처분·심사 결과</b>까지 포함합니다.</li>
+          <li><b>접수 시점의 태그 단위 암호화</b>는 문서 전체가 아니라 민감한 태그 값만 골라 암호문으로 저장하고, 나머지 태그는 검색·통계·연동에 그대로 쓰는 방식입니다.</li>
+          <li>AutoXML Security의 공인 인증 보유 여부와 양자 내성 암호(PQC) 적용 여부, 가격·기간·상세 성능은 <b>공개 자료로 확인되지 않았습니다.</b> 도입 검토 시 상담에서 최신 기술 자료를 요청해 확인해 주세요.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">민원 창구와 홈페이지 웹 폼은 기관이 개인정보를 처음 받는 곳입니다. 창구에서 받은 종이 신청서 한 장은 스캔본과 입력값이 되어 여러 폴더와 시스템에 남고, 웹 폼에 입력된 값은 DB와 담당자 메일에 평문으로 복사되기 쉽습니다. 이 글은 지자체 민원실, 금융 상담 창구, 대학 행정실처럼 신청서와 상담 기록을 접수·처리하는 기관이 접수 단계에서 생기는 유출 지점을 살펴보고, 접수 시점의 태그 단위 암호화와 열람 통제를 설계하는 기준, AutoXML이 이 구조에서 맡는 역할과 공개 자료로 확인되지 않은 항목을 정리한 안내입니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#where">창구·웹 폼으로 접수된 신청서는 어디에서 새나요?</a></li>
+          <li><a href="#what">접수 문서에서 무엇을 보호 대상으로 봐야 하나요?</a></li>
+          <li><a href="#compare">종이 신청서·웹 폼·오피스 양식은 통제 방식이 어떻게 다른가요?</a></li>
+          <li><a href="#how">접수 시점의 태그 단위 암호화는 어떻게 작동하나요?</a></li>
+          <li><a href="#access">창구 담당자·부서별 열람 권한은 어떻게 설계하나요?</a></li>
+          <li><a href="#checklist">접수 문서 보안 체크리스트는 무엇인가요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="where">창구·웹 폼으로 접수된 신청서는 어디에서 새나요?</h2>
+        <p>접수 문서의 유출은 외부 해킹 한 가지 시나리오로만 생기지 않습니다. 현장에서는 <b>정상 권한으로 일을 처리하는 과정에서 서류와 파일이 복제되고, 창구 밖으로 옮겨지는 과정</b>에서 더 자주 새어 나갑니다. 접수부터 처리·보관·파기까지 단계별로 보면 막아야 할 지점이 보입니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>접수 경로별 유출 지점과 통제 예시</caption>
+            <thead>
+              <tr>
+                <th scope="col">접수 경로</th>
+                <th scope="col">대표 유출 지점</th>
+                <th scope="col">통제 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">창구 종이 신청서</th>
+                <td>스캔·복사본을 임시 폴더·공유 드라이브에 평문 저장, 서류철 방치, 출력물 반출</td>
+                <td>스캔 즉시 AutoXML 보안문서로 변환, 원본 보관·파기 대장, 출력·반출 승인</td>
+              </tr>
+              <tr>
+                <th scope="row">홈페이지 웹 폼</th>
+                <td>입력값이 DB·로그에 평문 저장, 담당자 메일로 자동 발송</td>
+                <td>입력 단계에서 민감 태그 암호화, 알림 메일에는 최소 정보만, 로그 마스킹</td>
+              </tr>
+              <tr>
+                <th scope="row">이메일·팩스 첨부</th>
+                <td>수신자 오발송, 회신 시 전체 인원 노출, 팩스 출력물 관리 소홀</td>
+                <td>수신 범위 확인, 첨부 암호화, 팩스 수신함 잠금·회수</td>
+              </tr>
+              <tr>
+                <th scope="row">오피스 양식·HWP</th>
+                <td>편집 파일이 부서 간 회신·재전달되며 개인정보가 그대로 확산</td>
+                <td>표준 양식화, 민감 항목 태그 암호화, 반출 승인, 출처 표시</td>
+              </tr>
+              <tr>
+                <th scope="row">부서 내부 공유·협업 도구</th>
+                <td>전체 열람 권한, 퇴사·인사이동 후 권한 잔존</td>
+                <td>ACL 사용자 분류, 열람 기간·횟수 제한, 권한 회수 점검</td>
+              </tr>
+              <tr>
+                <th scope="row">보관·백업·파기</th>
+                <td>백업·DB 덤프에 원문이 남음, 보존 기간이 지난 서류 방치</td>
+                <td>백업 암호화·키 분리, 보존 기간 설정, 파기 확인서</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 표는 일반적인 접수·처리 절차를 기준으로 정리한 점검 항목이며, 기관별 업무 절차와 법령·규정에 따라 달라집니다.</p>
+
+        <h2 id="what">접수 문서에서 무엇을 보호 대상으로 봐야 하나요?</h2>
+        <p>접수 문서 보안에서 흔한 착각은 “주민등록번호만 가리면 된다”는 생각입니다. 실제로는 <b>이름·연락처·주소 같은 식별 정보와, 상담·진단·소득·처분 내용처럼 그 사람의 상황을 드러내는 항목</b>이 함께 있을 때 피해가 커집니다. 문서 유형별로 자주 등장하는 민감 항목을 먼저 목록화하세요.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>접수 문서 유형별 민감 항목 예시</caption>
+            <thead>
+              <tr>
+                <th scope="col">문서 유형</th>
+                <th scope="col">자주 등장하는 민감 항목</th>
+                <th scope="col">노출 시 우려</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">지자체 민원·복지 신청서</th>
+                <td>성명, 주민등록번호, 주소, 연락처, 가구 구성, 소득·재산, 건강 상태</td>
+                <td>신청인의 생활·가족 정보가 한 문서에 모여 있음</td>
+              </tr>
+              <tr>
+                <th scope="row">금융·보험 상담 기록</th>
+                <td>계좌번호, 거래 내역, 소득·자산, 대출·보험 가입 내역, 상담 메모</td>
+                <td>금융 정보와 상담 내용이 결합돼 2차 피해 우려</td>
+              </tr>
+              <tr>
+                <th scope="row">대학 행정 문서</th>
+                <td>학번, 성적, 장학·등록금, 연락처, 상담·징계 기록</td>
+                <td>학적 정보가 학내외로 확산될 수 있음</td>
+              </tr>
+              <tr>
+                <th scope="row">계약·견적·납품 서류</th>
+                <td>단가, 계약 조건, 담당자 연락처, 사업자 정보</td>
+                <td>영업 조건이 외부로 유출될 수 있음</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">문서 유형과 기관에 따라 민감 항목의 범위가 달라지므로, 개인정보 보호책임자·현업 담당자와 함께 표를 확정하는 것이 좋습니다.</p>
+
+        <div class="callout"><b>보호 대상은 “남으면 안 되는 항목”부터 정합니다.</b> 모든 항목을 다 잠그면 검색·통계·업무 연동이 어려워집니다. 업무에 꼭 필요한 항목은 열어 두고, 유출 시 피해가 큰 항목만 골라 잠그는 것이 현실적인 설계입니다.</div>
+
+        <h2 id="compare">종이 신청서·웹 폼·오피스 양식은 통제 방식이 어떻게 다른가요?</h2>
+        <p>접수 문서는 형태마다 구조가 다릅니다. 정형 웹 폼은 항목(태그)을 골라 잠글 수 있지만, 종이를 스캔한 PDF나 오피스·HWP 양식은 파일 전체가 하나의 덩어리로 이동합니다. 같은 통제를 모든 문서에 똑같이 적용하면 비용은 늘고 효과는 줄어듭니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>접수 문서 형태별 특징과 통제 방식 비교</caption>
+            <thead>
+              <tr>
+                <th scope="col">형태</th>
+                <th scope="col">구조</th>
+                <th scope="col">남는 위험</th>
+                <th scope="col">통제 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">종이 신청서 → 스캔 PDF</th>
+                <td>페이지 단위 완성 문서, 서명·도장 포함</td>
+                <td>스캔·복사본이 공유 폴더에 평문으로 남고, 정상 권한 열람 후 캡처·재저장</td>
+                <td>파일 단위 암호화·DRM, 반출 승인, 출처 표시, 원본 보관·파기 대장</td>
+              </tr>
+              <tr>
+                <th scope="row">홈페이지 웹 폼 입력값</th>
+                <td>항목(필드)으로 나뉜 구조화 값</td>
+                <td>DB·로그·알림 메일에 평문 저장, 내부자·덤프 유출 시 대량 노출</td>
+                <td>입력 단계 태그 단위 암호화, 열람 조건, 로그 마스킹</td>
+              </tr>
+              <tr>
+                <th scope="row">오피스·HWP 양식</th>
+                <td>편집 가능한 표·문단 문서</td>
+                <td>회신·재전달로 개인정보가 그대로 확산, 사진 촬영·개인 기기 저장</td>
+                <td>AutoXML 보안문서 변환, 첨부 암호화, 표준 양식·반출 승인</td>
+              </tr>
+              <tr>
+                <th scope="row">AutoXML 보안문서</th>
+                <td>태그와 값으로 나뉘고 민감 태그 값만 암호문으로 저장</td>
+                <td>세션 탈취·화면 캡처·단말 악성코드는 별도 통제 필요</td>
+                <td>ACL·PKI·열람 조건, 등급별 키 관리(KMS), 브라우저 암·복호화</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">형태별 통제는 문서의 용도와 처리 부서에 따라 달라지며, 법령·기관 규정상 보존·열람 제한이 있는 문서는 별도 확인이 필요합니다.</p>
+
+        <h2 id="how">접수 시점의 태그 단위 암호화는 어떻게 작동하나요?</h2>
+        <p><b>태그 단위 암호화</b>는 문서 전체를 잠그는 대신, 문서 안의 민감한 항목 값(Tag Value)만 골라 암호화하고 나머지 항목은 원문으로 두는 방식입니다. AutoXML Security는 W3C XML 표준 위에서 <b>데이터(Data)와 화면(View)을 분리</b>하고, 민감한 태그 값만 암호문으로 저장합니다. 암·복호화는 사용자의 웹 브라우저에서 처리됩니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>접수 단계별 데이터 상태와 AutoXML Security의 역할</caption>
+            <thead>
+              <tr>
+                <th scope="col">접수 단계</th>
+                <th scope="col">일반적인 흐름</th>
+                <th scope="col">AutoXML Security가 돕는 부분</th>
+                <th scope="col">한계·별도 통제</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">창구·웹 폼 접수</th>
+                <td>종이 신청서 작성, 홈페이지 폼 입력, 담당자 확인</td>
+                <td>웹 폼에서 새 문서를 생성하는 지점에 Add-on, 입력 시 태그 단위 암호화</td>
+                <td>입력 전 종이 원본·입력 화면은 별도 관리</td>
+              </tr>
+              <tr>
+                <th scope="row">문서 변환·저장</th>
+                <td>스캔 PDF·오피스·RDB 데이터를 저장소에 보관</td>
+                <td>PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환</td>
+                <td>변환 전 원본 파일·임시 폴더·로그 정책 필요</td>
+              </tr>
+              <tr>
+                <th scope="row">열람·조회</th>
+                <td>담당자가 신청서를 열어 처리</td>
+                <td>PKI 인증·ACL 사용자 분류·인증 서버 옵션, 지역·시간·열람 횟수, 등급별 키 관리(KMS)</td>
+                <td>계정 공유·세션 탈취는 MFA·세션 보호 등 별도 통제</td>
+              </tr>
+              <tr>
+                <th scope="row">부서 이관·전송</th>
+                <td>처리 부서로 문서 전달, 결과 통지</td>
+                <td>문서 자체가 암호문 상태로 이동, 열람 조건 유지</td>
+                <td>전송 구간 암호화(TLS)는 별도</td>
+              </tr>
+              <tr>
+                <th scope="row">보관·백업</th>
+                <td>DB·백업·감사 로그에 보관</td>
+                <td>저장소에 민감 태그 값이 암호문으로 남음</td>
+                <td>암호화하지 않은 태그·메타데이터 노출, 백업 키 분리 필요</td>
+              </tr>
+              <tr>
+                <th scope="row">파기·회수</th>
+                <td>보존 기간 경과 후 파기</td>
+                <td>권한 밖 사용자 열람 제한</td>
+                <td>파기 확인서·보유 목록 대조 등 절차 통제 필요</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">AutoXML Security 공개 안내(5단계 보안·ACL·PKI·열람 조건·KMS·키 전송·Meta Blockchain·Add-on 연동)를 기준으로 정리했습니다.</p>
+
+        <div class="callout"><b>AutoXML Security 공개 안내 기준.</b> 5단계 보안은 ① PKI 인증 기반 보안 ② 애플리케이션 기반 암호 보안 ③ 인증 서버에 따른 사용자 인증 옵션 ④ ACL(Access Control List) 사용자 분류 제한 ⑤ AutoXML 문서 기반 보안으로 구성됩니다. 기존 ERP·EMR·그룹웨어·전자결재는 그대로 두고, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에 Add-on 방식으로 덧댑니다.</div>
+
+        <p>한계도 분명히 해야 합니다. 계정이 탈취돼 정상 권한으로 로그인한 뒤 브라우저에서 복호화해 보는 행동, 단말 악성코드, 화면 캡처는 태그 암호화만으로 막기 어렵습니다. MFA, 세션 보호, EDR, 인쇄·반출 정책을 함께 설계해야 합니다. 태그 단위 암호화의 작동 방식은 <a href="autoxml-tag-value-encryption-security-engine.html">AutoXML 보안 기술 개요</a>에서, 파일 단위 통제와의 차이는 <a href="drm-vs-dlp-vs-autoxml-hacking-defense.html">기존 DRM vs DLP vs AutoXML 비교 글</a>에서 더 자세히 다뤘습니다.</p>
+
+        <div class="callout callout--info"><b>공개 자료로 확인되지 않은 항목.</b> AutoXML Security의 공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 도입 가격·기간, 상세 성능·연동 범위, 감사 로그의 적용 범위·보존 기간은 공개 자료로 확인되지 않았습니다. 도입 검토 시 상담에서 최신 기술 자료와 인증 현황, 암호 알고리즘·키 교체 구조를 요청해 확인해 주세요. 이 글은 해당 항목을 지원한다고 주장하지 않습니다.</div>
+
+        <h2 id="access">창구 담당자·부서별 열람 권한은 어떻게 설계하나요?</h2>
+        <p>접수 문서는 창구 담당자, 처리 부서, 감사·관리 부서 등 여러 사람이 단계별로 봅니다. 중요한 것은 <b>같은 문서라도 사람과 목적에 따라 볼 수 있는 항목을 나누는 것</b>입니다. 예를 들어 창구 담당자는 접수 확인에 필요한 이름·연락처만, 심사 담당자는 소득·재산 항목까지, 통계 부서는 이름을 제외한 값만 보는 식입니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>역할별 열람 권한·열람 조건 설계 예시</caption>
+            <thead>
+              <tr>
+                <th scope="col">역할</th>
+                <th scope="col">볼 수 있는 항목 예시</th>
+                <th scope="col">열람 조건 예시</th>
+                <th scope="col">통제 수단</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">창구 접수 담당</th>
+                <td>성명, 연락처, 접수일, 신청 유형</td>
+                <td>접수 후 한정 기간, 횟수 제한</td>
+                <td>ACL 사용자 분류, 열람 기간·횟수</td>
+              </tr>
+              <tr>
+                <th scope="row">심사·처리 담당</th>
+                <td>신청 내용 전체(소득·재산·상담 기록 포함)</td>
+                <td>업무 시간대, 담당 건에 한정</td>
+                <td>ACL·PKI 인증, 인증 서버 옵션</td>
+              </tr>
+              <tr>
+                <th scope="row">관리·감사 부서</th>
+                <td>열람 이력·처리 결과 중심, 필요 시 원문</td>
+                <td>감사 기간, 사유 기록</td>
+                <td>등급별 키 관리(KMS), 권한 승인 절차</td>
+              </tr>
+              <tr>
+                <th scope="row">통계·분석</th>
+                <td>이름·연락처를 제외한 집계 값</td>
+                <td>비식별 값만 제공</td>
+                <td>민감 태그 암호화로 원문 비노출</td>
+              </tr>
+              <tr>
+                <th scope="row">외부 위탁·협력사</th>
+                <td>위탁 목적에 필요한 최소 항목</td>
+                <td>계약 기간, 담당자 한정</td>
+                <td>열람 조건·권한 회수·회수 확인</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 예시는 역할별 권한을 나누는 일반적인 설계 방식이며, 실제 권한 체계는 기관의 업무 분장과 개인정보 처리 규정에 따라 정해야 합니다.</p>
+
+        <p>권한 설계에서 자주 빠지는 항목은 <b>기간과 회수</b>입니다. 권한을 줄 때는 언제까지, 몇 번까지 열람하는지를 정하고, 인사이동·계약 종료·위탁 종료 시 권한을 회수하며, 회수 결과를 확인합니다. 열람 조건(지역·시간·열람 횟수) 설계의 세부 내용은 <a href="document-access-control-time-region-count.html">문서 열람 조건 제어 가이드</a>에서, 개인정보보호·ISMS-P 관점의 점검 항목은 <a href="privacy-isms-p-document-security-checklist.html">문서 보안 체크포인트</a>에서 이어서 다뤘습니다.</p>
+
+        <h2 id="checklist">접수 문서 보안 체크리스트는 무엇인가요?</h2>
+        <p>창구·웹 폼 접수 문서의 보안을 점검할 때 아래 열두 가지를 확인해 보면 빠진 항목을 줄일 수 있습니다.</p>
+
+        <div class="checklist">
+          <h3>창구·웹 폼 접수 문서 보안 체크리스트</h3>
+          <ul>
+            <li>접수 문서 유형별 민감 항목(태그) 목록을 현업과 함께 정했는가</li>
+            <li>민감 항목 중 반드시 잠글 것과 열어 둘 것을 구분했는가</li>
+            <li>웹 폼 입력 단계부터 민감 태그 값을 암호화하는가</li>
+            <li>종이 원본의 보관·파기 대장과 담당자가 정해져 있는가</li>
+            <li>스캔·변환 임시 파일과 로그에 원문이 남지 않는가</li>
+            <li>ACL·PKI·인증 서버 옵션으로 역할별 열람 범위를 나눴는가</li>
+            <li>열람 기간·시간·횟수와 등급별 키 관리(KMS)를 설정했는가</li>
+            <li>부서 이관·외부 전달 시 문서가 암호문 상태로 이동하는가</li>
+            <li>인사이동·위탁 종료 시 권한 회수 절차와 확인 방법이 있는가</li>
+            <li>백업·DB 덤프에 같은 암호화와 키 분리가 적용되는가</li>
+            <li>MFA·세션 보호·EDR·화면 워터마크 등 단말·계정 통제를 함께 적용했는가</li>
+            <li>유출 의심 시 차단·회수·신고 절차와 담당자가 정해져 있는가</li>
+          </ul>
+        </div>
+
+        <div class="post-cta">
+          <h2>접수 문서의 보호 범위를 함께 정리해 드립니다</h2>
+          <p>창구·웹 폼으로 접수하는 문서 유형과 우려되는 유출 경로를 알려 주시면 태그 단위 암호화 적용 범위, 열람 조건, 함께 갖춰야 할 통제와 확인 항목을 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>웹 폼에서 입력받은 개인정보는 어느 시점부터 암호화해야 하나요?</summary>
+          <div class="answer">가능하면 입력 단계에서부터 민감한 항목만 골라 암호화하는 것이 안전합니다. AutoXML Security는 웹 폼에서 새 문서를 생성하는 지점에 Add-on 방식으로 덧대어 태그 값 단위로 암호문을 만들고, 암·복호화를 사용자의 웹 브라우저에서 처리합니다. 다만 어떤 항목을 잠글지와 기존 DB·그룹웨어 연동 방식은 상담에서 확인해야 합니다.</div>
+        </details>
+        <details>
+          <summary>창구에서 받은 종이 신청서는 어떻게 보호하나요?</summary>
+          <div class="answer">원본 종이의 보관·파기 절차와 함께, 스캔·변환한 PDF가 임시 폴더나 공유 드라이브에 평문으로 남지 않게 해야 합니다. PDF·오피스 문서를 AutoXML 보안문서로 변환해 저장·전송하는 방식을 검토하고, 원본 종이의 보관 기간·파쇄 담당·대장 기록을 함께 정합니다. 법령·기관 규정에 따른 보존 기간은 별도로 확인해야 합니다.</div>
+        </details>
+        <details>
+          <summary>창구 담당자와 다른 부서가 같은 신청서를 다 봐야 할 때는 어떻게 하나요?</summary>
+          <div class="answer">AutoXML Security는 ACL로 사용자를 분류해 열람 범위를 제한하고, PKI·인증 서버 옵션과 열람 조건(지역·시간·열람 횟수), 등급별 키 관리(KMS)를 함께 설계합니다. 담당자·부서·목적별로 볼 수 있는 태그를 나누고, 열람 기간과 횟수를 정해 두면 같은 문서라도 필요한 항목만 보이게 할 수 있습니다. 권한 신청·승인·회수 절차는 기관 규정으로 함께 정해야 합니다.</div>
+        </details>
+        <details>
+          <summary>AutoXML의 공인 인증이나 양자 내성 암호(PQC) 지원 여부는 확인되나요?</summary>
+          <div class="answer">공개 자료로는 AutoXML Security의 공인 인증(CC·ISMS 등) 보유 여부와 양자 내성 암호(PQC) 적용 여부가 확인되지 않았습니다. 도입 검토 시 상담에서 최신 기술 자료와 인증 현황, 암호 알고리즘·키 교체 구조를 요청해 확인해 주세요. 이 글은 AutoXML이 해당 인증이나 PQC를 지원한다고 주장하지 않습니다.</div>
+        </details>
+        <details>
+          <summary>기존 창구 시스템·홈페이지를 바꿔야 하나요?</summary>
+          <div class="answer">AutoXML은 기존 ERP·그룹웨어·전자결재를 그대로 두고, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에 Add-on 방식으로 덧대는 구조입니다. 연동 범위와 방법, 일정은 기관의 시스템 구성에 따라 달라지므로 상담에서 확인해야 합니다.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: AutoXML 보안 기술 포스터(개인정보 보안), AutoXML Security 공개 안내의 5단계 보안·ACL·PKI·열람 조건·KMS·키 전송·Meta Blockchain·Add-on 연동.</li>
+          <li>AutoXML Security의 공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 도입 가격·기간, 상세 성능·연동 범위, 감사 로그 적용 범위·보존 기간은 공개 자료로 확인되지 않았으므로 상담에서 최신 기술 자료를 요청해 주세요.</li>
+          <li>접수 경로별 유출 지점과 민감 항목, 열람 권한 설계 예시는 일반적인 문서 보안 실무를 기준으로 정리한 안내이며, 법률 자문이 아닙니다. 개인정보 수집·보존·파기·위탁 등 법령상 의무는 관련 법령과 기관 규정, 전문가 확인을 거쳐 적용해 주세요.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 26일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

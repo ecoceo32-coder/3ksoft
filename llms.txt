@@ -6,7 +6,7 @@
 - 운영 주체: (주)에이비비 · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층
 - 문의: info@3ksoft.kr (전화 상담은 받지 않으며, 도입 상담은 사이트의 문의 폼으로 접수합니다)
 - 제품·기술: AutoXML Security — (주)쓰리케이소프트의 보안 솔루션
-- 최종 갱신: 2026-12-25
+- 최종 갱신: 2026-12-26
 
 ## 핵심 요약
 
@@ -53,8 +53,10 @@
 ## 블로그
 
 - 블로그 목록: https://3ksoft.kr/blog/
-- 아래 28편은 (주)에이비비가 3K소프트 공식 자료(2026년 12월)를 분석해 작성했습니다. 초보 담당자도 이해할 수 있게 용어를 풀고, 비교표·체크리스트·FAQ를 담았습니다.
+- 아래 29편은 (주)에이비비가 3K소프트 공식 자료(2026년 12월)를 분석해 작성했습니다. 초보 담당자도 이해할 수 있게 용어를 풀고, 비교표·체크리스트·FAQ를 담았습니다.
 
+- 민원 창구·웹 폼 접수 신청서·상담 기록 보안: 접수 시점 태그 단위 암호화와 열람 통제 체크리스트: https://3ksoft.kr/blog/counter-intake-form-document-security-guide.html
+  요약: 창구·웹 폼·이메일·오피스 양식·부서 공유·보관·백업까지 접수 경로별 유출 지점, 문서 유형별 민감 항목, 종이 스캔 PDF·웹 폼·오피스 양식·AutoXML 보안문서 형태별 통제 비교, 접수 단계별 AutoXML Security의 역할(5단계 보안·ACL·PKI·열람 조건·KMS·브라우저 암복호화·Add-on, 공인 인증·PQC·가격·성능·감사 로그 범위는 공개 자료로 미확인 명시), 역할별 열람 권한·열람 조건 설계 예시, 체크리스트 12가지.
 - 병원·대학·지자체 협력사 문서 교환의 제3자 유출 경로: 파일 단위·필드 단위 통제 체크리스트: https://3ksoft.kr/blog/multi-agency-document-exchange-third-party-leak-checklist.html
   요약: 다기관이 외부 협력사·수탁사와 XML·PDF·첨부파일을 주고받을 때 생기는 단계별 제3자 유출 경로(생성·변환, 전송, 외부 저장소, 협력사 내부, 반출·출력, 백업, 회수·파기), 형식별 유출 위험 비교, 파일 단위·필드(태그) 단위 통제 비교표, 기관 유형별 통제 포인트, AutoXML Security의 역할과 한계(공인 인증·PQC 적용 여부는 공개 자료로 미확인), 체크리스트 12가지.
 - 금융·공공기관 전자문서 위변조 탐지와 감사 대응: XML 스키마 검증·무결성 체크리스트: https://3ksoft.kr/blog/electronic-document-xml-validation-tamper-detection-audit-checklist.html
@@ -114,7 +116,7 @@
 
 ### 블로그 주제 축
 - AutoXML 기술: autoxml-core-technology-data-view-separation, autoxml-vs-html5-xml-structured-unstructured, autoxml-automatic-xml-generation-engine, legacy-data-dx-to-ai-ready-xml, autoxml-rdb-file-architecture-comparison
-- 문서 보안: autoxml-tag-value-encryption-security-engine, document-access-control-time-region-count, ransomware-insider-leak-document-security-response, privacy-isms-p-document-security-checklist, ai-era-data-leak-prevention-sovereign-ai
+- 문서 보안: autoxml-tag-value-encryption-security-engine, document-access-control-time-region-count, ransomware-insider-leak-document-security-response, privacy-isms-p-document-security-checklist, ai-era-data-leak-prevention-sovereign-ai, counter-intake-form-document-security-guide
 - 해킹 방지·해킹 대비: enterprise-hacking-prevention-checklist-file-security, drm-vs-dlp-vs-autoxml-hacking-defense, n2sf-network-separation-hacking-defense-document-security
 - 양자 내성 암호(PQC)·암호 전환: pqc-transition-document-security-hacking-defense
 - 감사 대응·문서 무결성: electronic-document-xml-validation-tamper-detection-audit-checklist
