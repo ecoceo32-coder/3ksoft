@@ -53,7 +53,10 @@
 ## 블로그
 
 - 블로그 목록: https://3ksoft.kr/blog/
-- 아래 29편은 (주)에이비비가 3K소프트 공식 자료(2026년 12월)를 분석해 작성했습니다. 초보 담당자도 이해할 수 있게 용어를 풀고, 비교표·체크리스트·FAQ를 담았습니다.
+- 아래 30편은 (주)에이비비가 3K소프트 공식 자료(2026년 12월)를 분석해 작성했습니다. 초보 담당자도 이해할 수 있게 용어를 풀고, 비교표·체크리스트·FAQ를 담았습니다.
+
+- 문서 보안 연간 점검 캘린더: 월별·분기별 권한·키·백업 점검과 담당자 인수인계 체크리스트 12가지: https://3ksoft.kr/blog/document-security-annual-review-calendar-handover-checklist.html
+  요약: 문서 보안 점검을 월간·분기·반기·연간으로 나누는 기준과 담당·증빙, AutoXML Security 공개 기능(ACL·PKI·인증 서버 옵션·열람 조건·KMS·키 전송·Meta Blockchain·Add-on·브라우저 암복호화)과 점검 항목의 연결, 권한·계정 점검 대상과 흔한 누락, 키·백업·복구 점검표, 담당자 인수인계 항목, 체크리스트 12가지. 공인 인증·PQC·가격·성능·감사 로그 범위·자동 키 교체 주기는 공개 자료로 미확인 명시.
 
 - 민원 창구·웹 폼 접수 신청서·상담 기록 보안: 접수 시점 태그 단위 암호화와 열람 통제 체크리스트: https://3ksoft.kr/blog/counter-intake-form-document-security-guide.html
   요약: 창구·웹 폼·이메일·오피스 양식·부서 공유·보관·백업까지 접수 경로별 유출 지점, 문서 유형별 민감 항목, 종이 스캔 PDF·웹 폼·오피스 양식·AutoXML 보안문서 형태별 통제 비교, 접수 단계별 AutoXML Security의 역할(5단계 보안·ACL·PKI·열람 조건·KMS·브라우저 암복호화·Add-on, 공인 인증·PQC·가격·성능·감사 로그 범위는 공개 자료로 미확인 명시), 역할별 열람 권한·열람 조건 설계 예시, 체크리스트 12가지.
@@ -116,7 +119,7 @@
 
 ### 블로그 주제 축
 - AutoXML 기술: autoxml-core-technology-data-view-separation, autoxml-vs-html5-xml-structured-unstructured, autoxml-automatic-xml-generation-engine, legacy-data-dx-to-ai-ready-xml, autoxml-rdb-file-architecture-comparison
-- 문서 보안: autoxml-tag-value-encryption-security-engine, document-access-control-time-region-count, ransomware-insider-leak-document-security-response, privacy-isms-p-document-security-checklist, ai-era-data-leak-prevention-sovereign-ai, counter-intake-form-document-security-guide
+- 문서 보안: autoxml-tag-value-encryption-security-engine, document-access-control-time-region-count, ransomware-insider-leak-document-security-response, privacy-isms-p-document-security-checklist, ai-era-data-leak-prevention-sovereign-ai, counter-intake-form-document-security-guide, document-security-annual-review-calendar-handover-checklist
 - 해킹 방지·해킹 대비: enterprise-hacking-prevention-checklist-file-security, drm-vs-dlp-vs-autoxml-hacking-defense, n2sf-network-separation-hacking-defense-document-security
 - 양자 내성 암호(PQC)·암호 전환: pqc-transition-document-security-hacking-defense
 - 감사 대응·문서 무결성: electronic-document-xml-validation-tamper-detection-audit-checklist

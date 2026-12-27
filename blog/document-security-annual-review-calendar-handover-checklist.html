@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문서 보안 연간 점검 캘린더: 월별·분기별 권한·키·백업 점검과 담당자 인수인계 체크리스트 12가지 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="문서 보안은 도입 후에도 권한·키·백업·계정·정책을 주기적으로 점검해야 유지됩니다. 월간·분기·반기·연간 점검 항목과 AutoXML Security 공개 기능을 연결한 점검 기준, 담당자 인수인계 항목, 체크리스트 12가지와 FAQ를 정리했습니다. 공개 자료로 확인되지 않은 항목도 밝혔습니다.">
+<meta name="keywords" content="문서 보안 점검, 문서 보안 연간 계획, 권한 점검, 계정 권한 회수, 암호화 키 관리, KMS, 백업 점검, 문서 보안 인수인계, AutoXML Security, ACL, PKI, 열람 조건, 보안 점검 체크리스트, 문서 보안 운영">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/document-security-annual-review-calendar-handover-checklist.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="문서 보안 연간 점검 캘린더: 월별·분기별 권한·키·백업 점검과 담당자 인수인계 체크리스트 12가지">
+<meta property="og:description" content="월간·분기·반기·연간으로 무엇을 점검하고 어떤 증빙을 남기는지, AutoXML Security 기능과 인수인계 항목을 정리했습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/document-security-annual-review-calendar-handover-checklist.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/blog/annual-document-security-review-desk.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-27T11:15:00+09:00">
+<meta property="article:modified_time" content="2026-12-27T11:15:00+09:00">
+<meta property="article:section" content="문서 보안 운영">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="문서 보안 연간 점검 캘린더: 월별·분기별 권한·키·백업 점검과 담당자 인수인계 체크리스트 12가지">
+<meta name="twitter:description" content="월간·분기·반기·연간 문서 보안 점검 항목과 담당자 인수인계 체크리스트를 정리했습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/blog/annual-document-security-review-desk.webp">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/document-security-annual-review-calendar-handover-checklist.html#article",
+      "headline": "문서 보안 연간 점검 캘린더: 월별·분기별 권한·키·백업 점검과 담당자 인수인계 체크리스트 12가지",
+      "description": "문서 보안은 도입 후에도 권한·키·백업·계정·정책을 주기적으로 점검해야 유지됩니다. 월간·분기·반기·연간 점검 항목과 AutoXML Security 공개 기능을 연결한 점검 기준, 담당자 인수인계 항목, 체크리스트 12가지와 FAQ를 정리했습니다. 공개 자료로 확인되지 않은 항목도 밝혔습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/blog/annual-document-security-review-desk.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-27T11:15:00+09:00",
+      "dateModified": "2026-12-27T11:15:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "문서 보안 운영",
+      "keywords": "문서 보안 점검, 문서 보안 연간 계획, 권한 점검, 계정 권한 회수, 암호화 키 관리, KMS, 백업 점검, 문서 보안 인수인계, AutoXML Security, ACL, PKI, 열람 조건, 보안 점검 체크리스트, 문서 보안 운영",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/document-security-annual-review-calendar-handover-checklist.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        { "@type": "Thing", "name": "문서 보안 연간 점검" },
+        { "@type": "Thing", "name": "권한·키·백업 점검" },
+        { "@type": "Thing", "name": "담당자 인수인계" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/document-security-annual-review-calendar-handover-checklist.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "문서 보안 점검은 얼마나 자주 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기관마다 다르지만, 계정·권한 변동과 백업 성공 여부는 월간, ACL·열람 조건·위탁 계정은 분기, 키·인증서·복구 훈련은 반기, 정책·자산 목록·교육·인수인계는 연간으로 나누어 달력에 고정하는 방식을 권합니다. 정확한 주기는 기관의 내부 규정과 ISMS-P 등 인증의 점검 주기, 계약 조건에 맞춰 정해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AutoXML Security가 연간 점검을 자동으로 해 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 자료로는 AutoXML Security의 자동 점검·리포팅 기능 범위가 확인되지 않았습니다. 공개된 기능인 ACL 사용자 분류, PKI·인증 서버 옵션, 열람 조건(지역·시간·횟수), 등급별 키 관리(KMS), 키 전송, Meta Blockchain, Add-on 연동, 브라우저 암·복호화를 점검표에 연결해 활용하고, 점검 일정·증빙·권한 승인과 회수는 기관 절차로 운영해야 합니다. 세부 기능은 상담에서 최신 기술 자료로 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "암호화 키는 얼마나 자주 바꿔야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AutoXML Security의 키 교체·폐기 주기와 자동화 범위는 공개 자료로 확인되지 않았습니다. 키 교체 주기는 기관의 키 관리 정책과 상담에서 확인한 제품 구조를 기준으로 정하고, 키 등급·보관 위치·접근 권한·백업 키 분리·폐기 기록을 점검표에 남기는 것이 좋습니다. 이 글은 특정 교체 주기나 자동 키 교체 기능을 보장하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "담당자가 갑자기 바뀌면 무엇부터 넘겨야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "권한·계정(ACL 분류표, 승인·회수 대장), 키·인증서(키 목록·등급, 인증서 만료일, 보관 위치), 계약·연락처(공급사·위탁 계약, 지원 범위), 문서·양식(정책·점검표 최신본), 사고·변경 이력, 연간 점검 달력 순으로 넘기는 것이 좋습니다. 비밀번호·키 값을 문서에 적어 두지 말고, 관리 콘솔과 계정 권한을 직접 확인해 인수인계서에 서명 날짜를 남기세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공인 인증이나 양자 내성 암호(PQC), 감사 로그 지원은 확인되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 자료로는 AutoXML Security의 공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 감사 로그의 적용 범위·보존 기간, 도입 가격·기간, 상세 성능·연동 범위가 확인되지 않았습니다. 도입·운영 점검 시 상담에서 최신 기술 자료와 인증 현황, 로그·키 관리 구조를 요청해 확인해 주세요. 이 글은 해당 항목을 지원한다고 주장하지 않습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/document-security-annual-review-calendar-handover-checklist.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "3K소프트 AutoXML Security", "item": "https://3ksoft.kr/" },
+        { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://3ksoft.kr/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "문서 보안 연간 점검 캘린더: 월별·분기별 권한·키·백업 점검과 담당자 인수인계 체크리스트 12가지" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>문서 보안 운영</p>
+        <h1 class="post-title">문서 보안 연간 점검 캘린더: 월별·분기별 권한·키·백업 점검과 담당자 인수인계 체크리스트 12가지</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-27">2026년 12월 27일</time>
+          <span>읽는 시간 약 11분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/blog/annual-document-security-review-desk.webp" alt="밝은 우드 책상 위 펼친 연간 일정 플래너와 체크박스 양식, 차트가 보이는 태블릿, 안경, 커피, 작은 화분이 놓인 플랫레이" width="1200" height="675" fetchpriority="high">
+        <figcaption>권한·키·백업·계정 점검은 도입 직후 한 번이 아니라, 달력에 고정해 주기적으로 반복해야 유지됩니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>문서 보안은 솔루션을 도입하면 끝이 아닙니다. <b>권한·계정·열람 조건·키·백업·정책</b>을 주기적으로 점검하지 않으면 퇴직자 권한, 만료 인증서, 평문 백업처럼 빈틈이 쌓입니다.</li>
+          <li>점검은 <b>월간(권한 변동·백업 확인) → 분기(ACL·열람 조건·위탁 계정) → 반기(키·인증서·복구 훈련) → 연간(정책·자산·교육·인수인계)</b>으로 나누어 달력에 고정합니다.</li>
+          <li>AutoXML Security는 공개 안내 기준 <b>ACL 사용자 분류, PKI·인증 서버 옵션, 열람 조건(지역·시간·횟수), 등급별 키 관리(KMS), 키 전송, Meta Blockchain, Add-on 연동, 브라우저 암·복호화</b> 기능을 점검 기준에 연결해 활용할 수 있습니다.</li>
+          <li>공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 가격·기간, 상세 성능·연동 범위, 감사 로그 적용 범위·보존 기간, 자동 키 교체 주기는 <b>공개 자료로 확인되지 않았습니다.</b> 상담에서 최신 기술 자료를 요청해 확인해 주세요.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">문서 보안 솔루션을 도입한 뒤 가장 흔한 고민은 “이제 무엇을 계속 봐야 하나”입니다. 권한은 인사이동이 있을 때마다 바뀌고, 인증서와 키는 만료·교체 시점이 오며, 백업이 암호화돼 있는지도 따로 확인해야 합니다. 담당자가 바뀌면 그동안의 점검 기록과 계정·키 관리 방식이 함께 사라지기 쉽습니다. 이 글은 기업·공공기관·병원·대학의 문서 보안 담당자가 한 해 점검 일정을 달력으로 정리하고, AutoXML Security의 공개 기능을 점검표에 연결해 활용하며, 담당자 인수인계를 빠짐없이 남기는 방법을 정리한 안내입니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#why">문서 보안 점검은 왜 달력으로 관리해야 하나요?</a></li>
+          <li><a href="#cycle">월간·분기·반기·연간으로 무엇을 점검하나요?</a></li>
+          <li><a href="#access">권한·계정 점검은 어떻게 하나요?</a></li>
+          <li><a href="#key">키·백업·복구 점검은 어떻게 하나요?</a></li>
+          <li><a href="#handover">담당자가 바뀔 때 인수인계는 무엇을 남기나요?</a></li>
+          <li><a href="#checklist">연간 문서 보안 점검 체크리스트는 무엇인가요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="why">문서 보안 점검은 왜 달력으로 관리해야 하나요?</h2>
+        <p>문서 보안에서 사고는 “방어 기능이 없어서”보다 <b>있던 통제가 시간이 지나며 느슨해져서</b> 생기는 경우가 많습니다. 퇴직자의 계정이 남아 있고, 계약이 끝난 위탁사가 여전히 열람할 수 있으며, 임시로 풀어 둔 열람 조건이 그대로 유지되는 식입니다. 이런 빈틈은 사람이 기억에 의존하면 반드시 빠지므로, 점검 항목과 주기를 달력에 고정해 두는 것이 가장 현실적인 통제입니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>점검을 달력으로 관리할 때 달라지는 점</caption>
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">기억·요청에 의존할 때</th>
+                <th scope="col">점검 달력을 운영할 때</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">권한 변동</th>
+                <td>인사이동 통보가 늦거나 누락되면 권한이 그대로 남음</td>
+                <td>월간 계정 점검에서 변동 대장과 실제 권한을 대조</td>
+              </tr>
+              <tr>
+                <th scope="row">열람 조건</th>
+                <td>업무 편의로 푼 예외 설정이 계속 유지</td>
+                <td>분기 점검에서 예외 승인 유효기간과 회수 여부 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">키·인증서</th>
+                <td>만료·교체 시점을 놓쳐 장애나 복호화 문제 발생</td>
+                <td>반기 점검에서 목록·만료일·교체 기록 대조</td>
+              </tr>
+              <tr>
+                <th scope="row">백업·복구</th>
+                <td>백업은 돌지만 복구가 되는지 확인하지 않음</td>
+                <td>반기 복구 훈련으로 키 분리와 복구 절차 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">담당자 교체</th>
+                <td>점검표·계정·계약·이력이 함께 사라짐</td>
+                <td>연간 인수인계 체크리스트와 공유 달력으로 이어 받음</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 내용은 문서 보안 운영에서 반복적으로 생기는 누락을 정리한 것이며, 구체적인 점검 주기는 기관 규정과 인증 기준에 따라 조정합니다.</p>
+
+        <div class="callout"><b>점검은 “확인했다”로 끝내지 말고 증빙을 남기세요.</b> 권한 변동 대장, 승인·회수 기록, 키·인증서 목록, 복구 시험 결과, 점검표에 날짜와 담당자를 남겨 두면 감사·인수인계·장애 원인 확인에 그대로 쓸 수 있습니다.</div>
+
+        <h2 id="cycle">월간·분기·반기·연간으로 무엇을 점검하나요?</h2>
+        <p>모든 항목을 매달 점검하면 오래가지 않습니다. 변동이 잦은 항목은 짧은 주기로, 구조가 잘 바뀌지 않는 항목은 긴 주기로 나누고, 한 번에 몰아서 하지 않는 것이 핵심입니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>문서 보안 점검 주기별 항목</caption>
+            <thead>
+              <tr>
+                <th scope="col">주기</th>
+                <th scope="col">핵심 점검 항목</th>
+                <th scope="col">남길 증빙</th>
+                <th scope="col">담당</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">월간</th>
+                <td>신규·퇴직·인사이동 계정 권한 변동, 공유 폴더·임시 파일, 백업 성공 여부</td>
+                <td>권한 변동 대장, 백업 로그</td>
+                <td>부서 담당·전산</td>
+              </tr>
+              <tr>
+                <th scope="row">분기</th>
+                <td>ACL 사용자 분류, 열람 조건(지역·시간·횟수), 위탁·협력사 계정, 반출·출력 이력</td>
+                <td>권한 승인·회수 대장, 분기 점검표</td>
+                <td>보안 담당</td>
+              </tr>
+              <tr>
+                <th scope="row">반기</th>
+                <td>키 관리(KMS 등급·보관 위치), 인증서·PKI 옵션, 복구 훈련, 침해 흔적 점검</td>
+                <td>키 목록·교체·폐기 기록, 복구 시험 결과</td>
+                <td>전산·보안</td>
+              </tr>
+              <tr>
+                <th scope="row">연간</th>
+                <td>문서 보안 정책·절차 갱신, 문서·데이터 자산 목록, 인식 교육, 인수인계·계약 갱신</td>
+                <td>정책 개정 이력, 자산 대장, 교육 기록, 인수인계서</td>
+                <td>기관 보안 책임자</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">점검 주기는 기관의 내부 규정, ISMS-P 등 인증의 점검 주기, 공급 계약의 지원 범위에 맞춰 조정해야 합니다.</p>
+
+        <p>이 주기표를 AutoXML Security의 공개 기능과 연결하면, 무엇을 어떤 기준으로 확인할지가 더 구체해집니다. 아래 표의 기능 설명은 3K소프트 공개 안내를 기준으로 정리했으며, 세부 설정·관리 콘솔 기능은 상담에서 확인해야 합니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>AutoXML Security 공개 기능과 연간 점검의 연결</caption>
+            <thead>
+              <tr>
+                <th scope="col">기능(공개 안내)</th>
+                <th scope="col">공개 안내 내용</th>
+                <th scope="col">연간 점검에서 확인할 것</th>
+                <th scope="col">별도 통제</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">ACL</th>
+                <td>Access Control List 기반 사용자 분류 제한</td>
+                <td>사용자 분류표와 실제 권한 대조, 퇴직자·전출자 반영 여부</td>
+                <td>인사 정보와 권한 대장의 정기 대조</td>
+              </tr>
+              <tr>
+                <th scope="row">PKI·인증 서버 옵션</th>
+                <td>PKI 인증 기반 보안, 인증 서버에 따른 사용자 인증 옵션</td>
+                <td>인증서 목록·만료일, 인증 정책 변경 여부</td>
+                <td>MFA·세션 보호</td>
+              </tr>
+              <tr>
+                <th scope="row">열람 조건</th>
+                <td>지역·시간·열람 횟수 제한</td>
+                <td>예외 설정의 유효기간과 회수, 정책과 설정값 일치 여부</td>
+                <td>계정 공유 점검</td>
+              </tr>
+              <tr>
+                <th scope="row">KMS·키 전송</th>
+                <td>등급별 키 관리(KMS), 키 전송</td>
+                <td>키 등급·보관 위치·접근 권한·교체·폐기 기록</td>
+                <td>백업 키 분리</td>
+              </tr>
+              <tr>
+                <th scope="row">Meta Blockchain</th>
+                <td>문서 무결성·이력 관련 공개 기능</td>
+                <td>적용 문서 범위와 설정 확인</td>
+                <td>별도 감사 로그·감사 증적</td>
+              </tr>
+              <tr>
+                <th scope="row">Add-on 연동</th>
+                <td>기존 ERP·그룹웨어·전자결재 위에 PDF·오피스·RDB 변환, 웹 폼 생성 지점 연동</td>
+                <td>연동 지점·변환 대상 목록, 연동 중단·변경 이력</td>
+                <td>원본·임시 파일·로그 정책</td>
+              </tr>
+              <tr>
+                <th scope="row">브라우저 암·복호화</th>
+                <td>사용자 웹 브라우저에서 암·복호화 처리</td>
+                <td>지원 브라우저·버전, 사용자 PC 보안 상태</td>
+                <td>EDR·화면 워터마크·인쇄 통제</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">3K소프트 AutoXML Security 공개 안내(5단계 보안·ACL·PKI·열람 조건·KMS·키 전송·Meta Blockchain·Add-on)를 기준으로 점검 항목과 연결한 것입니다. 공개되지 않은 세부 사양은 상담에서 확인해야 합니다.</p>
+
+        <div class="callout callout--info"><b>공개 자료로 확인되지 않은 항목.</b> AutoXML Security의 공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 도입 가격·기간, 상세 성능·연동 범위, 감사 로그의 적용 범위·보존 기간, 자동 키 교체 주기·자동 점검 리포팅 기능은 공개 자료로 확인되지 않았습니다. 도입·운영 점검 시 상담에서 최신 기술 자료와 인증 현황, 로그·키 관리 구조를 요청해 확인해 주세요. 이 글은 해당 항목을 지원한다고 주장하지 않습니다.</div>
+
+        <h2 id="access">권한·계정 점검은 어떻게 하나요?</h2>
+        <p>권한 점검의 목표는 “지금 일하는 사람이, 지금 맡은 일에 필요한 항목만, 정해진 기간 동안” 볼 수 있게 만드는 것입니다. 퇴직·인사이동·계약 종료는 반드시 권한 변동으로 이어져야 하며, 예외 승인은 유효기간을 두고 회수합니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>권한·계정 점검 대상과 흔한 누락</caption>
+            <thead>
+              <tr>
+                <th scope="col">점검 대상</th>
+                <th scope="col">확인할 것</th>
+                <th scope="col">흔한 누락</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">퇴직자</th>
+                <td>계정 비활성화, ACL 사용자 분류에서 제거, 인증서 회수</td>
+                <td>인사이동·퇴직 통보 지연, 위탁 인력의 별도 계정 누락</td>
+              </tr>
+              <tr>
+                <th scope="row">인사이동</th>
+                <td>이전 부서·이전 업무 권한 회수, 새 업무 권한 재승인</td>
+                <td>겸직·임시 권한이 그대로 남음</td>
+              </tr>
+              <tr>
+                <th scope="row">위탁·협력사</th>
+                <td>계약 기간과 권한 기간 일치, 담당자 변경 반영</td>
+                <td>계약 종료 후에도 계정이 남아 있음</td>
+              </tr>
+              <tr>
+                <th scope="row">공용·관리자 계정</th>
+                <td>공용 계정 사용 제한·개별 계정 전환, 관리자 최소 인원·이중 승인</td>
+                <td>책임 추적이 되지 않는 공용 계정, 1인 겸임</td>
+              </tr>
+              <tr>
+                <th scope="row">열람 조건·예외</th>
+                <td>지역·시간·열람 횟수 설정이 정책과 일치하는지, 예외 승인의 유효기간</td>
+                <td>편의를 위해 푼 예외 설정이 방치됨</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">점검은 “권한이 있다”가 아니라 “이 권한이 지금도 필요한가”를 묻는 방식으로 진행하고, 결과를 승인·회수 대장에 남깁니다.</p>
+
+        <p>권한 회수는 한 번에 끝나지 않습니다. 신청·승인·부여·변경·회수·확인 단계가 있고, 어느 단계에서 누가 무엇을 확인했는지 남겨야 합니다. 열람 조건(지역·시간·횟수) 설계의 세부 내용은 <a href="document-access-control-time-region-count.html">문서 열람 조건 제어 가이드</a>에서, 창구·웹 폼 접수 문서의 권한 설계 예시는 <a href="counter-intake-form-document-security-guide.html">민원 창구·웹 폼 접수 신청서 보안</a>에서 이어서 다뤘습니다.</p>
+
+        <h2 id="key">키·백업·복구 점검은 어떻게 하나요?</h2>
+        <p>태그 단위 암호화는 민감한 값만 암호문으로 저장하므로, <b>키를 잃으면 문서를 열 수 없고 키가 새면 암호화가 무력화</b>됩니다. 따라서 키·인증서·백업은 “무엇이 어디에 있는지”를 목록으로 관리하고, 만료·교체·폐기·복구를 정기적으로 확인해야 합니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>키·백업·복구 점검 항목</caption>
+            <thead>
+              <tr>
+                <th scope="col">항목</th>
+                <th scope="col">확인할 것</th>
+                <th scope="col">증빙·기록</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">키 목록</th>
+                <td>키 등급, 용도, 보관 위치, 담당자, 생성·만료 시점</td>
+                <td>키 관리 대장(비밀값은 따로 보관)</td>
+              </tr>
+              <tr>
+                <th scope="row">키 접근 권한</th>
+                <td>KMS·관리 콘솔 접근 인원 최소화, 이중 승인, 이력 확인</td>
+                <td>접근 승인·변경 기록</td>
+              </tr>
+              <tr>
+                <th scope="row">인증서</th>
+                <td>만료일, 갱신 담당, PKI·인증 서버 옵션 설정</td>
+                <td>인증서 목록·만료 알림 설정</td>
+              </tr>
+              <tr>
+                <th scope="row">백업</th>
+                <td>백업 대상에 암호문만 남는지, 평문 임시 파일·덤프가 없는지</td>
+                <td>백업 로그, 저장소 점검 결과</td>
+              </tr>
+              <tr>
+                <th scope="row">복구 훈련</th>
+                <td>백업과 키로 실제 복호화·복구가 되는지, 절차서대로 걸리는 시간</td>
+                <td>복구 시험 결과서</td>
+              </tr>
+              <tr>
+                <th scope="row">폐기·회수</th>
+                <td>보존 기간이 지난 문서·키의 폐기 확인, 권한 밖 사용자 열람 제한</td>
+                <td>폐기 확인서, 보유 목록 대조</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">키 교체 주기, 폐기 방식, 백업 키 분리 구조는 제품 공개 자료만으로 확인되지 않으므로 기관 정책과 상담에서 확인한 구조를 기준으로 점검표를 확정해야 합니다.</p>
+
+        <div class="callout"><b>한계도 점검표에 넣으세요.</b> 계정이 탈취돼 정상 권한으로 로그인한 뒤 브라우저에서 복호화해 보는 행동, 세션 탈취, 화면 캡처, 단말 악성코드는 태그 암호화만으로 막기 어렵습니다. MFA, 세션 보호, EDR, 인쇄·반출 정책을 함께 점검해야 합니다.</div>
+
+        <p>위변조 탐지와 감사 대응 관점의 점검 항목은 <a href="electronic-document-xml-validation-tamper-detection-audit-checklist.html">금융·공공기관 전자문서 위변조 탐지와 감사 대응</a>에서, 개인정보보호·ISMS-P 관점의 점검표는 <a href="privacy-isms-p-document-security-checklist.html">문서 보안 체크포인트</a>에서 더 자세히 다뤘습니다.</p>
+
+        <h2 id="handover">담당자가 바뀔 때 인수인계는 무엇을 남기나요?</h2>
+        <p>문서 보안 담당자는 겸임이 많고 인사이동이 잦습니다. 인수인계가 문서 몇 장으로 끝나면 새 담당자는 계정·키·계약·일정을 처음부터 다시 찾아야 합니다. 아래 항목을 표준 인수인계서로 만들어 두면 교체가 생길 때마다 같은 누락이 반복되지 않습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>담당자 인수인계 항목</caption>
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">넘겨야 할 자료</th>
+                <th scope="col">확인 방법</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">권한·계정</th>
+                <td>ACL 사용자 분류표, 권한 승인·회수 대장, 예외 승인 목록</td>
+                <td>새 담당자와 관리 콘솔에서 직접 대조</td>
+              </tr>
+              <tr>
+                <th scope="row">키·인증서</th>
+                <td>키 목록·등급, 인증서 만료일, 보관 위치(비밀값은 문서에 적지 않음)</td>
+                <td>KMS·인증서 콘솔에서 대조</td>
+              </tr>
+              <tr>
+                <th scope="row">계약·연락처</th>
+                <td>공급사·위탁 계약, 지원 범위, 기술 지원 연락처</td>
+                <td>계약서·견적서 대조</td>
+              </tr>
+              <tr>
+                <th scope="row">문서·양식</th>
+                <td>정책·지침, 점검표, 체크리스트, 교육 자료의 최신본</td>
+                <td>최신본 날짜 확인, 구버전 보관 위치 정리</td>
+              </tr>
+              <tr>
+                <th scope="row">사고·변경 이력</th>
+                <td>장애·침해 의심·설정 변경 이력, 미결 과제</td>
+                <td>이력 대장과 티켓 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">일정</th>
+                <td>연간 점검 달력, 다음 점검일·알림, 담당자 연락처</td>
+                <td>공유 달력에 새 담당자 초대</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">인수인계서에는 인계·인수 날짜와 양쪽 담당자 이름을 남기고, 계정 권한은 새 담당자에게 부여한 뒤 기존 담당자 권한을 회수해 확인합니다.</p>
+
+        <h2 id="checklist">연간 문서 보안 점검 체크리스트는 무엇인가요?</h2>
+        <p>한 해 점검 일정을 시작하기 전에 아래 열두 가지를 확인해 보면 빠진 항목을 줄일 수 있습니다.</p>
+
+        <div class="checklist">
+          <h3>연간 문서 보안 점검 체크리스트</h3>
+          <ul>
+            <li>월간·분기·반기·연간 점검 항목과 담당자를 정해 달력에 등록했는가</li>
+            <li>문서·데이터 자산 목록과 민감 항목(태그) 목록이 최신인가</li>
+            <li>ACL 사용자 분류표와 실제 권한을 대조했는가</li>
+            <li>퇴직·인사이동·위탁 계약 종료에 따른 권한 회수를 확인했는가</li>
+            <li>열람 조건(지역·시간·횟수)과 예외 승인의 유효기간을 확인했는가</li>
+            <li>키 목록·등급·보관 위치·접근 권한과 교체·폐기 기록이 있는가</li>
+            <li>인증서 만료일과 PKI·인증 서버 옵션 설정을 확인했는가</li>
+            <li>백업에 평문이 남지 않고 백업 키가 분리돼 있는가</li>
+            <li>백업·키로 실제 복구·복호화가 되는지 반기마다 시험했는가</li>
+            <li>변환 전 원본·임시 파일·로그에 민감 값이 남지 않는지 확인했는가</li>
+            <li>MFA·세션 보호·EDR·화면 워터마크·인쇄 통제를 함께 점검했는가</li>
+            <li>담당자 인수인계서와 공유 달력으로 점검 이력이 이어지는가</li>
+          </ul>
+        </div>
+
+        <div class="post-cta">
+          <h2>기관의 문서 보안 점검 항목을 함께 정리해 드립니다</h2>
+          <p>문서 유형과 처리 부서, 현재 사용 중인 ERP·그룹웨어·전자결재, 우려되는 유출 경로를 알려 주시면 AutoXML Security 적용 범위와 함께 연간 점검 항목·인수인계서 초안을 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>문서 보안 점검은 얼마나 자주 해야 하나요?</summary>
+          <div class="answer">기관마다 다르지만, 계정·권한 변동과 백업 성공 여부는 월간, ACL·열람 조건·위탁 계정은 분기, 키·인증서·복구 훈련은 반기, 정책·자산 목록·교육·인수인계는 연간으로 나누어 달력에 고정하는 방식을 권합니다. 정확한 주기는 기관의 내부 규정과 ISMS-P 등 인증의 점검 주기, 계약 조건에 맞춰 정해야 합니다.</div>
+        </details>
+        <details>
+          <summary>AutoXML Security가 연간 점검을 자동으로 해 주나요?</summary>
+          <div class="answer">공개 자료로는 AutoXML Security의 자동 점검·리포팅 기능 범위가 확인되지 않았습니다. 공개된 기능인 ACL 사용자 분류, PKI·인증 서버 옵션, 열람 조건(지역·시간·횟수), 등급별 키 관리(KMS), 키 전송, Meta Blockchain, Add-on 연동, 브라우저 암·복호화를 점검표에 연결해 활용하고, 점검 일정·증빙·권한 승인과 회수는 기관 절차로 운영해야 합니다. 세부 기능은 상담에서 최신 기술 자료로 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>암호화 키는 얼마나 자주 바꿔야 하나요?</summary>
+          <div class="answer">AutoXML Security의 키 교체·폐기 주기와 자동화 범위는 공개 자료로 확인되지 않았습니다. 키 교체 주기는 기관의 키 관리 정책과 상담에서 확인한 제품 구조를 기준으로 정하고, 키 등급·보관 위치·접근 권한·백업 키 분리·폐기 기록을 점검표에 남기는 것이 좋습니다. 이 글은 특정 교체 주기나 자동 키 교체 기능을 보장하지 않습니다.</div>
+        </details>
+        <details>
+          <summary>담당자가 갑자기 바뀌면 무엇부터 넘겨야 하나요?</summary>
+          <div class="answer">권한·계정(ACL 분류표, 승인·회수 대장), 키·인증서(키 목록·등급, 인증서 만료일, 보관 위치), 계약·연락처(공급사·위탁 계약, 지원 범위), 문서·양식(정책·점검표 최신본), 사고·변경 이력, 연간 점검 달력 순으로 넘기는 것이 좋습니다. 비밀번호·키 값을 문서에 적어 두지 말고, 관리 콘솔과 계정 권한을 직접 확인해 인수인계서에 서명 날짜를 남기세요.</div>
+        </details>
+        <details>
+          <summary>공인 인증이나 양자 내성 암호(PQC), 감사 로그 지원은 확인되나요?</summary>
+          <div class="answer">공개 자료로는 AutoXML Security의 공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 감사 로그의 적용 범위·보존 기간, 도입 가격·기간, 상세 성능·연동 범위가 확인되지 않았습니다. 도입·운영 점검 시 상담에서 최신 기술 자료와 인증 현황, 로그·키 관리 구조를 요청해 확인해 주세요. 이 글은 해당 항목을 지원한다고 주장하지 않습니다.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: AutoXML 보안 기술 포스터(개인정보 보안), AutoXML Security 공개 안내의 5단계 보안·ACL·PKI·열람 조건·KMS·키 전송·Meta Blockchain·Add-on 연동.</li>
+          <li>AutoXML Security의 공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 도입 가격·기간, 상세 성능·연동 범위, 감사 로그 적용 범위·보존 기간, 자동 키 교체 주기·자동 점검 리포팅 기능은 공개 자료로 확인되지 않았으므로 상담에서 최신 기술 자료를 요청해 주세요.</li>
+          <li>점검 주기·항목·인수인계 목록은 일반적인 문서 보안 운영 실무를 기준으로 정리한 안내이며, 법률 자문이 아닙니다. 개인정보 수집·보존·파기·위탁과 인증 유지 의무는 관련 법령과 기관 규정, 전문가 확인을 거쳐 적용해 주세요.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 27일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>
