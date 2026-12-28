@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문서 보관·파기 수명주기 가이드: 보존 기간이 끝난 문서·백업·임시파일을 남기지 않는 삭제 절차와 체크리스트 12가지 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="문서 보안은 보관만큼 파기도 중요합니다. 원본·백업·이메일 첨부·임시파일·캐시에 남는 사본, 문서 유형·보관 위치별 삭제 방법 비교표, AutoXML Security 공개 기능(태그 단위 암호화·ACL·열람 조건·KMS)과 파기·키 관리의 연결, 남길 기록과 체크리스트 12가지, FAQ를 정리했습니다. 공개 자료로 확인되지 않은 항목도 밝혔습니다.">
+<meta name="keywords" content="문서 파기, 문서 보관, 보존 기간, 문서 수명주기, 개인정보 파기, 백업 삭제, 임시파일 삭제, 잔여 데이터, 암호화 키 폐기, KMS, AutoXML Security, ACL, 열람 조건, 태그 단위 암호화, 문서 보안 체크리스트, 문서 보안 운영">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/document-retention-disposal-lifecycle-checklist.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="문서 보관·파기 수명주기 가이드: 보존 기간이 끝난 문서·백업·임시파일을 남기지 않는 삭제 절차와 체크리스트 12가지">
+<meta property="og:description" content="보존 기간이 끝난 문서·백업·임시파일·캐시에 남는 사본을 확인하는 방법과 보관 위치별 삭제 절차, AutoXML Security 공개 기능과의 연결, 체크리스트를 정리했습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/document-retention-disposal-lifecycle-checklist.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/blog/white-architecture-document-lifecycle.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-28T11:15:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T11:15:00+09:00">
+<meta property="article:section" content="문서 보안 운영">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="문서 보관·파기 수명주기 가이드: 보존 기간이 끝난 문서·백업·임시파일을 남기지 않는 삭제 절차와 체크리스트 12가지">
+<meta name="twitter:description" content="보존 기간이 끝난 문서·백업·임시파일·캐시에 남는 사본을 확인하는 방법과 보관 위치별 삭제 절차, AutoXML Security 공개 기능과의 연결, 체크리스트를 정리했습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/blog/white-architecture-document-lifecycle.webp">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/document-retention-disposal-lifecycle-checklist.html#article",
+      "headline": "문서 보관·파기 수명주기 가이드: 보존 기간이 끝난 문서·백업·임시파일을 남기지 않는 삭제 절차와 체크리스트 12가지",
+      "description": "문서 보안은 보관만큼 파기도 중요합니다. 원본·백업·이메일 첨부·임시파일·캐시에 남는 사본, 문서 유형·보관 위치별 삭제 방법 비교표, AutoXML Security 공개 기능(태그 단위 암호화·ACL·열람 조건·KMS)과 파기·키 관리의 연결, 남길 기록과 체크리스트 12가지, FAQ를 정리했습니다. 공개 자료로 확인되지 않은 항목도 밝혔습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/blog/white-architecture-document-lifecycle.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-28T11:15:00+09:00",
+      "dateModified": "2026-12-28T11:15:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "문서 보안 운영",
+      "keywords": "문서 파기, 문서 보관, 보존 기간, 문서 수명주기, 개인정보 파기, 백업 삭제, 임시파일 삭제, 잔여 데이터, 암호화 키 폐기, KMS, AutoXML Security, ACL, 열람 조건, 태그 단위 암호화, 문서 보안 체크리스트, 문서 보안 운영",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/document-retention-disposal-lifecycle-checklist.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "문서 보관·파기 수명주기"
+        },
+        {
+          "@type": "Thing",
+          "name": "백업·임시파일 삭제"
+        },
+        {
+          "@type": "Thing",
+          "name": "태그 단위 암호화·키 관리"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/document-retention-disposal-lifecycle-checklist.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "문서는 몇 년간 보관해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "문서 유형에 따라 관련 법령과 기관 규정, 계약 조건이 다르므로 이 글이 일괄된 보존 연수를 제시하지는 않습니다. 민원·인사·계약·의무기록·학적·연구 문서 등 유형별로 기준의 근거와 확인 주체를 목록화하고, 관련 법령과 기관의 기록물·개인정보 담당 부서에 확인해 확정하세요. 보존 기간이 지난 문서는 파기 예정일과 담당자를 정해 대장에 남기는 것이 좋습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "삭제 버튼을 누르면 완전히 파기되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 파일을 삭제해도 휴지통, 버전 이력, 클라우드 동기화 사본, 메일 첨부, 백업·스냅샷, 변환 중 임시파일, 단말의 다운로드 폴더에 사본이 남을 수 있습니다. 원본과 함께 이런 위치를 점검해야 하며, 실제로 물리적 삭제가 이뤄지는지와 백업 삭제 주기는 시스템 구성·계약에 따라 다르므로 시스템 관리자와 공급사에 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "백업에 남은 사본은 어떻게 처리하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "백업은 복구를 위해 일정 주기 동안 유지되므로, 백업 보존 주기와 삭제 시점을 먼저 확인하고 주기가 끝난 백업은 계획대로 삭제·교체합니다. 백업 키가 본 저장소와 분리돼 있는지, 백업에 평문이 남지 않는지, 복구 시험이 가능한지도 함께 점검하세요. 백업에서 특정 문서만 골라 지우는 방식은 시스템·계약에 따라 다르므로 공급사와 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AutoXML Security로 문서를 완전히 삭제할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "문서 삭제·완전 삭제 기능의 세부 사양, 키 폐기·자동 로테이션, 보존 연한 자동 관리 기능은 공개 자료로 확인되지 않았습니다. AutoXML Security는 태그 단위 암호화로 저장소·백업의 원문 노출을 줄이고, ACL·열람 조건·등급별 키 관리(KMS)로 열람 권한을 통제하는 계층으로 활용할 수 있습니다. 삭제·파기 기능의 지원 범위는 상담에서 최신 기술 자료로 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공인 인증이나 감사 로그, 가격은 확인되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 감사 로그의 적용 범위·보존 기간, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았습니다. 도입·운영 점검 시 상담에서 최신 기술 자료와 인증 현황, 로그·키 관리 구조를 요청해 확인해 주세요."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/document-retention-disposal-lifecycle-checklist.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "문서 보관·파기 수명주기 가이드: 보존 기간이 끝난 문서·백업·임시파일을 남기지 않는 삭제 절차와 체크리스트 12가지",
+          "item": "https://3ksoft.kr/blog/document-retention-disposal-lifecycle-checklist.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>문서 보안 운영</p>
+        <h1 class="post-title">문서 보관·파기 수명주기 가이드: 보존 기간이 끝난 문서·백업·임시파일을 남기지 않는 삭제 절차와 체크리스트 12가지</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-28">2026년 12월 28일</time>
+          <span>읽는 시간 약 11분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/blog/white-architecture-document-lifecycle.webp" alt="화이트와 라이트 그레이 톤의 미니멀 건축 공간, 기하학적 직사각형 개구부와 자연광 그림자가 길게 드리워진 복도와 끝자락의 작은 화분" width="1200" height="675" fetchpriority="high">
+        <figcaption>문서는 생성·보관·변환·백업·파기까지 이어지는 수명주기로 관리해야 사본이 남지 않습니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>문서 유출은 보관 중인 원본보다 <b>잊힌 사본</b>에서 자주 생깁니다. 다운로드 폴더, 메일 첨부, 휴지통, 클라우드 버전 이력, 백업·스냅샷, 변환 중 임시파일이 대표적입니다.</li>
+          <li>파기는 <b>대상 문서·보존 기준 목록화 → 보관 위치별 삭제 → 백업·임시파일 확인 → 기록·점검</b> 순으로 진행하고, 문서 유형(민원·인사·계약·의무기록·학적·연구 등)마다 기준을 정하는 주체와 근거를 먼저 확인합니다.</li>
+          <li>AutoXML Security는 공개 안내 기준 <b>태그(항목) 단위 암호화, ACL 사용자 분류, 열람 조건(지역·시간·횟수), 등급별 키 관리(KMS), 키 전송, 브라우저 암·복호화, Add-on 연동, Meta Blockchain</b>을 문서 수명주기 점검에 연결해 활용할 수 있습니다.</li>
+          <li>문서 삭제·완전 삭제 기능, 키 폐기·자동 로테이션, 보존 연한 자동 관리, 감사 로그 적용 범위·보존 기간, 공인 인증(CC·ISMS 등) 보유 여부, PQC 적용 여부, 가격·성능은 <b>공개 자료로 확인되지 않았습니다.</b> 상담에서 최신 기술 자료를 요청해 확인해 주세요.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">문서 보안은 “어떻게 지킬까”만큼 “언제, 어떻게 지울까”가 중요합니다. 보존 기간이 지난 신청서가 백업에 그대로 남아 있고, 퇴사자의 다운로드 폴더에 계약서 사본이 있으며, PDF를 변환하면서 생긴 임시파일이 서버에 쌓여 있는 식입니다. 이런 사본은 통제 밖에 있지만 원본과 똑같은 내용을 담고 있습니다. 이 글은 기업·공공기관·병원·대학의 문서 보안 담당자가 문서 수명주기와 보존 기준을 정리하고, 보관 위치별로 삭제·파기를 확인하며, AutoXML Security의 공개 기능을 점검표에 연결해 활용하는 방법을 정리한 안내입니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#why">문서 파기는 왜 어려운가요?</a></li>
+          <li><a href="#inventory">보존 기간과 대상 문서는 어떻게 정리하나요?</a></li>
+          <li><a href="#location">보관 위치·형식별로 삭제는 어떻게 다른가요?</a></li>
+          <li><a href="#autoxml">AutoXML Security는 파기·키 관리에서 어떤 역할을 하나요?</a></li>
+          <li><a href="#record">무엇을 남기고 무엇을 남기지 않아야 하나요?</a></li>
+          <li><a href="#checklist">문서 보관·파기 체크리스트 12가지는 무엇인가요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="why">문서 파기는 왜 어려운가요?</h2>
+        <p>문서는 한 번 만들면 한 곳에만 머물지 않습니다. 변환하고, 메일로 보내고, 공유 링크로 전달하고, 백업으로 복제되면서 사본이 늘어납니다. 원본을 지워도 <b>복제된 사본이 남아 있으면 파기는 끝난 것이 아닙니다.</b></p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>파기 후에도 남기 쉬운 사본과 놓치기 쉬운 이유</caption>
+            <thead>
+              <tr>
+                <th scope="col">사본이 남는 지점</th>
+                <th scope="col">예시</th>
+                <th scope="col">놓치기 쉬운 이유</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">생성·출력본</th>
+                <td>PDF·오피스 파일, RDB 조회 결과, 종이 출력물·스캔본</td>
+                <td>업무 부서가 따로 보관하고 문서 관리 대장에는 없음</td>
+              </tr>
+              <tr>
+                <th scope="row">변환 과정</th>
+                <td>PDF·오피스 문서를 AutoXML 보안문서 등으로 변환할 때 생기는 원본·임시파일</td>
+                <td>변환이 끝나면 관심이 끊겨 임시 폴더를 확인하지 않음</td>
+              </tr>
+              <tr>
+                <th scope="row">협업·공유</th>
+                <td>그룹웨어 첨부, 클라우드 드라이브, 메신저 파일, USB·외장 디스크</td>
+                <td>권한 회수·링크 만료 없이 공유된 상태로 남음</td>
+              </tr>
+              <tr>
+                <th scope="row">메일</th>
+                <td>보낸·받은 편지함 첨부, 메일 백업·보관함</td>
+                <td>본문만 삭제하고 첨부·보관함을 확인하지 않음</td>
+              </tr>
+              <tr>
+                <th scope="row">백업·스냅샷·아카이브</th>
+                <td>정기 백업, 가상화 스냅샷, 장기 아카이브</td>
+                <td>복구를 위해 남겨 둔 사본이 보존 기간을 넘겨 유지됨</td>
+              </tr>
+              <tr>
+                <th scope="row">단말·캐시</th>
+                <td>브라우저 다운로드 폴더, 문서 뷰어 캐시, 복사한 임시 파일</td>
+                <td>개인 단말이라 중앙 관리 목록에 없음</td>
+              </tr>
+              <tr>
+                <th scope="row">로그·화면</th>
+                <td>모니터링 화면 저장, 오류 로그에 찍힌 민감 값</td>
+                <td>문서가 아닌 “운영 데이터”로 분류해 점검에서 빠짐</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 표는 문서 파기 시 확인해야 할 사본 경로를 정리한 것이며, 실제 보관 위치는 기관의 시스템 구성과 업무 절차에 따라 달라집니다.</p>
+
+        <div class="callout"><b>파기는 “삭제 버튼”이 아니라 “남은 사본이 없는지 확인하는 절차”입니다.</b> 원본 삭제, 휴지통·버전 이력 확인, 공유 권한 회수, 백업 주기 확인, 임시파일 점검처럼 여러 위치를 함께 봐야 합니다.</div>
+
+        <h2 id="inventory">보존 기간과 대상 문서는 어떻게 정리하나요?</h2>
+        <p>파기를 시작하려면 먼저 <b>무엇을 얼마나 보관할지</b>가 문서 종류별로 정해져 있어야 합니다. 보존 기준은 이 글에서 일괄로 단정할 수 없고, 관련 법령과 기관 내부 규정, 계약 조건에서 정하는 사항입니다. 담당자는 문서 유형별로 기준의 근거와 확인 주체를 목록화해 두어야 합니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>문서 유형별 보존 기준을 정리할 때 확인할 항목</caption>
+            <thead>
+              <tr>
+                <th scope="col">문서 유형 예시</th>
+                <th scope="col">기준을 정하는 주체·근거</th>
+                <th scope="col">함께 확인할 것</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">민원·상담 신청서, 첨부 서류</th>
+                <td>기관 개인정보 처리 방침, 민원·상담 관련 규정</td>
+                <td>접수·처리 완료 시점, 개인정보 항목, 위탁 보관 여부</td>
+              </tr>
+              <tr>
+                <th scope="row">인사·급여·징계·복무 기록</th>
+                <td>노동·인사 관련 법령과 기관 인사 규정</td>
+                <td>재직·퇴직 후 보존 기간, 열람 가능 부서, 임금·개인정보 항목</td>
+              </tr>
+              <tr>
+                <th scope="row">계약·발주·정산·세금 서류</th>
+                <td>상법·세법 등 관련 법령과 계약 조건</td>
+                <td>계약 종료 후 보존 기간, 감사·분쟁 대비 증빙, 첨부 견적·인보이스</td>
+              </tr>
+              <tr>
+                <th scope="row">의무기록·진단서·검사 결과</th>
+                <td>의료 관련 법령과 병원 내부 규정</td>
+                <td>환자 식별 항목, 보존 기간, 연구·통계 활용 시 비식별 처리</td>
+              </tr>
+              <tr>
+                <th scope="row">학적·증명서·장학·연구비 문서</th>
+                <td>교육·학사 관련 법령과 대학 규정</td>
+                <td>학생 개인정보 항목, 발급 이력, 연구 데이터 보관 조건</td>
+              </tr>
+              <tr>
+                <th scope="row">연구·임상·통계 데이터</th>
+                <td>연구 계획·윤리·IRB 등 연구 관리 규정, 위탁 계약</td>
+                <td>동의 범위, 익명·가명 처리, 파기 시점·방법</td>
+              </tr>
+              <tr>
+                <th scope="row">임시·참고·초안 문서</th>
+                <td>기관 문서 관리 규정</td>
+                <td>업무 종료 후 즉시 파기 대상 여부, drafts·공유 링크</td>
+              </tr>
+              <tr>
+                <th scope="row">접속·감사·운영 로그</th>
+                <td>기관 보안 정책, 관련 인증·법령 기준</td>
+                <td>보존 기간, 민감 값 기록 여부, 접근 권한</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">문서 유형별 보존 기간과 근거 법령은 기관·사업별로 다르므로, 이 글은 특정 보존 연수를 제시하지 않습니다. 관련 법령과 기관 규정, 개인정보·기록물 담당 부서의 확인을 거쳐 목록을 확정하세요.</p>
+
+        <p>목록이 만들어지면 각 문서에 <b>문서명(또는 묶음 이름) · 보관 위치 · 보존 기간 · 파기 예정일 · 담당자</b>를 붙여 관리합니다. 이렇게 하면 “언제 무엇을 지울지”가 달력과 대장에 남아 담당자가 바뀌어도 이어집니다.</p>
+
+        <h2 id="location">보관 위치·형식별로 삭제는 어떻게 다른가요?</h2>
+        <p>같은 문서라도 종이, 파일, 메일, 클라우드, 백업, 보안문서에서 남는 사본과 확인 방법이 다릅니다. 보관 위치별로 <b>삭제 후에도 남을 수 있는 곳</b>까지 점검해야 합니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>보관 위치·형식별 삭제·파기 확인표</caption>
+            <thead>
+              <tr>
+                <th scope="col">보관 위치·형식</th>
+                <th scope="col">남기 쉬운 사본</th>
+                <th scope="col">삭제·파기 시 확인</th>
+                <th scope="col">남길 기록</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">종이 문서</th>
+                <td>복사본·스캔본·부서 보관함</td>
+                <td>복구할 수 없는 방식(파쇄·소각 등)으로 파기, 외부 파기 위탁 시 완료 확인</td>
+                <td>파기 대장(문서명·수량·일시·방법·담당자)</td>
+              </tr>
+              <tr>
+                <th scope="row">일반 PDF·오피스 파일</th>
+                <td>다운로드 폴더, 휴지통, 버전 이력, 동기화 폴더</td>
+                <td>파일 삭제 후 휴지통·버전 이력·클라우드 동기화 사본까지 확인</td>
+                <td>삭제 일시·대상·담당자</td>
+              </tr>
+              <tr>
+                <th scope="row">이메일·첨부파일</th>
+                <td>보낸·받은 편지함, 첨부, 메일 보관함·백업</td>
+                <td>본문과 첨부를 함께 삭제하고 보관함·백업 정책 확인</td>
+                <td>삭제 대상·일시, 예외 보관 사유</td>
+              </tr>
+              <tr>
+                <th scope="row">그룹웨어·클라우드·공유 링크</th>
+                <td>외부 공유 링크, 공유 권한, 소유자 변경 파일</td>
+                <td>권한 회수·링크 만료, 파일 소유자·공유 범위 확인</td>
+                <td>권한 회수·링크 만료 기록</td>
+              </tr>
+              <tr>
+                <th scope="row">백업·스냅샷·아카이브</th>
+                <td>복구용 사본, 장기 보관본</td>
+                <td>백업 보존 주기와 삭제 시점 확인, 백업 키 분리 여부 확인</td>
+                <td>백업 목록·삭제 기록·복구 시험 결과</td>
+              </tr>
+              <tr>
+                <th scope="row">임시파일·캐시·변환본</th>
+                <td>문서 변환 중 생성된 파일, 뷰어 캐시, 열람용 내려받기본</td>
+                <td>변환·열람 후 임시 폴더와 캐시 정리 여부 점검</td>
+                <td>점검 결과·담당자</td>
+              </tr>
+              <tr>
+                <th scope="row">AutoXML 보안문서</th>
+                <td>암호문 저장본, 복호화에 쓰인 키·권한</td>
+                <td>문서 삭제와 함께 키 접근 권한·열람 조건을 확인. 세부 삭제 기능은 공개 자료 미확인</td>
+                <td>권한·키 관리 기록</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">삭제 도구·방식의 세부 사양은 기관의 시스템 구성과 계약에 따라 달라집니다. 저장소·백업에서 파일이 물리적으로 덮어써지는지 여부와 백업 삭제 주기는 시스템 관리자·공급사에 확인해야 합니다.</p>
+
+        <div class="callout callout--info"><b>변환 전 원본을 먼저 보세요.</b> PDF·오피스 문서를 보안문서로 변환한 뒤에도 원본 파일이 변환 서버·임시 폴더·담당자 PC에 남아 있으면 보호 효과가 줄어듭니다. 변환 지점과 원본 처리 절차를 함께 점검하세요.</div>
+
+        <h2 id="autoxml">AutoXML Security는 파기·키 관리에서 어떤 역할을 하나요?</h2>
+        <p>AutoXML Security는 문서 전체가 아니라 민감한 태그(항목)만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하며, 서버와 저장소에는 암호문 상태로 저장하는 문서·데이터 보안 솔루션입니다. 파기·수명주기 관점에서는 아래 공개 기능을 점검표에 연결해 활용할 수 있습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>AutoXML Security 공개 기능과 문서 수명주기 점검 연결</caption>
+            <thead>
+              <tr>
+                <th scope="col">공개 기능</th>
+                <th scope="col">문서 파기·수명주기에서 활용할 수 있는 지점</th>
+                <th scope="col">공개 자료로 확인되지 않는 부분</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">태그(항목) 단위 암호화</th>
+                <td>저장소·서버에 민감 항목이 암호문으로 남아, 백업·임시파일이 새더라도 원문 노출을 줄임</td>
+                <td>문서 삭제·완전 삭제 기능의 지원 범위</td>
+              </tr>
+              <tr>
+                <th scope="row">ACL 사용자 분류 제한</th>
+                <td>퇴직·인사이동·위탁 계약 종료 시 권한을 회수해 열람 차단</td>
+                <td>권한 회수·만료의 자동화 범위</td>
+              </tr>
+              <tr>
+                <th scope="row">열람 조건(지역·시간·횟수)</th>
+                <td>보존 기간이 지난 문서의 열람을 시간 조건 등으로 제한하는 설계</td>
+                <td>보존 기간 만료 시 자동 차단 기능 여부</td>
+              </tr>
+              <tr>
+                <th scope="row">등급별 키 관리(KMS)·키 전송</th>
+                <td>키 등급별로 접근 주체를 나누고, 키 접근 권한을 최소화해 관리</td>
+                <td>키 폐기·자동 교체(로테이션) 기능과 주기</td>
+              </tr>
+              <tr>
+                <th scope="row">브라우저 암·복호화</th>
+                <td>복호화가 사용자 브라우저에서 이뤄져 서버·저장소에 평문 저장을 줄임</td>
+                <td>백업본·임시파일·로그의 암호화 여부</td>
+              </tr>
+              <tr>
+                <th scope="row">Add-on 연동</th>
+                <td>기존 ERP·EMR·그룹웨어·전자결재는 그대로 두고 PDF·오피스·RDB 변환 또는 웹 폼 생성 지점에 적용</td>
+                <td>변환 후 원본 파일의 자동 삭제 여부</td>
+              </tr>
+              <tr>
+                <th scope="row">Meta Blockchain</th>
+                <td>문서 이력 기록 기능으로 제공되는 범위에서 변경·열람 이력 관리에 활용 검토</td>
+                <td>파기 증빙과의 연계 방식·기록 항목</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">기능 명칭은 3K소프트 공개 안내(2026년 12월 28일 기준)를 따랐습니다. 문서 삭제·파기·키 폐기·보존 연한 자동 관리, 감사 로그 적용 범위·보존 기간, 공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았으므로 상담에서 최신 기술 자료를 요청해 확인해 주세요.</p>
+
+        <div class="callout"><b>암호화는 파기를 대신하지 않습니다.</b> 태그 단위 암호화는 저장소·백업이 유출됐을 때 원문 노출을 줄이는 계층입니다. 보존 기간이 끝난 문서와 사본은 계획대로 삭제해야 하며, 키 접근 권한·열람 조건·ACL도 함께 회수해야 합니다. 세션 탈취, 정상 권한을 가진 내부자, 화면 캡처는 별도의 통제(다중 인증·EDR·출력 통제 등)로 보완해야 합니다.</div>
+
+        <p>문서 교환 단계의 유출 경로는 <a href="multi-agency-document-exchange-third-party-leak-checklist.html">병원·대학·지자체 협력사 문서 교환의 제3자 유출 경로</a>에서, 연간 점검 일정과 인수인계는 <a href="document-security-annual-review-calendar-handover-checklist.html">문서 보안 연간 점검 캘린더</a>에서 이어서 다뤘습니다.</p>
+
+        <h2 id="record">무엇을 남기고 무엇을 남기지 않아야 하나요?</h2>
+        <p>파기는 “지웠다”는 사실을 증명할 수 있어야 하고, 동시에 그 기록에 민감 정보가 다시 남지 않아야 합니다. 남길 기록과 남기지 말 것의 경계를 정해 두세요.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>파기 기록으로 남길 것과 남기지 말 것</caption>
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">남길 기록</th>
+                <th scope="col">남기지 말 것</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">파기 대장</th>
+                <td>문서명·유형, 파기 일시·방법·수량, 담당자·확인자</td>
+                <td>주민등록번호·연락처 등 민감 원문 값</td>
+              </tr>
+              <tr>
+                <th scope="row">키·인증 관리</th>
+                <td>키 목록·등급·보관 위치, 접근·회수 기록</td>
+                <td>비밀번호·키 값 자체를 문서에 적어 두기</td>
+              </tr>
+              <tr>
+                <th scope="row">백업 관리</th>
+                <td>백업 목록·주기, 삭제·복구 시험 결과</td>
+                <td>암호화되지 않은 평문 백업 사본</td>
+              </tr>
+              <tr>
+                <th scope="row">위탁 파기</th>
+                <td>위탁 범위·완료 확인 결과·계약 조건</td>
+                <td>완료 확인 없는 구두 위탁</td>
+              </tr>
+              <tr>
+                <th scope="row">사고·조치 기록</th>
+                <td>접근 차단·권한 회수·삭제 조치 이력</td>
+                <td>삭제된 개인정보의 복사본·임시 저장</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">파기 기록의 보존 기간·형식은 기관의 기록물·개인정보 관리 규정에 따라 정합니다.</p>
+
+        <h2 id="checklist">문서 보관·파기 체크리스트 12가지는 무엇인가요?</h2>
+        <p>보존 기간이 끝난 문서를 정리하거나 파기 절차를 점검할 때 아래 열두 가지를 확인해 보세요.</p>
+
+        <div class="checklist">
+          <h3>문서 보관·파기 수명주기 체크리스트</h3>
+          <ul>
+            <li>문서 유형별 보존 기준과 근거(법령·기관 규정·계약)를 확인해 목록에 적었는가</li>
+            <li>문서마다 보관 위치·보존 기간·파기 예정일·담당자를 지정했는가</li>
+            <li>파기 대상의 원본과 복사본·부서 보관본을 함께 확인했는가</li>
+            <li>종이 문서는 복구할 수 없는 방식으로 파기하고 대장에 남겼는가</li>
+            <li>파일 삭제 후 휴지통·버전 이력·동기화 폴더까지 확인했는가</li>
+            <li>메일 첨부·보관함·메신저로 전달된 사본을 확인했는가</li>
+            <li>클라우드·그룹웨어 공유 링크와 권한을 회수·만료 처리했는가</li>
+            <li>변환 과정의 원본·임시파일·캐시에 민감 값이 남지 않았는가</li>
+            <li>백업·스냅샷·아카이브의 보존 주기와 삭제 시점을 확인했는가</li>
+            <li>AutoXML 보안문서의 삭제·키 접근 권한·열람 조건을 확인했는가</li>
+            <li>키 목록·등급·보관 위치·접근 기록을 비밀값 없이 남겼는가</li>
+            <li>파기·권한 회수·백업 삭제 기록과 담당자 확인을 남겼는가</li>
+          </ul>
+        </div>
+
+        <div class="post-cta">
+          <h2>기관의 문서 보관·파기 점검 항목을 함께 정리해 드립니다</h2>
+          <p>보관 중인 문서 유형과 처리 부서, 현재 사용 중인 ERP·그룹웨어·전자결재, 백업·변환 방식과 우려되는 유출 경로를 알려 주시면 AutoXML Security 적용 범위와 함께 문서 수명주기·파기 점검표 초안을 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>문서는 몇 년간 보관해야 하나요?</summary>
+          <div class="answer">문서 유형에 따라 관련 법령과 기관 규정, 계약 조건이 다르므로 이 글이 일괄된 보존 연수를 제시하지는 않습니다. 민원·인사·계약·의무기록·학적·연구 문서 등 유형별로 기준의 근거와 확인 주체를 목록화하고, 관련 법령과 기관의 기록물·개인정보 담당 부서에 확인해 확정하세요. 보존 기간이 지난 문서는 파기 예정일과 담당자를 정해 대장에 남기는 것이 좋습니다.</div>
+        </details>
+        <details>
+          <summary>삭제 버튼을 누르면 완전히 파기되나요?</summary>
+          <div class="answer">아닙니다. 파일을 삭제해도 휴지통, 버전 이력, 클라우드 동기화 사본, 메일 첨부, 백업·스냅샷, 변환 중 임시파일, 단말의 다운로드 폴더에 사본이 남을 수 있습니다. 원본과 함께 이런 위치를 점검해야 하며, 실제로 물리적 삭제가 이뤄지는지와 백업 삭제 주기는 시스템 구성·계약에 따라 다르므로 시스템 관리자와 공급사에 확인해야 합니다.</div>
+        </details>
+        <details>
+          <summary>백업에 남은 사본은 어떻게 처리하나요?</summary>
+          <div class="answer">백업은 복구를 위해 일정 주기 동안 유지되므로, 백업 보존 주기와 삭제 시점을 먼저 확인하고 주기가 끝난 백업은 계획대로 삭제·교체합니다. 백업 키가 본 저장소와 분리돼 있는지, 백업에 평문이 남지 않는지, 복구 시험이 가능한지도 함께 점검하세요. 백업에서 특정 문서만 골라 지우는 방식은 시스템·계약에 따라 다르므로 공급사와 확인해야 합니다.</div>
+        </details>
+        <details>
+          <summary>AutoXML Security로 문서를 완전히 삭제할 수 있나요?</summary>
+          <div class="answer">문서 삭제·완전 삭제 기능의 세부 사양, 키 폐기·자동 로테이션, 보존 연한 자동 관리 기능은 공개 자료로 확인되지 않았습니다. AutoXML Security는 태그 단위 암호화로 저장소·백업의 원문 노출을 줄이고, ACL·열람 조건·등급별 키 관리(KMS)로 열람 권한을 통제하는 계층으로 활용할 수 있습니다. 삭제·파기 기능의 지원 범위는 상담에서 최신 기술 자료로 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>공인 인증이나 감사 로그, 가격은 확인되나요?</summary>
+          <div class="answer">공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 감사 로그의 적용 범위·보존 기간, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았습니다. 도입·운영 점검 시 상담에서 최신 기술 자료와 인증 현황, 로그·키 관리 구조를 요청해 확인해 주세요.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공식 자료: AutoXML 보안 기술 포스터(개인정보 보안), AutoXML Security 공개 안내의 5단계 보안(PKI 인증 기반·애플리케이션 기반 암호·인증 서버 인증 옵션·ACL 사용자 분류 제한·AutoXML 문서 기반 보안), 태그 단위 암호화, 브라우저 암·복호화, 열람 조건(지역·시간·횟수), 등급별 키 관리(KMS), 키 전송, Meta Blockchain, Add-on 연동.</li>
+          <li>문서 삭제·완전 삭제 기능, 키 폐기·자동 교체 주기, 보존 연한 자동 관리, 감사 로그 적용 범위·보존 기간, 공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았으므로 상담에서 최신 기술 자료를 요청해 주세요.</li>
+          <li>문서 유형별 보존 기간과 파기 방법은 관련 법령·기관 규정·계약에 따라 달라지므로, 이 글은 특정 보존 연수나 법적 기준을 제시하지 않으며 법률 자문이 아닙니다. 개인정보 수집·보존·파기·위탁 의무는 관련 법령과 기관 규정, 전문가 확인을 거쳐 적용해 주세요.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 28일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+</article>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

@@ -15,9 +15,16 @@
   </url>
   <url>
     <loc>https://3ksoft.kr/blog/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3ksoft.kr/blog/document-retention-disposal-lifecycle-checklist.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://3ksoft.kr/assets/img/blog/white-architecture-document-lifecycle.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://3ksoft.kr/blog/document-security-annual-review-calendar-handover-checklist.html</loc>
