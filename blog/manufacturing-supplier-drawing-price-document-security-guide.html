@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제조 협력사 도면·단가·발주서 문서 보안 가이드: 부품사별 열람 범위와 태그 단위 암호화 체크리스트 12가지 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="제조 기업이 1·2차 협력사와 도면·BOM·단가·발주서·품질 성적서를 주고받을 때 생기는 유출 경로를 정리했습니다. 문서 유형별 민감 항목, 협력사 유형별 열람 범위 설계, AutoXML Security의 태그 단위 암호화·ACL·열람 조건·KMS 연결, 체크리스트 12가지와 FAQ를 담았습니다.">
+<meta name="keywords" content="제조 문서 보안, 협력사 문서 보안, 도면 유출, 단가 유출, 발주서 보안, 협력사 포털 보안, SCM 문서 보안, 태그 단위 암호화, AutoXML Security, ACL, 열람 조건, KMS, EDI, 부품사, 3K소프트">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/manufacturing-supplier-drawing-price-document-security-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="제조 협력사 도면·단가·발주서 문서 보안 가이드: 부품사별 열람 범위와 태그 단위 암호화 체크리스트 12가지">
+<meta property="og:description" content="도면·BOM·단가·발주서·품질 성적서의 유출 경로와 문서 유형별 민감 항목, 협력사별 열람 범위, AutoXML Security 공개 기능과의 연결, 체크리스트를 정리했습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/manufacturing-supplier-drawing-price-document-security-guide.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/blog/supplier-document-flow-isometric.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-29T11:15:00+09:00">
+<meta property="article:modified_time" content="2026-12-29T11:15:00+09:00">
+<meta property="article:section" content="제조·협력사 문서 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="제조 협력사 도면·단가·발주서 문서 보안 가이드: 부품사별 열람 범위와 태그 단위 암호화 체크리스트 12가지">
+<meta name="twitter:description" content="도면·BOM·단가·발주서·품질 성적서의 유출 경로와 협력사별 열람 범위, AutoXML Security 공개 기능과의 연결, 체크리스트를 정리했습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/blog/supplier-document-flow-isometric.webp">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/manufacturing-supplier-drawing-price-document-security-guide.html#article",
+      "headline": "제조 협력사 도면·단가·발주서 문서 보안 가이드: 부품사별 열람 범위와 태그 단위 암호화 체크리스트 12가지",
+      "description": "제조 기업이 1·2차 협력사와 도면·BOM·단가·발주서·품질 성적서를 주고받을 때 생기는 유출 경로를 정리했습니다. 문서 유형별 민감 항목, 협력사 유형별 열람 범위 설계, AutoXML Security의 태그 단위 암호화·ACL·열람 조건·KMS 연결, 체크리스트 12가지와 FAQ를 담았습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/blog/supplier-document-flow-isometric.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-29T11:15:00+09:00",
+      "dateModified": "2026-12-29T11:15:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "제조·협력사 문서 보안",
+      "keywords": "제조 문서 보안, 협력사 문서 보안, 도면 유출, 단가 유출, 발주서 보안, 협력사 포털 보안, SCM 문서 보안, 태그 단위 암호화, AutoXML Security, ACL, 열람 조건, KMS, EDI, 부품사, 3K소프트",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/manufacturing-supplier-drawing-price-document-security-guide.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "제조 협력사 도면·단가·발주서 보안"
+        },
+        {
+          "@type": "Thing",
+          "name": "협력사별 열람 범위 설계"
+        },
+        {
+          "@type": "Thing",
+          "name": "태그 단위 암호화·ACL·열람 조건"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/manufacturing-supplier-drawing-price-document-security-guide.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "협력사에 도면을 보낼 때 어떤 항목을 암호화해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "핵심 치수·공차·재질·공정 조건처럼 제품 경쟁력에 직결되는 값과 단가·거래처·계약 조건이 우선입니다. 다만 협력사가 납품·품질 업무를 하려면 필요한 값은 읽을 수 있어야 하므로, 문서 전체를 잠그기보다 태그(항목) 단위로 범위를 조정하는 방식이 적합합니다. AutoXML Security는 민감한 태그만 골라 암호화하고 나머지 태그는 원문으로 두어 검색·통계·시스템 연동을 유지합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AutoXML Security를 쓰려면 기존 ERP·SCM을 바꿔야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 안내 기준으로 기존 ERP·EMR·그룹웨어·전자결재는 그대로 두고, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에만 덧대는 Add-on 방식입니다. 기존 시스템을 교체하지 않고 문서가 만들어지고 전달되는 지점에 보안 계층을 추가하는 구조입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "협력사 계정이 유출되면 문서가 그대로 노출되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AutoXML Security는 PKI 인증 기반 보안, 인증 서버에 따른 사용자 인증 옵션, ACL 사용자 분류 제한, 태그 단위 암호화, 열람 조건(지역·시간·횟수), 등급별 키 관리(KMS)를 계층으로 제공합니다. 계정이 유출되더라도 인증·권한·열람 조건·키 관리가 함께 설계돼 있으면 피해 범위를 줄일 수 있지만, 어떤 계층을 실제로 적용했는지에 따라 달라지므로 도입 설계에서 계층별 적용 범위를 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "제조·협력사 분야 공개 구축 사례가 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3K소프트 공개 구축사례 기준으로 현대자동차 SCM 정보망 구축·AutoXML EDI(60개 부품 협력사), 만도 그룹웨어 전자결재·ECM 통합 검색, 엠텍비젼 AutoXML 기반 그룹웨어·EAI·EDI·RosettaNet이 공개돼 있습니다. 구축 범위와 적용 제품은 사업별로 다르며, 최근 도입 실적과 라이브 데모 환경은 상담 시 확인합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공인 인증이나 양자 내성 암호(PQC), 가격은 확인되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 감사 로그의 적용 범위·보존 기간, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았습니다. 도입 검토 시 상담에서 최신 기술 자료와 인증 현황, 로그·키 관리 구조를 요청해 확인해 주세요."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/manufacturing-supplier-drawing-price-document-security-guide.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "제조 협력사 도면·단가·발주서 문서 보안 가이드: 부품사별 열람 범위와 태그 단위 암호화 체크리스트 12가지",
+          "item": "https://3ksoft.kr/blog/manufacturing-supplier-drawing-price-document-security-guide.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>제조·협력사 문서 보안</p>
+        <h1 class="post-title">제조 협력사 도면·단가·발주서 문서 보안 가이드: 부품사별 열람 범위와 태그 단위 암호화 체크리스트 12가지</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-29">2026년 12월 29일</time>
+          <span>읽는 시간 약 12분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/blog/supplier-document-flow-isometric.webp" alt="밝은 톤의 아이소메트릭 일러스트: 공장과 여러 협력사 공장이 점선으로 연결되고, 도면·가격표·발주서 문서 카드의 일부 항목에만 작은 자물쇠 배지가 붙어 있는 모습, 글자 없음" width="1200" height="675" fetchpriority="high">
+        <figcaption>협력사에 도면·단가·발주서를 보낼 때는 문서 전체가 아니라 “협력사가 꼭 봐야 하는 항목만” 열어 주는 설계가 필요합니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>제조 기업의 문서 유출은 <b>도면·BOM(자재명세서)·단가·발주서·품질 성적서</b>처럼 제품과 가격의 핵심 값에서 자주 생깁니다. 1·2차 협력사, 외주 가공처, 검사·인증기관으로 전달되는 과정에서 사본이 퍼집니다.</li>
+          <li>문서 전체를 잠그면 협력사가 납품·품질 업무를 할 수 없으므로, 협력사별로 <b>볼 수 있는 항목과 기간·횟수</b>를 나누는 설계가 필요합니다. AutoXML Security는 문서 전체가 아닌 <b>민감한 태그(항목)만</b> 골라 암호화하고, ACL·열람 조건(지역·시간·횟수)·등급별 키 관리(KMS)로 열람 범위를 통제하는 계층입니다.</li>
+          <li>AutoXML은 기존 ERP·SCM·전자결재를 그대로 두고 PDF·오피스·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 <b>Add-on 방식</b>으로 덧댑니다. 공개 구축 사례로 현대자동차 SCM 정보망·AutoXML EDI(60개 부품 협력사), 만도, 엠텍비젼이 공개돼 있습니다.</li>
+          <li>공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 감사 로그 적용 범위·보존 기간, 도입 가격·기간, 상세 성능·연동 범위는 <b>공개 자료로 확인되지 않았습니다.</b> 상담에서 최신 기술 자료를 요청해 확인해 주세요.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">제조 기업은 제품을 혼자 만들지 않습니다. 도면과 사양을 협력사에 나눠 주고, 견적·단가를 주고받고, 발주서와 품질 성적서를 오가며 제품을 완성합니다. 이 과정에서 오가는 문서 한 장에 설계 노하우와 원가 구조가 함께 담깁니다. 이 글은 제조·부품 기업의 구매·품질·보안 담당자가 협력사와 주고받는 도면·단가·발주서 문서의 유출 경로를 점검하고, 협력사별 열람 범위를 설계하며, AutoXML Security의 공개 기능을 점검표에 연결하는 방법을 정리한 안내입니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#leak">제조 협력사 문서에서는 어떤 유출이 생기나요?</a></li>
+          <li><a href="#types">도면·단가·발주서는 각각 무엇을 보호해야 하나요?</a></li>
+          <li><a href="#scope">협력사별 열람 범위는 어떻게 나누나요?</a></li>
+          <li><a href="#autoxml">AutoXML Security는 어느 지점에서 어떻게 적용되나요?</a></li>
+          <li><a href="#process">발주·품질·납품 단계에서 무엇을 점검하나요?</a></li>
+          <li><a href="#checklist">제조 협력사 문서 보안 체크리스트 12가지는 무엇인가요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="leak">제조 협력사 문서에서는 어떤 유출이 생기나요?</h2>
+        <p>협력사와 주고받는 문서는 “필요한 사람에게만, 필요한 만큼만” 전달돼야 합니다. 그런데 실제 업무에서는 메일 첨부, 메신저, 공유 폴더, USB, 출력물로 문서가 복제되면서 통제 밖으로 나가기 쉽습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>단계별 문서 유출 경로와 생길 수 있는 문제</caption>
+            <thead>
+              <tr>
+                <th scope="col">단계</th>
+                <th scope="col">오가는 문서</th>
+                <th scope="col">생길 수 있는 문제</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">설계·개발</th>
+                <td>도면(CAD·PDF), 사양서, 시험 기준, BOM</td>
+                <td>다른 거래처·경쟁사로 도면이 넘어가 유사품 제작에 활용됨</td>
+              </tr>
+              <tr>
+                <th scope="row">견적·단가 협의</th>
+                <td>견적서, 단가표, 원가 구성, 납기 조건</td>
+                <td>단가·마진 구조가 협력사 간에 공유되거나 타사 견적에 인용됨</td>
+              </tr>
+              <tr>
+                <th scope="row">발주·납품</th>
+                <td>발주서, 납품서, 거래명세서, 물류·재고 자료</td>
+                <td>거래처·물량·납기 정보가 외부로 흘러 거래 조건 협상에 악용됨</td>
+              </tr>
+              <tr>
+                <th scope="row">품질·검사</th>
+                <td>검사 성적서, 불량 분석, 클레임 기록</td>
+                <td>품질 이슈·공정 조건이 외부로 노출되어 신뢰·계약에 영향</td>
+              </tr>
+              <tr>
+                <th scope="row">외주 가공</th>
+                <td>가공 도면, 공정 조건, 금형·치공구 자료</td>
+                <td>외주처에 넘긴 자료가 재하청·전용되는 문제</td>
+              </tr>
+              <tr>
+                <th scope="row">검사·인증·심사</th>
+                <td>인증 제출 문서, 감사 증빙, 시험 데이터</td>
+                <td>심사 목적 외 보관·재사용으로 범위를 넘는 노출</td>
+              </tr>
+              <tr>
+                <th scope="row">거래 종료·퇴직</th>
+                <td>과거 도면·단가·계약 문서, 개인 메일·단말 사본</td>
+                <td>거래가 끝난 뒤에도 열람·다운로드가 가능한 상태로 남음</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 표는 제조·협력사 문서 교환에서 일반적으로 살펴야 할 유출 경로를 단계별로 정리한 것이며, 특정 기업이나 사건을 지칭하지 않습니다.</p>
+
+        <div class="callout"><b>협력사 문서 보안의 핵심은 “문서를 못 보게 하는 것”이 아니라 “볼 범위를 정하는 것”입니다.</b> 품질·납품 업무에 꼭 필요한 값은 열어 주고, 단가·원가·타 거래처 정보처럼 민감한 항목은 분리해 통제해야 업무가 멈추지 않습니다.</div>
+
+        <h2 id="types">도면·단가·발주서는 각각 무엇을 보호해야 하나요?</h2>
+        <p>문서마다 민감한 항목이 다릅니다. 아래 표는 문서 유형별로 보호해야 할 항목과, 검색·통계·연동을 위해 원문으로 둘 수 있는 항목을 구분한 것입니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>문서 유형별 민감 항목과 원문 유지 항목</caption>
+            <thead>
+              <tr>
+                <th scope="col">문서 유형</th>
+                <th scope="col">보호가 필요한 민감 항목 예시</th>
+                <th scope="col">원문 유지가 필요한 항목(검색·통계·연동)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">도면·사양서(CAD·PDF)</th>
+                <td>핵심 치수·공차, 재질·열처리 조건, 공정 순서, 금형·치공구 설계</td>
+                <td>도번·품명·버전·작성일·승인 상태</td>
+              </tr>
+              <tr>
+                <th scope="row">BOM·자재명세서</th>
+                <td>부품 단가, 공급사 배정, 대체 부품·원산지</td>
+                <td>품목 코드, 수량, 단위, 적용 모델</td>
+              </tr>
+              <tr>
+                <th scope="row">견적·단가표</th>
+                <td>단가·원가 구성, 마진, 할인 조건, 경쟁 견적</td>
+                <td>견적 번호, 품목, 수량, 유효기간</td>
+              </tr>
+              <tr>
+                <th scope="row">발주서·계약서</th>
+                <td>거래 단가, 결제 조건, 위약·손해배상 조항, 타 거래처 정보</td>
+                <td>발주 번호, 납기, 품목, 수량, 진행 상태</td>
+              </tr>
+              <tr>
+                <th scope="row">품질 성적서·검사 기록</th>
+                <td>불량 원인·공정 조건, 특정 거래처의 품질 이슈, 시험 노하우</td>
+                <td>로트 번호, 검사일, 합격·불합격 여부, 수량</td>
+              </tr>
+              <tr>
+                <th scope="row">납품·물류·재고 자료</th>
+                <td>거래처별 물량, 출하 계획, 재고 수준, 운송 조건</td>
+                <td>납품 번호, 입출고 일자, 수량, 창고 코드</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 표는 문서 유형별로 일반적으로 구분하는 민감 항목 예시이며, 기관의 업무·계약·제품 특성에 따라 보호 대상은 달라집니다.</p>
+
+        <p>같은 발주서라도 구매 담당자에게는 단가와 결제 조건이, 품질 담당자에게는 납기와 검사 항목이, 협력사에게는 자기 발주 건의 품목·수량·납기만 보여야 합니다. 이렇게 <b>한 문서 안에서도 사람마다 보여 줄 항목이 다른 것</b>이 태그 단위 통제가 필요한 이유입니다.</p>
+
+        <h2 id="scope">협력사별 열람 범위는 어떻게 나누나요?</h2>
+        <p>협력사 유형에 따라 볼 수 있는 문서와 항목을 나눕니다. 아래 표는 열람 범위 설계의 예시이며, 실제 권한은 계약·업무 분장·조직 구조에 맞춰 조정해야 합니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>협력사·담당자 유형별 열람 범위 설계 예시</caption>
+            <thead>
+              <tr>
+                <th scope="col">대상</th>
+                <th scope="col">열람 허용 예시</th>
+                <th scope="col">제한할 항목 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1차 협력사(직접 납품)</th>
+                <td>자사 발주 건의 도면·사양·납기·검사 기준, 품질 성적서</td>
+                <td>타 거래처 단가, 전체 BOM, 타 협력사 정보, 원가 구성</td>
+              </tr>
+              <tr>
+                <th scope="row">2·3차 협력사(재하청)</th>
+                <td>재하청에 필요한 최소 도면·공정 조건, 일정</td>
+                <td>최종 조립 도면 전체, 고객사 정보, 단가·계약 조건</td>
+              </tr>
+              <tr>
+                <th scope="row">외주 가공처</th>
+                <td>가공 공정에 필요한 치수·공차·재질, 검사 기준</td>
+                <td>설계 의도·노하우, 타 공정 도면, 견적·단가</td>
+              </tr>
+              <tr>
+                <th scope="row">검사·인증·심사 기관</th>
+                <td>심사 목적의 시험 성적서, 인증 제출 문서</td>
+                <td>단가·계약·거래처 정보, 심사 목적 외 도면</td>
+              </tr>
+              <tr>
+                <th scope="row">내부 구매·영업</th>
+                <td>견적·단가·발주 현황(업무 범위에 맞는 등급)</td>
+                <td>설계 핵심 도면·공정 조건 등 직무 외 정보</td>
+              </tr>
+              <tr>
+                <th scope="row">내부 생산·품질</th>
+                <td>도면·공정 조건, 검사 기록, 불량 분석</td>
+                <td>단가·계약 조건, 타 거래처 견적</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">열람 범위는 기관의 계약·업무 분장·조직에 따라 달라지므로, 위 예시는 출발점으로 활용하고 실제 권한표는 부서별 협의로 확정하세요.</p>
+
+        <p>권한을 나눌 때는 <b>사람(역할) · 항목(태그) · 조건(시간·지역·횟수)</b>의 세 가지를 함께 정합니다. 같은 협력사라도 납품 기간이 끝나면 열람이 멈춰야 하고, 해외 협력사·외주처는 정해진 지역·기간 안에서만 열람하게 할 수 있습니다. AutoXML Security 공개 안내의 <b>ACL 사용자 분류 제한</b>과 <b>열람 조건(지역·시간·횟수)</b>이 이 설계를 돕는 계층입니다.</p>
+
+        <h2 id="autoxml">AutoXML Security는 어느 지점에서 어떻게 적용되나요?</h2>
+        <p>AutoXML Security는 문서 전체가 아니라 <b>민감한 태그(항목)만 골라 암호화</b>합니다. 주민등록번호·진단명·전화번호처럼 보호가 필요한 항목에만 자물쇠를 걸고, 나머지 태그는 원문으로 두어 검색·통계·시스템 연동을 유지하는 방식입니다. 암·복호화는 사용자의 웹 브라우저에서 이뤄지고, 서버와 저장소에는 암호문 상태로 저장됩니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>AutoXML Security 5단계 보안과 제조 협력사 문서에서의 역할</caption>
+            <thead>
+              <tr>
+                <th scope="col">단계</th>
+                <th scope="col">공개 안내 내용</th>
+                <th scope="col">협력사 문서에서 확인할 점</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1. PKI 인증 기반 보안</th>
+                <td>PKI(공개키 기반) 인증으로 사용자와 시스템의 신원을 확인</td>
+                <td>협력사·내부 계정이 누구인지 확인하고 인증서 관리·폐기를 정하는지</td>
+              </tr>
+              <tr>
+                <th scope="row">2. 애플리케이션 기반 암호 보안</th>
+                <td>업무 애플리케이션 수준에서 적용되는 암호 보안 계층</td>
+                <td>ERP·SCM·그룹웨어 등 문서가 오가는 애플리케이션에 적용되는지</td>
+              </tr>
+              <tr>
+                <th scope="row">3. 인증 서버 인증 옵션</th>
+                <td>기관의 인증 서버 정책에 맞춰 사용자 인증 옵션 선택</td>
+                <td>기존 사내 인증(SSO·LDAP 등)과 연동 가능한지</td>
+              </tr>
+              <tr>
+                <th scope="row">4. ACL 사용자 분류 제한</th>
+                <td>사용자를 분류해 열람 범위를 제한</td>
+                <td>협력사·부서·역할별로 문서와 항목을 나눌 수 있는지</td>
+              </tr>
+              <tr>
+                <th scope="row">5. AutoXML 문서 기반 보안</th>
+                <td>문서 자체에 적용되는 보안으로, 태그 단위 암호화가 해당</td>
+                <td>도면 치수·단가·계약 조건 등 민감 태그만 골라 암호화할 수 있는지</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">3K소프트 공개 안내의 5단계 보안을 기준으로 정리했습니다. 각 단계의 세부 사양과 연동 범위는 상담에서 확인해 주세요.</p>
+
+        <p>추가로 공개 안내 기준 <b>열람 조건(지역·시간·횟수)</b>, <b>등급별 키 관리(KMS)</b>, <b>키 전송</b>, <b>Meta Blockchain</b>, <b>Add-on 연동</b>이 제공됩니다. 도입 방식은 <b>기존 ERP·SCM·그룹웨어·전자결재를 그대로 두고</b>, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에만 덧대는 Add-on 방식입니다. 기존 시스템 교체 없이 문서가 만들어지고 전달되는 지점에 보안 계층을 추가하는 구조로, <a href="autoxml-legacy-addon-security-guide.html">기존 시스템 교체 없이 XML 보안 적용하는 법</a>에서 더 다뤘습니다.</p>
+
+        <div class="callout callout--info"><b>태그 단위 통제와 다른 계층을 함께 봐야 합니다.</b> 경계 보안(방화벽·EDR)을 대체하는 것이 아니라, 해킹·유출이 일어나도 민감 태그가 암호문으로 남도록 하는 계층입니다. DRM·DLP와의 역할 비교는 <a href="drm-vs-dlp-vs-autoxml-hacking-defense.html">DRM vs DLP vs AutoXML 비교</a>를, 태그 단위 암호화의 동작은 <a href="autoxml-tag-value-encryption-security-engine.html">태그·값 암호화 엔진</a>을, 열람 조건은 <a href="document-access-control-time-region-count.html">열람 조건(시간·지역·횟수)</a>에서 이어서 볼 수 있습니다.</div>
+
+        <h2 id="process">발주·품질·납품 단계에서 무엇을 점검하나요?</h2>
+        <p>문서 보안은 시스템을 도입하는 것으로 끝나지 않습니다. 각 단계에서 누가 어떤 문서를 주고받고, 그 기록이 남는지를 함께 봐야 합니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>단계별 점검 항목과 남길 기록</caption>
+            <thead>
+              <tr>
+                <th scope="col">단계</th>
+                <th scope="col">확인할 것</th>
+                <th scope="col">남길 기록</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">견적 접수 전</th>
+                <td>제공할 도면·사양의 범위, 단가 항목 분리, 비밀유지 계약(NDA) 여부</td>
+                <td>제공 문서 목록·제공일·담당자·회수 기한</td>
+              </tr>
+              <tr>
+                <th scope="row">발주</th>
+                <td>발주서 내 타 거래처·단가 항목 분리, 협력사별 열람 범위 반영</td>
+                <td>발주 번호·적용 권한·열람 조건·발주 담당자</td>
+              </tr>
+              <tr>
+                <th scope="row">납품·검수</th>
+                <td>납품서·검사 성적서의 불필요한 정보 제거, 반출·출력 통제</td>
+                <td>검수일·제출 문서·합격 여부·이상 시 조치</td>
+              </tr>
+              <tr>
+                <th scope="row">품질·클레임</th>
+                <td>불량 분석·공정 조건의 공유 범위, 대상별 문서 분리</td>
+                <td>이슈 번호·공유 대상·시정 조치·종결일</td>
+              </tr>
+              <tr>
+                <th scope="row">외주 가공·재하청</th>
+                <td>재하청 시 추가 제공 자료의 승인 절차와 최소 범위</td>
+                <td>재하청 승인 문서·제공 자료 목록·기간</td>
+              </tr>
+              <tr>
+                <th scope="row">거래 종료·퇴직</th>
+                <td>계정·키 회수, 보관 문서 반환·삭제 확인, 열람 차단</td>
+                <td>회수일·회수 항목·확인자·잔여 열람 여부 점검 결과</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">단계별 점검 항목은 기관의 구매·품질·보안 절차에 맞춰 조정하세요. 다기관·협력사 문서 교환의 유출 경로는 <a href="multi-agency-document-exchange-third-party-leak-checklist.html">병원·대학·지자체 협력사 문서 교환의 제3자 유출 경로</a>에서 더 다뤘습니다.</p>
+
+        <h2 id="checklist">제조 협력사 문서 보안 체크리스트 12가지는 무엇인가요?</h2>
+        <p>협력사와 문서를 주고받기 전에 아래 열두 가지를 확인해 보세요.</p>
+
+        <div class="checklist">
+          <h3>제조 협력사 문서 보안 체크리스트</h3>
+          <ul>
+            <li>협력사·부서·역할별로 볼 수 있는 문서와 항목을 표로 정리했는가</li>
+            <li>도면·BOM·단가·발주서·품질 성적서마다 보호할 민감 항목을 표시했는가</li>
+            <li>문서 전체가 아니라 민감한 태그(항목)만 골라 암호화하는 범위를 정했는가</li>
+            <li>협력사별 열람 조건(시간·지역·횟수)과 거래 종료 후 차단 시점을 정했는가</li>
+            <li>PKI 인증·인증 서버 옵션·ACL 사용자 분류를 기관 인증 체계와 연결했는가</li>
+            <li>기존 ERP·SCM·전자결재를 유지하고 문서 변환·웹 폼 생성 지점에 Add-on으로 적용했는가</li>
+            <li>암·복호화가 사용자 브라우저에서 이뤄지고 서버·저장소에 암호문으로 저장되는지 확인했는가</li>
+            <li>등급별 키 관리(KMS)·키 전송 절차와 키 접근 권한을 정했는가</li>
+            <li>견적·발주·납품·클레임 단계에서 타 거래처 정보와 단가가 분리되는지 확인했는가</li>
+            <li>외주 가공·재하청 시 추가 제공 자료의 승인 절차와 제공 목록을 남겼는가</li>
+            <li>거래 종료·퇴직 시 계정 회수·문서 반환·열람 차단을 확인했는가</li>
+            <li>제공 문서 목록·제공일·회수 기한·담당자를 기록으로 남겼는가</li>
+          </ul>
+        </div>
+
+        <div class="post-cta">
+          <h2>협력사 문서의 열람 범위를 함께 정리해 드립니다</h2>
+          <p>협력사와 주고받는 문서 유형(도면·BOM·단가·발주서·품질 성적서)과 사용 중인 ERP·SCM·EDI, 우려되는 유출 경로를 알려 주시면 AutoXML Security 적용 범위와 협력사별 열람 범위 초안을 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>협력사에 도면을 보낼 때 어떤 항목을 암호화해야 하나요?</summary>
+          <div class="answer">핵심 치수·공차·재질·공정 조건처럼 제품 경쟁력에 직결되는 값과 단가·거래처·계약 조건이 우선입니다. 다만 협력사가 납품·품질 업무를 하려면 필요한 값은 읽을 수 있어야 하므로, 문서 전체를 잠그기보다 태그(항목) 단위로 범위를 조정하는 방식이 적합합니다. AutoXML Security는 민감한 태그만 골라 암호화하고 나머지 태그는 원문으로 두어 검색·통계·시스템 연동을 유지합니다.</div>
+        </details>
+        <details>
+          <summary>AutoXML Security를 쓰려면 기존 ERP·SCM을 바꿔야 하나요?</summary>
+          <div class="answer">공개 안내 기준으로 기존 ERP·EMR·그룹웨어·전자결재는 그대로 두고, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에만 덧대는 Add-on 방식입니다. 기존 시스템을 교체하지 않고 문서가 만들어지고 전달되는 지점에 보안 계층을 추가하는 구조입니다.</div>
+        </details>
+        <details>
+          <summary>협력사 계정이 유출되면 문서가 그대로 노출되나요?</summary>
+          <div class="answer">AutoXML Security는 PKI 인증 기반 보안, 인증 서버에 따른 사용자 인증 옵션, ACL 사용자 분류 제한, 태그 단위 암호화, 열람 조건(지역·시간·횟수), 등급별 키 관리(KMS)를 계층으로 제공합니다. 계정이 유출되더라도 인증·권한·열람 조건·키 관리가 함께 설계돼 있으면 피해 범위를 줄일 수 있지만, 어떤 계층을 실제로 적용했는지에 따라 달라지므로 도입 설계에서 계층별 적용 범위를 확인해야 합니다.</div>
+        </details>
+        <details>
+          <summary>제조·협력사 분야 공개 구축 사례가 있나요?</summary>
+          <div class="answer">3K소프트 공개 구축사례 기준으로 현대자동차 SCM 정보망 구축·AutoXML EDI(60개 부품 협력사), 만도 그룹웨어 전자결재·ECM 통합 검색, 엠텍비젼 AutoXML 기반 그룹웨어·EAI·EDI·RosettaNet이 공개돼 있습니다. 구축 범위와 적용 제품은 사업별로 다르며, 최근 도입 실적과 라이브 데모 환경은 상담 시 확인합니다.</div>
+        </details>
+        <details>
+          <summary>공인 인증이나 양자 내성 암호(PQC), 가격은 확인되나요?</summary>
+          <div class="answer">공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 감사 로그의 적용 범위·보존 기간, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았습니다. 도입 검토 시 상담에서 최신 기술 자료와 인증 현황, 로그·키 관리 구조를 요청해 확인해 주세요.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공개 자료: AutoXML Security 5단계 보안(PKI 인증 기반·애플리케이션 기반 암호·인증 서버 인증 옵션·ACL 사용자 분류 제한·AutoXML 문서 기반 보안), 태그 단위 암호화(민감한 태그만 암호화, 나머지 태그는 원문 유지), 브라우저 암·복호화, 열람 조건(지역·시간·횟수), 등급별 키 관리(KMS), 키 전송, Meta Blockchain, Add-on 연동, W3C XML 표준 기반 AutoXML 원천기술(HL7·XBRL·ebXML·RosettaNet 등 350여 산업별 표준 영역), 공개 구축사례(현대자동차 SCM 정보망·AutoXML EDI 60개 부품 협력사, 만도 그룹웨어 전자결재·ECM 통합 검색, 엠텍비젼 AutoXML 기반 그룹웨어·EAI·EDI·RosettaNet).</li>
+          <li>공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 감사 로그 적용 범위·보존 기간, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았으므로 상담에서 최신 기술 자료를 요청해 주세요.</li>
+          <li>문서 유형별 민감 항목·협력사 유형별 열람 범위·단계별 점검 항목은 제조·협력사 문서 교환에서 일반적으로 검토하는 실무 기준을 정리한 것이며, 특정 기업의 내부 기준이나 법적 의무를 단정하지 않습니다. 실제 권한표와 절차는 기관의 계약·업무 분장·보안 규정에 맞춰 확정하세요.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 29일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+</article>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

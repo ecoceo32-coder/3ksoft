@@ -6,7 +6,7 @@
 - 운영 주체: (주)에이비비 · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층
 - 문의: info@3ksoft.kr (전화 상담은 받지 않으며, 도입 상담은 사이트의 문의 폼으로 접수합니다)
 - 제품·기술: AutoXML Security — (주)쓰리케이소프트의 보안 솔루션
-- 최종 갱신: 2026-12-28
+- 최종 갱신: 2026-12-29
 
 ## 핵심 요약
 
@@ -53,9 +53,12 @@
 ## 블로그
 
 - 블로그 목록: https://3ksoft.kr/blog/
-- 아래 31편은 (주)에이비비가 3K소프트 공식 자료(2026년 12월)를 분석해 작성했습니다. 초보 담당자도 이해할 수 있게 용어를 풀고, 비교표·체크리스트·FAQ를 담았습니다.
+- 아래 32편은 (주)에이비비가 3K소프트 공식 자료(2026년 12월)를 분석해 작성했습니다. 초보 담당자도 이해할 수 있게 용어를 풀고, 비교표·체크리스트·FAQ를 담았습니다.
 
-- 문서 보안 연간 점검 캘린더: 월별·분기별 권한·키·백업 점검과 담당자 인수인계 체크리스트 12가지: https://3ksoft.kr/blog/document-security-annual-review-calendar-handover-checklist.html
+- 제조 협력사 도면·단가·발주서 문서 보안 가이드: 부품사별 열람 범위와 태그 단위 암호화 체크리스트 12가지: https://3ksoft.kr/blog/manufacturing-supplier-drawing-price-document-security-guide.html
+  요약: 단계별(설계·개발, 견적·단가, 발주·납품, 품질·검사, 외주 가공, 검사·인증·심사, 거래 종료) 문서 유출 경로와 생길 수 있는 문제, 문서 유형별(도면·사양서, BOM, 견적·단가표, 발주서·계약서, 품질 성적서, 납품·물류) 민감 항목과 원문 유지 항목 비교표, 협력사·담당자 유형별(1차 협력사, 2·3차 협력사, 외주 가공처, 검사·인증기관, 내부 구매·영업·생산) 열람 범위 설계 예시, AutoXML Security 5단계 보안(PKI 인증·애플리케이션 기반 암호·인증 서버 옵션·ACL·AutoXML 문서 기반 보안)과 제조 문서에서의 역할, 태그 단위 암호화·열람 조건(지역·시간·횟수)·등급별 키 관리(KMS)·키 전송·Meta Blockchain·Add-on 연동, 발주·품질·납품 단계별 점검 항목과 기록, 체크리스트 12가지. 공인 인증·PQC·감사 로그 범위·가격·성능은 공개 자료 미확인 명시.
+
+- 문서 보안 연간 점검 캘리더: 월별·분기별 권한·키·백업 점검과 담당자 인수인계 체크리스트 12가지: https://3ksoft.kr/blog/document-security-annual-review-calendar-handover-checklist.html
   요약: 문서 보안 점검을 월간·분기·반기·연간으로 나누는 기준과 담당·증빙, AutoXML Security 공개 기능(ACL·PKI·인증 서버 옵션·열람 조건·KMS·키 전송·Meta Blockchain·Add-on·브라우저 암복호화)과 점검 항목의 연결, 권한·계정 점검 대상과 흔한 누락, 키·백업·복구 점검표, 담당자 인수인계 항목, 체크리스트 12가지. 공인 인증·PQC·가격·성능·감사 로그 범위·자동 키 교체 주기는 공개 자료로 미확인 명시.
 
 - 문서 보관·파기 수명주기 가이드: 보존 기간이 끝난 문서·백업·임시파일을 남기지 않는 삭제 절차와 체크리스트 12가지: https://3ksoft.kr/blog/document-retention-disposal-lifecycle-checklist.html
@@ -122,7 +125,7 @@
 
 ### 블로그 주제 축
 - AutoXML 기술: autoxml-core-technology-data-view-separation, autoxml-vs-html5-xml-structured-unstructured, autoxml-automatic-xml-generation-engine, legacy-data-dx-to-ai-ready-xml, autoxml-rdb-file-architecture-comparison
-- 문서 보안: autoxml-tag-value-encryption-security-engine, document-access-control-time-region-count, ransomware-insider-leak-document-security-response, privacy-isms-p-document-security-checklist, ai-era-data-leak-prevention-sovereign-ai, counter-intake-form-document-security-guide, document-security-annual-review-calendar-handover-checklist, document-retention-disposal-lifecycle-checklist
+- 문서 보안: autoxml-tag-value-encryption-security-engine, document-access-control-time-region-count, ransomware-insider-leak-document-security-response, privacy-isms-p-document-security-checklist, ai-era-data-leak-prevention-sovereign-ai, counter-intake-form-document-security-guide, document-security-annual-review-calendar-handover-checklist, document-retention-disposal-lifecycle-checklist, manufacturing-supplier-drawing-price-document-security-guide
 - 해킹 방지·해킹 대비: enterprise-hacking-prevention-checklist-file-security, drm-vs-dlp-vs-autoxml-hacking-defense, n2sf-network-separation-hacking-defense-document-security
 - 양자 내성 암호(PQC)·암호 전환: pqc-transition-document-security-hacking-defense
 - 감사 대응·문서 무결성: electronic-document-xml-validation-tamper-detection-audit-checklist
