@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>병원·의료기관 의무기록·동의서·검사 결과지 전자문서 보안 가이드: 진료·원무·외부 청구 단계별 태그 단위 암호화와 열람 통제 체크리스트 12가지 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="병원·의료기관의 의무기록·동의서·검사 결과지 전자문서가 어느 단계에서 새는지 정리했습니다. 문서 유형별 태그 단위 암호화 대상, 진료·원무·청구 역할별 열람 통제, AutoXML Security 적용 지점, 외부 청구·위탁 시 확인 사항, 체크리스트 12가지와 FAQ를 담았습니다.">
+<meta name="keywords" content="의무기록 보안, 진단서 보안, 수술 동의서 보안, 검사 결과지 보안, 병원 전자문서 보안, 의료기관 문서 보안, 태그 단위 암호화, 열람 조건, AutoXML Security, ACL, KMS, 3K소프트">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/hospital-medical-records-consent-lab-result-document-security-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="병원·의료기관 의무기록·동의서·검사 결과지 전자문서 보안 가이드: 진료·원무·외부 청구 단계별 태그 단위 암호화와 열람 통제 체크리스트 12가지">
+<meta property="og:description" content="의무기록·동의서·검사 결과지의 태그 단위 암호화 대상, 진료·원무·청구 역할별 열람 통제, AutoXML Security 적용 지점, 외부 청구·위탁 확인 사항, 체크리스트를 정리했습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/hospital-medical-records-consent-lab-result-document-security-guide.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/blog/hospital-reception-desk-document.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-31T11:15:00+09:00">
+<meta property="article:modified_time" content="2026-12-31T11:15:00+09:00">
+<meta property="article:section" content="의료기관 문서 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="병원·의료기관 의무기록·동의서·검사 결과지 전자문서 보안 가이드: 진료·원무·외부 청구 단계별 태그 단위 암호화와 열람 통제 체크리스트 12가지">
+<meta name="twitter:description" content="의무기록·동의서·검사 결과지의 태그 단위 암호화 대상, 진료·원무·청구 역할별 열람 통제, AutoXML Security 적용 지점, 외부 청구·위탁 확인 사항, 체크리스트를 정리했습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/blog/hospital-reception-desk-document.webp">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/hospital-medical-records-consent-lab-result-document-security-guide.html#article",
+      "headline": "병원·의료기관 의무기록·동의서·검사 결과지 전자문서 보안 가이드: 진료·원무·외부 청구 단계별 태그 단위 암호화와 열람 통제 체크리스트 12가지",
+      "description": "병원·의료기관의 의무기록·동의서·검사 결과지 전자문서가 어느 단계에서 새는지 정리했습니다. 문서 유형별 태그 단위 암호화 대상, 진료·원무·청구 역할별 열람 통제, AutoXML Security 적용 지점, 외부 청구·위탁 시 확인 사항, 체크리스트 12가지와 FAQ를 담았습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/blog/hospital-reception-desk-document.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2026-12-31T11:15:00+09:00",
+      "dateModified": "2026-12-31T11:15:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "의료기관 문서 보안",
+      "keywords": "의무기록 보안, 진단서 보안, 수술 동의서 보안, 검사 결과지 보안, 병원 전자문서 보안, 의료기관 문서 보안, 태그 단위 암호화, 열람 조건, AutoXML Security, ACL, KMS, 3K소프트",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/hospital-medical-records-consent-lab-result-document-security-guide.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "병원 의무기록·동의서·검사 결과지 문서 보안"
+        },
+        {
+          "@type": "Thing",
+          "name": "진료·원무·외부 청구 단계별 태그 단위 암호화"
+        },
+        {
+          "@type": "Thing",
+          "name": "역할별 열람 통제·KMS"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/hospital-medical-records-consent-lab-result-document-security-guide.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "의무기록·검사 결과지에 태그 단위 암호화를 적용하면 검색·통계·청구가 어려워지지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 안내 기준 AutoXML Security는 문서 전체가 아니라 민감한 태그만 암호화하고 나머지 태그는 원문으로 두어 검색·통계·시스템 연동을 유지합니다. 예를 들어 환자 성명·주민등록번호·진단명·검사 결과는 암호문으로 두고, 검사 항목 코드·검사일·청구 코드는 원문으로 남기는 방식입니다. 다만 암호화된 항목의 색인·검색이 가능한 범위는 공개 자료로 확인되지 않았으므로 상담과 POC에서 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AutoXML Security가 EMR을 대체하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 공개 안내 기준 AutoXML Security는 기존 EMR·그룹웨어·전자결재는 그대로 두고, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에 덧대는 Add-on 방식입니다. EMR 직접 연동 범위·API는 공개 자료로 확인되지 않았으므로(공개 자료 미확인) 상담과 POC에서 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "진료의가 다른 과의 기록을 열람하는 것을 막을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 안내 기준 AutoXML Security는 ACL 사용자 분류 제한, PKI 인증 기반 보안, 인증 서버 인증 옵션, 열람 조건(지역·시간·횟수)을 제공합니다. 이를 진료과·직무별 권한표와 연결해 열람 범위를 제한하는 식으로 설계합니다. 다만 진료상 예외 기준과 세부 권한 정책은 기관의 의무기록 접근 규정으로 정해야 하며, 열람 조건 자동 만료 여부 등 세부 사양은 공개 자료로 확인되지 않았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "외부 청구 대행 업체가 문서를 저장하거나 복사하면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "태그 단위 암호화로 민감 항목은 암호문으로 남고, 열람 조건(기간·시간·횟수)과 계약 종료 시 키 회수·반환·삭제 확인 절차를 함께 설계합니다. 화면 캡처·출력·사진 촬영은 암호화를 우회하므로 별도 통제와 지침이 필요합니다. 감사 로그·열람 이력의 적용 범위와 보존 기간은 공개 자료로 확인되지 않았으므로 상담에서 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공인 인증이나 양자 내성 암호(PQC), 가격은 확인되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 감사 로그의 적용 범위·보존 기간, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았습니다(공개 자료 미확인). 도입 검토 시 상담에서 최신 기술 자료와 인증 현황, 로그·키 관리 구조를 요청해 확인해 주세요."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/hospital-medical-records-consent-lab-result-document-security-guide.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "병원·의료기관 의무기록·동의서·검사 결과지 전자문서 보안 가이드: 진료·원무·외부 청구 단계별 태그 단위 암호화와 열람 통제 체크리스트 12가지",
+          "item": "https://3ksoft.kr/blog/hospital-medical-records-consent-lab-result-document-security-guide.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>의료기관 문서 보안</p>
+        <h1 class="post-title">병원·의료기관 의무기록·동의서·검사 결과지 전자문서 보안 가이드: 진료·원무·외부 청구 단계별 태그 단위 암호화와 열람 통제 체크리스트 12가지</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-31">2026년 12월 31일</time>
+          <span>읽는 시간 약 12분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/blog/hospital-reception-desk-document.webp" alt="밝은 자연광이 드는 현대식 병원 원무·접수 창구에서 담당 직원이 방문객에게 서류를 건네고, 뒤편으로 분홍색 간호복을 입은 직원이 차트를 들고 지나가는 모습" width="1200" height="675" fetchpriority="high">
+        <figcaption>병원 전자문서는 접수 창구에서 시작해 진료·검사·청구 단계로 퍼집니다. 단계마다 “누가 어느 항목을 볼 수 있는가”를 정해 두어야 열람 범위가 지켜집니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>병원의 의무기록·동의서·검사 결과지는 접수·진료·검사·청구·위탁 단계에서 여러 부서와 외부 기관을 오가며, <b>민감한 항목이 문서 전체에 흩어져</b> 있습니다. 문서 전체를 암호화하면 검색·통계·청구 연동이 어려워집니다.</li>
+          <li>AutoXML Security는 문서 전체가 아니라 <b>민감한 태그(항목)만 골라 암호화</b>하고, 암·복호화를 사용자 웹 브라우저에서 처리하며 서버·저장소에는 암호문 상태로 저장합니다. PKI 인증·인증 서버 인증 옵션·ACL 사용자 분류 제한·<b>열람 조건(지역·시간·횟수)</b>·<b>등급별 키 관리(KMS)</b>·키 전송·Meta Blockchain·Add-on을 계층으로 제공합니다.</li>
+          <li>의료기관 문서 보안은 <b>문서 통제</b>(태그 단위 암호화·열람 조건·권한 회수)와 <b>계정·권한 통제</b>(직무 분리, 부서별 열람 범위, 출력·캡처 관리)를 나눠 함께 설계합니다. 한쪽만으로는 내부 열람과 외부 반출을 모두 막지 못합니다.</li>
+          <li>EMR 연동 범위, 모바일·오프라인 열람, 감사 로그 적용 범위·보존 기간, 열람 조건 자동 만료, PQC 적용 여부, 공인 인증, 가격·성능은 <b>공개 자료로 확인되지 않았으므로</b> 상담과 POC에서 확인해야 합니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">병원에서 환자의 정보는 한 문서에만 머물지 않습니다. 접수 창구에서 만든 등록 정보가 진료 기록으로 이어지고, 검사 결과지와 판독 소견, 수술·시술 동의서, 외부 청구 자료로 갈라졌다가 위탁 검사기관과 심사 기관으로 오갑니다. 문제는 이 문서들마다 환자 성명, 주민등록번호, 진단명, 검사 결과처럼 보호해야 할 항목이 흩어져 있다는 점입니다. 이 글은 의료기관 담당자가 <b>의무기록·동의서·검사 결과지</b> 전자문서가 어느 단계에서 새어 나가는지 확인하고, 문서 유형별로 어떤 항목을 태그 단위로 암호화하며, 진료·원무·청구 역할별 열람을 어떻게 통제하는지 정리한 안내입니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#flow">병원 전자문서는 어느 단계에서 새어 나가나요?</a></li>
+          <li><a href="#tag">의무기록·동의서·검사 결과지는 어떤 항목을 태그 단위로 암호화하나요?</a></li>
+          <li><a href="#access">진료·원무·청구 단계별 열람 통제는 어떻게 설계하나요?</a></li>
+          <li><a href="#autoxml">AutoXML Security는 의료기관 문서 어느 지점에 적용되나요?</a></li>
+          <li><a href="#outside">외부 청구·위탁·협력 기관에 보낼 때 무엇을 확인해야 하나요?</a></li>
+          <li><a href="#checklist">병원 전자문서 보안 체크리스트 12가지는 무엇인가요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="flow">병원 전자문서는 어느 단계에서 새어 나가나요?</h2>
+        <p>병원 문서는 “한 번 발급되면 끝”이 아니라, 부서를 옮기고 외부 기관으로 복사되며 여러 사본으로 남습니다. 단계별로 어떤 문서가 만들어지고 어디로 흐르는지 먼저 그려 보세요.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>진료·원무·청구 단계별 문서와 흔한 유출 경로</caption>
+            <thead>
+              <tr>
+                <th scope="col">단계</th>
+                <th scope="col">다루는 문서</th>
+                <th scope="col">흔한 유출 경로</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">접수·원무</th>
+                <td>환자 등록 정보, 접수증, 개인정보 동의서, 진료 예약 기록</td>
+                <td>창구 출력물·스캔본, 공용 PC 임시파일, 문자·메일 안내, 결제·보험 확인 자료</td>
+              </tr>
+              <tr>
+                <th scope="row">진료·차트 작성</th>
+                <td>초진·경과 기록, 진단명·병력, 처방·처치 기록</td>
+                <td>EMR 화면 캡처, USB·외장 저장, 개인 클라우드, 메신저로 참고 자료 전달</td>
+              </tr>
+              <tr>
+                <th scope="row">검사·판독</th>
+                <td>혈액·영상 검사 결과지, 판독 소견, 검사 이력</td>
+                <td>검사실 공유 폴더, 외부 판독기관 전송, 출력본 방치, 결과 안내 메일</td>
+              </tr>
+              <tr>
+                <th scope="row">동의서·수술·시술</th>
+                <td>수술·시술 동의서, 마취 동의서, 연구·촬영 동의서, 서명 기록</td>
+                <td>스캔 PDF의 부서별 사본, 협력 의료진 전달, 출력 후 서명본 보관</td>
+              </tr>
+              <tr>
+                <th scope="row">외부 청구·보험·심사</th>
+                <td>청구 명세서, 상병명·진료 내역, 심사 자료·확인 요청 문서</td>
+                <td>청구 대행 업체 전달, 메일 첨부, 클라우드 링크, 담당자 개인 계정</td>
+              </tr>
+              <tr>
+                <th scope="row">위탁 검사·판독·협력 병원</th>
+                <td>검체 의뢰서, 결과 회신 문서, 전원·협진 기록</td>
+                <td>위탁기관 계정·기간 미관리, 반환·삭제 미확인, 회신 문서의 공용 폴더 보관</td>
+              </tr>
+              <tr>
+                <th scope="row">연구·통계·홍보</th>
+                <td>연구용 데이터셋, 진료 통계, 사례 자료</td>
+                <td>식별 정보가 포함된 채 반출, 엑셀·CSV 추출, 외부 연구자 전달</td>
+              </tr>
+              <tr>
+                <th scope="row">보관·파기</th>
+                <td>보존 기간이 지난 문서, 백업·스냅샷, 임시파일</td>
+                <td>삭제한 원본의 사본·캐시 잔존, 백업 미회수, 출력본 방치</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 표는 의료기관에서 일반적으로 문서가 흐르는 단계를 정리한 예시입니다. 실제 흐름과 보존·파기 기준은 기관의 의무기록 관리 규정과 개인정보 처리방침에 따라 달라집니다.</p>
+
+        <div class="callout"><b>“어디서 새는가”를 먼저 그리면 “무엇을 잠글지”가 보입니다.</b> 단계별로 문서가 저장되는 위치(EMR, 공유 폴더, 클라우드, 메일, 출력물)를 한 줄씩 적어 보세요. 그 옆에 문서를 주고받는 상대(부서·외부 기관)를 적으면 열람 통제 설계의 뼈대가 됩니다.</div>
+
+        <h2 id="tag">의무기록·동의서·검사 결과지는 어떤 항목을 태그 단위로 암호화하나요?</h2>
+        <p><b>태그 단위 암호화</b>는 문서 전체를 암호문으로 바꾸지 않고, 환자 성명·주민등록번호·진단명처럼 보호가 필요한 항목에만 암호를 거는 방식입니다. 검사 항목 코드·검사일·서식 번호처럼 시스템 연동에 필요한 항목은 원문으로 남겨 검색·통계·청구를 유지합니다. 아래 표로 문서 유형별 암호화 대상과 원문 유지 항목을 나눠 보세요.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>문서 유형별 태그 단위 암호화 대상(예시)</caption>
+            <thead>
+              <tr>
+                <th scope="col">문서 유형</th>
+                <th scope="col">민감 태그(암호화 대상)</th>
+                <th scope="col">원문 유지 태그(예시)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">초진·경과 기록지</th>
+                <td>환자 성명, 주민등록번호, 연락처, 주소, 진단명, 병력·가족력</td>
+                <td>문서 번호, 작성일, 진료과 코드, 서식 코드</td>
+              </tr>
+              <tr>
+                <th scope="row">검사 결과지·판독 소견</th>
+                <td>환자 식별 정보, 검사 결과 수치, 판독 소견</td>
+                <td>검사 항목 코드, 검사일, 장비·기관 코드</td>
+              </tr>
+              <tr>
+                <th scope="row">수술·시술 동의서</th>
+                <td>환자 식별 정보, 서명, 진단명, 수술·시술명</td>
+                <td>동의서 양식 번호, 작성일, 부서 코드</td>
+              </tr>
+              <tr>
+                <th scope="row">진단서·소견서·확인서</th>
+                <td>환자 식별 정보, 진단명, 발병일, 치료 내용</td>
+                <td>증명서 번호, 발급일, 의료기관 명칭</td>
+              </tr>
+              <tr>
+                <th scope="row">청구·심사 자료</th>
+                <td>환자 식별 정보, 상병명, 진료 내역 중 민감 항목</td>
+                <td>청구 코드, 명세, 금액, 접수 번호</td>
+              </tr>
+              <tr>
+                <th scope="row">연구·통계 데이터</th>
+                <td>생년월일, 연락처 등 개인 식별 정보</td>
+                <td>익명 코드, 검사 항목, 집계 값</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 예시는 의료기관 문서에서 일반적으로 보호가 필요한 항목을 정리한 것으로, 기관의 개인정보·의료정보 보호 기준과 서식 구조에 맞게 조정해야 합니다. 어떤 항목을 암호화 대상으로 둘지 결정하는 것은 기관의 몫입니다.</p>
+
+        <p>주의할 점은 <b>암호화 범위를 넓힐수록 편의가 줄어든다</b>는 것입니다. 문서 전체를 암호문으로 만들면 진료 검색, 검사 통계, 청구 제출 자동화가 막힙니다. 반대로 “성명만” 가리면 같은 문서 안의 진단명·검사 결과가 그대로 노출됩니다. 그래서 문서 유형별로 <b>누가 어떤 목적으로 어떤 항목을 봐야 하는지</b>를 먼저 정하고, 그 목적에 필요 없는 항목을 암호화 대상으로 정합니다.</p>
+
+        <div class="callout callout--info"><b>진단서·소견서 발급은 특히 주의합니다.</b> 증명서는 환자가 요청해 제3자에게 제출하는 문서라 사본이 널리 퍼집니다. 원본 발급 여부·위변조 확인 설계는 <a href="medical-records-certificate-integrity-blockchain.html">의무기록·진단서 위변조 방지 가이드</a>에서 더 다뤘고, 개인정보 관점의 체크포인트는 <a href="privacy-isms-p-document-security-checklist.html">개인정보보호·ISMS-P 문서 보안 체크포인트</a>에서 이어서 볼 수 있습니다.</div>
+
+        <h2 id="access">진료·원무·청구 단계별 열람 통제는 어떻게 설계하나요?</h2>
+        <p>같은 환자 문서라도 진료의는 진단·처방을 확인해야 하고, 원무는 접수·수납에 필요한 정보만 봐야 하며, 청구 담당은 심사 제출에 필요한 명세만 봐야 합니다. 역할마다 필요한 항목이 다르므로 <b>역할별 열람 범위표</b>를 먼저 만듭니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>역할별 열람 범위와 통제 포인트(예시)</caption>
+            <thead>
+              <tr>
+                <th scope="col">역할</th>
+                <th scope="col">열람이 필요한 문서·항목</th>
+                <th scope="col">통제 포인트</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">진료의</th>
+                <td>자기 진료 환자의 기록, 검사 결과, 판독 소견</td>
+                <td>진료과·담당 환자 기준 권한, 타 과 기록 열람 제한 여부</td>
+              </tr>
+              <tr>
+                <th scope="row">간호사·병동</th>
+                <td>입원 환자 경과 기록, 처치·투약 기록</td>
+                <td>병동·근무조 기준 권한, 퇴원 후 권한 회수</td>
+              </tr>
+              <tr>
+                <th scope="row">원무·접수</th>
+                <td>환자 등록 정보, 접수·수납 기록, 동의서 확인</td>
+                <td>등록·수납에 필요한 항목만, 진단명 미노출</td>
+              </tr>
+              <tr>
+                <th scope="row">검사실·판독</th>
+                <td>검사 의뢰서, 검사 결과 수치, 판독 소견</td>
+                <td>의뢰·결과 회신 업무 범위, 판독 완료 후 수정 권한</td>
+              </tr>
+              <tr>
+                <th scope="row">심사·청구 담당</th>
+                <td>청구 명세, 상병명, 진료 내역</td>
+                <td>청구 업무 시간대·기간, 열람 횟수, 청구 종료 후 권한 회수</td>
+              </tr>
+              <tr>
+                <th scope="row">외부 청구 대행</th>
+                <td>계약 범위의 청구 문서</td>
+                <td>계약 기간·열람 지역·시간 조건, 종료 시 키 회수</td>
+              </tr>
+              <tr>
+                <th scope="row">위탁 검사·판독 기관</th>
+                <td>의뢰·회신 문서의 해당 항목</td>
+                <td>의뢰 건별 권한, 반환·삭제 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">연구·통계 담당</th>
+                <td>익명 처리된 연구 데이터</td>
+                <td>식별 정보 암호화·별도 보관, 반출 승인</td>
+              </tr>
+              <tr>
+                <th scope="row">IT 운영·관리자</th>
+                <td>시스템 계정·설정, 필요 시 문서</td>
+                <td>관리자 계정 분리·2단계 인증·작업 기록</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">역할별 열람 범위는 예시이며, 실제 권한은 기관의 직무 분리와 의무기록 접근 정책, 관련 법령에 따라 정합니다.</p>
+
+        <p>이 범위표를 시스템에서 구현하는 층이 인증·권한·열람 조건입니다. AutoXML Security 공개 기능 기준으로 <b>PKI 인증 기반 사용자 확인</b>, <b>ACL 사용자 분류 제한</b>, <b>열람 조건(지역·시간·횟수)</b>, <b>등급별 키 관리(KMS)</b>가 여기에 해당합니다. 예를 들어 청구 담당에게는 “평일 업무 시간대, 사내 지정 지역에서만, 정해진 횟수만” 열람하도록 조건을 걸 수 있습니다. 다만 지역 판정 기준(국가·IP 등)과 열람 조건의 자동 만료 여부는 공개 자료로 확인되지 않았으므로 상담에서 확인합니다.</p>
+
+        <div class="callout"><b>권한은 “주는 것”보다 “거두는 것”이 중요합니다.</b> 부서 이동·퇴사·수탁 계약 종료·청구 마감처럼 업무가 끝나는 시점에 언제 어떤 권한과 키를 회수할지 정해 두지 않으면, 열려 있던 권한이 그대로 남습니다. 권한·계정 점검 주기는 <a href="document-security-annual-review-calendar-handover-checklist.html">문서 보안 연간 점검 캘린더</a>에서 참고할 수 있습니다.</div>
+
+        <h2 id="autoxml">AutoXML Security는 의료기관 문서 어느 지점에 적용되나요?</h2>
+        <p>AutoXML Security는 문서 전체가 아니라 <b>민감한 태그(항목)만 골라 암호화</b>하고, 암·복호화를 사용자 웹 브라우저에서 처리하며 서버·저장소에는 암호문 상태로 저장합니다. 기존 EMR·그룹웨어·전자결재는 그대로 두고, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에 덧대는 <b>Add-on 방식</b>입니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>AutoXML Security 공개 기능과 의료기관 문서에서의 적용 지점</caption>
+            <thead>
+              <tr>
+                <th scope="col">기능·계층</th>
+                <th scope="col">공개 안내 내용</th>
+                <th scope="col">의료기관 문서에서 확인할 점</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">5단계 보안</th>
+                <td>PKI 인증 기반 보안, 애플리케이션 기반 암호 보안, 인증 서버 인증 옵션, ACL 사용자 분류 제한, AutoXML 문서 기반 보안</td>
+                <td>진료·원무·청구 계정을 같은 인증·권한 체계로 확인할 수 있는지</td>
+              </tr>
+              <tr>
+                <th scope="row">태그 단위 암호화</th>
+                <td>민감한 태그만 암호화하고 나머지 태그는 원문 유지</td>
+                <td>환자 성명·주민등록번호·진단명·검사 결과 등 민감 항목만 잠그고 검색·통계는 유지되는지</td>
+              </tr>
+              <tr>
+                <th scope="row">브라우저 암·복호화</th>
+                <td>사용자가 키값으로 태그별 암호화 문서를 생성·열람하며 서버·저장소에는 암호문 저장</td>
+                <td>공유 폴더·클라우드·외부 전송본에 민감 항목이 암호문으로 남는지</td>
+              </tr>
+              <tr>
+                <th scope="row">열람 조건</th>
+                <td>지역·시간·횟수 조건 제어</td>
+                <td>청구 대행·위탁기관의 열람 기간·시간대·횟수를 문서별로 정할 수 있는지</td>
+              </tr>
+              <tr>
+                <th scope="row">키 관리·키 전송</th>
+                <td>등급별 키 관리(KMS), 키 전송</td>
+                <td>퇴사·부서 이동·계약 종료 시 키를 회수·폐기할 절차가 있는지</td>
+              </tr>
+              <tr>
+                <th scope="row">Meta Blockchain</th>
+                <td>메타데이터 블록체인 기록</td>
+                <td>문서·열람 이력의 무결성 기록 범위는 상담에서 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">Add-on 연동</th>
+                <td>기존 EMR·그룹웨어·전자결재는 그대로 두고 PDF·오피스·RDB 변환, 웹 폼 생성 지점에 적용</td>
+                <td>진단서 발급, 동의서 스캔, 검사 결과 전송, 청구 문서 변환 지점에 덧댈 수 있는지</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">3K소프트 공개 안내의 기능을 기준으로 정리했습니다. AutoXML은 W3C XML 표준 기반 원천기술로 HL7·XBRL·ebXML·RosettaNet 등 350여 산업별 표준 영역에 적용됩니다. EMR 직접 연동 범위·API, 모바일·오프라인 열람, 감사 로그 적용 범위·보존 기간, 열람 조건 자동 만료 여부, 키 교체 주기, PQC 적용 여부, 공인 인증, 가격·성능은 공개 자료로 확인되지 않았으므로 상담과 POC에서 확인해 주세요.</p>
+
+        <p>공개 구축 레퍼런스로는 의료 분야에서 <b>경찰병원(EHR/HL7 기반 EMR·CCM 연계)</b>이 안내되어 있습니다. 기존 시스템을 교체하지 않고 적용하는 방식은 <a href="autoxml-legacy-addon-security-guide.html">레거시 Add-on 연동 가이드</a>에서, 다른 보안 계층과의 역할 비교는 <a href="drm-vs-dlp-vs-autoxml-hacking-defense.html">DRM vs DLP vs AutoXML 비교</a>에서 더 다뤘습니다.</p>
+
+        <div class="callout callout--info"><b>AutoXML Security는 EMR을 대체하지 않습니다.</b> 방화벽·EDR·백업, EMR 접근 권한, 출력·캡처 통제는 각각 따로 설계하고, AutoXML Security는 문서 자체에 남는 민감 항목을 암호문으로 지키는 계층으로 함께 씁니다. 의료기관 적용 관점은 홈페이지 <a href="../#industries">적용 분야</a>에서도 확인할 수 있습니다.</div>
+
+        <h2 id="outside">외부 청구·위탁·협력 기관에 보낼 때 무엇을 확인해야 하나요?</h2>
+        <p>병원 문서가 가장 멀리 가는 곳은 외부 기관입니다. 상대마다 보내는 문서와 확인할 통제가 다르므로, 표로 정리해 두면 담당자가 바뀌어도 같은 기준으로 처리할 수 있습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>외부 기관별 전송 문서와 확인할 통제</caption>
+            <thead>
+              <tr>
+                <th scope="col">상대</th>
+                <th scope="col">보내는 문서·데이터</th>
+                <th scope="col">확인할 통제</th>
+                <th scope="col">남길 기록</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">심평원·보험사 청구</th>
+                <td>청구 명세, 상병명, 진료 내역</td>
+                <td>제출용 문서의 민감 항목 암호화 범위, 전송 경로, 담당자 권한</td>
+                <td>제출 일시, 문서 목록, 담당자</td>
+              </tr>
+              <tr>
+                <th scope="row">청구 대행 업체</th>
+                <td>청구 문서, 확인 요청 자료</td>
+                <td>계약 범위·열람 조건(기간·시간·횟수), 종료 시 키 회수·반환·삭제 확인</td>
+                <td>제공 문서 목록, 계약 기간, 회수 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">위탁 검사·판독 기관</th>
+                <td>검체 의뢰서, 검사 결과 회신 문서</td>
+                <td>의뢰 건별 열람 권한, 식별 정보 최소 제공, 회신 문서 보관 기간</td>
+                <td>의뢰·회신 일시, 제공 항목, 담당자</td>
+              </tr>
+              <tr>
+                <th scope="row">협력 병원·전원·협진</th>
+                <td>진료 기록 요약, 검사 결과, 소견서</td>
+                <td>환자 동의 확인, 제공 항목 최소화, 열람 기간 조건</td>
+                <td>동의 기록, 제공 문서, 수신 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">연구 공동기관</th>
+                <td>연구용 데이터셋, 통계 자료</td>
+                <td>식별 정보 암호화·가명 처리, 반출 승인, 재제공 금지</td>
+                <td>반출 승인 기록, 데이터 목록, 반환·파기 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">마케팅·상담·CRM</th>
+                <td>상담 기록, 예약·안내 자료</td>
+                <td>동의 범위 확인, 진단 정보 미포함, 위탁 계약</td>
+                <td>동의 기록, 제공 항목, 위탁 계약</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 표는 외부 제공 시 일반적으로 확인하는 항목입니다. 개인정보의 제3자 제공·위탁 기준은 관련 법령과 기관의 개인정보 처리방침에 따르며, 이 글은 법률 자문이 아닙니다.</p>
+
+        <p>외부로 보내는 문서는 <b>“필요한 항목만, 필요한 기간만”</b> 원칙으로 다룹니다. 민감 태그가 암호문으로 남아 있으면 문서가 외부 기관이나 개인 계정으로 옮겨져도 원문 노출을 줄일 수 있습니다. 다만 화면 캡처·출력·사진 촬영처럼 암호화를 우회하는 경로는 별도 지침과 통제가 필요합니다. 병원·대학·지자체가 문서를 주고받을 때 생기는 제3자 유출 경로는 <a href="multi-agency-document-exchange-third-party-leak-checklist.html">문서 교환 제3자 유출 체크리스트</a>에서 더 다뤘습니다.</p>
+
+        <h2 id="checklist">병원 전자문서 보안 체크리스트 12가지는 무엇인가요?</h2>
+        <p>의무기록·동의서·검사 결과지 전자문서 보안 체계를 점검할 때 아래 열두 가지를 확인해 보세요.</p>
+
+        <div class="checklist">
+          <h3>병원 전자문서 보안 체크리스트</h3>
+          <ul>
+            <li>의무기록·동의서·검사 결과지 문서 유형별로 민감 태그(항목)를 분류했는가</li>
+            <li>문서 전체 암호화로 검색·청구가 막히지 않도록 민감 태그만 암호화하는 범위를 정했는가</li>
+            <li>접수·진료·검사·청구·위탁 단계별로 문서가 어디에 남는지 흐름을 그렸는가</li>
+            <li>역할별(진료의·간호사·원무·검사실·청구·IT) 열람 범위를 표로 정했는가</li>
+            <li>PKI 인증·인증 서버 옵션으로 사용자 확인을 적용했는가</li>
+            <li>ACL 사용자 분류 제한으로 부서·직무별 열람 범위를 제한했는가</li>
+            <li>열람 조건(지역·시간·횟수)을 문서·등급별로 정했는가</li>
+            <li>등급별 키 관리(KMS)·키 전송과 퇴사·부서 이동·계약 종료 시 키 회수 절차를 정했는가</li>
+            <li>브라우저 암·복호화로 서버·저장소에 암호문이 저장되는지 확인했는가</li>
+            <li>외부 청구·위탁·협력 기관에 제공하는 항목을 최소화하고 계약·열람 조건·반환·파기 확인 절차를 정했는가</li>
+            <li>화면 캡처·출력·반출·메신저 전달 등 암호화를 우회하는 경로의 통제와 지침을 정했는가</li>
+            <li>도입 전 POC에서 EMR·그룹웨어 연동 범위, 감사 로그, 인증 현황을 확인했는가</li>
+          </ul>
+        </div>
+
+        <div class="post-cta">
+          <h2>의료기관 문서의 보호 범위를 함께 정리해 드립니다</h2>
+          <p>다루는 문서 유형(진료 기록·동의서·검사 결과지·청구 자료)과 민감 항목, 사용 중인 EMR·그룹웨어, 우려되는 유출 경로를 알려 주시면 AutoXML Security 적용 범위와 열람 조건·키 관리 설계 초안을 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>의무기록·검사 결과지에 태그 단위 암호화를 적용하면 검색·통계·청구가 어려워지지 않나요?</summary>
+          <div class="answer">공개 안내 기준 AutoXML Security는 문서 전체가 아니라 민감한 태그만 암호화하고 나머지 태그는 원문으로 두어 검색·통계·시스템 연동을 유지합니다. 예를 들어 환자 성명·주민등록번호·진단명·검사 결과는 암호문으로 두고, 검사 항목 코드·검사일·청구 코드는 원문으로 남기는 방식입니다. 다만 암호화된 항목의 색인·검색이 가능한 범위는 공개 자료로 확인되지 않았으므로 상담과 POC에서 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>AutoXML Security가 EMR을 대체하나요?</summary>
+          <div class="answer">아닙니다. 공개 안내 기준 AutoXML Security는 기존 EMR·그룹웨어·전자결재는 그대로 두고, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에 덧대는 Add-on 방식입니다. EMR 직접 연동 범위·API는 공개 자료로 확인되지 않았으므로(공개 자료 미확인) 상담과 POC에서 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>진료의가 다른 과의 기록을 열람하는 것을 막을 수 있나요?</summary>
+          <div class="answer">공개 안내 기준 AutoXML Security는 ACL 사용자 분류 제한, PKI 인증 기반 보안, 인증 서버 인증 옵션, 열람 조건(지역·시간·횟수)을 제공합니다. 이를 진료과·직무별 권한표와 연결해 열람 범위를 제한하는 식으로 설계합니다. 다만 진료상 예외 기준과 세부 권한 정책은 기관의 의무기록 접근 규정으로 정해야 하며, 열람 조건 자동 만료 여부 등 세부 사양은 공개 자료로 확인되지 않았습니다.</div>
+        </details>
+        <details>
+          <summary>외부 청구 대행 업체가 문서를 저장하거나 복사하면 어떻게 되나요?</summary>
+          <div class="answer">태그 단위 암호화로 민감 항목은 암호문으로 남고, 열람 조건(기간·시간·횟수)과 계약 종료 시 키 회수·반환·삭제 확인 절차를 함께 설계합니다. 화면 캡처·출력·사진 촬영은 암호화를 우회하므로 별도 통제와 지침이 필요합니다. 감사 로그·열람 이력의 적용 범위와 보존 기간은 공개 자료로 확인되지 않았으므로 상담에서 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>공인 인증이나 양자 내성 암호(PQC), 가격은 확인되나요?</summary>
+          <div class="answer">공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 감사 로그의 적용 범위·보존 기간, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았습니다(공개 자료 미확인). 도입 검토 시 상담에서 최신 기술 자료와 인증 현황, 로그·키 관리 구조를 요청해 확인해 주세요.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공개 자료: AutoXML Security 5단계 보안(PKI 인증 기반·애플리케이션 기반 암호·인증 서버 인증 옵션·ACL 사용자 분류 제한·AutoXML 문서 기반 보안), 태그 단위 암호화(민감한 태그만 암호화, 나머지 태그는 원문 유지), 브라우저 암·복호화, 열람 조건(지역·시간·횟수), 등급별 키 관리(KMS), 키 전송, Meta Blockchain, Add-on 연동, W3C XML 표준 기반 AutoXML 원천기술(HL7·XBRL·ebXML·RosettaNet 등 350여 산업별 표준 영역), 공개 구축 레퍼런스(의료: 경찰병원 EHR/HL7 기반 EMR·CCM 연계).</li>
+          <li>EMR 직접 연동 범위·API, 모바일·오프라인 열람, 감사 로그 적용 범위·보존 기간, 지역 판정 기준, 키 교체 주기, 열람 조건 자동 만료 여부, 양자 내성 암호(PQC) 적용 여부, 공인 인증(CC·ISMS 등) 보유 여부, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았으므로 상담과 POC에서 확인해 주세요.</li>
+          <li>문서 유형별 암호화 대상과 역할별 열람 범위, 외부 기관별 확인 항목은 의료기관에서 일반적으로 검토하는 실무 기준을 정리한 예시이며, 법률 자문이 아닙니다. 실제 기준은 기관의 의무기록 관리 규정, 개인정보 처리방침과 관련 법령을 따르세요.</li>
+          <li>이 글에는 가상의 도입 사례나 성과 수치를 담지 않았습니다.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2026년 12월 31일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>

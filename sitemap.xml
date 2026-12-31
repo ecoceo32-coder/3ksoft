@@ -15,9 +15,16 @@
   </url>
   <url>
     <loc>https://3ksoft.kr/blog/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3ksoft.kr/blog/hospital-medical-records-consent-lab-result-document-security-guide.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://3ksoft.kr/assets/img/blog/hospital-reception-desk-document.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://3ksoft.kr/blog/remote-work-document-security-guide.html</loc>
