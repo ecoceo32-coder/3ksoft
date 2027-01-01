@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인사·급여·채용 문서 보안 가이드: 이력서·평가표·급여명세·퇴직 서류의 태그 단위 암호화와 열람 통제 체크리스트 12가지 | 3K소프트 AutoXML Security 블로그</title>
+<meta name="description" content="인사·급여·채용 문서가 채용·평가·급여·퇴직 단계에서 어디로 새는지 정리했습니다. 이력서·평가표·급여명세·퇴직 서류의 태그 단위 암호화 대상, 역할별 열람 통제, AutoXML Security 적용 지점, 외부 위탁 확인 사항, 체크리스트 12가지와 FAQ를 담았습니다.">
+<meta name="keywords" content="인사 문서 보안, 급여명세 보안, 이력서 보안, 채용 문서 보안, 인사평가 보안, 퇴직 서류 보안, 태그 단위 암호화, 열람 조건, AutoXML Security, ACL, KMS, 3K소프트">
+<meta name="author" content="(주)에이비비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#2970ff">
+<link rel="canonical" href="https://3ksoft.kr/blog/hr-payroll-recruitment-document-security-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3K소프트 AutoXML Security">
+<meta property="og:title" content="인사·급여·채용 문서 보안 가이드: 이력서·평가표·급여명세·퇴직 서류의 태그 단위 암호화와 열람 통제 체크리스트 12가지">
+<meta property="og:description" content="이력서·평가표·급여명세·퇴직 서류의 태그 단위 암호화 대상, 역할별 열람 통제, AutoXML Security 적용 지점, 외부 위탁 확인 사항, 체크리스트를 정리했습니다.">
+<meta property="og:url" content="https://3ksoft.kr/blog/hr-payroll-recruitment-document-security-guide.html">
+<meta property="og:image" content="https://3ksoft.kr/assets/img/blog/hr-documents-desk-flatlay.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2027-01-01T11:15:00+09:00">
+<meta property="article:modified_time" content="2027-01-01T11:15:00+09:00">
+<meta property="article:section" content="인사·급여 문서 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="인사·급여·채용 문서 보안 가이드: 이력서·평가표·급여명세·퇴직 서류의 태그 단위 암호화와 열람 통제 체크리스트 12가지">
+<meta name="twitter:description" content="이력서·평가표·급여명세·퇴직 서류의 태그 단위 암호화 대상, 역할별 열람 통제, AutoXML Security 적용 지점, 체크리스트를 정리했습니다.">
+<meta name="twitter:image" content="https://3ksoft.kr/assets/img/blog/hr-documents-desk-flatlay.webp">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261218c">
+<link rel="stylesheet" href="../assets/css/blog.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://3ksoft.kr/blog/hr-payroll-recruitment-document-security-guide.html#article",
+      "headline": "인사·급여·채용 문서 보안 가이드: 이력서·평가표·급여명세·퇴직 서류의 태그 단위 암호화와 열람 통제 체크리스트 12가지",
+      "description": "인사·급여·채용 문서가 채용·평가·급여·퇴직 단계에서 어디로 새는지 정리했습니다. 이력서·평가표·급여명세·퇴직 서류의 태그 단위 암호화 대상, 역할별 열람 통제, AutoXML Security 적용 지점, 외부 위탁 확인 사항, 체크리스트 12가지와 FAQ를 담았습니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://3ksoft.kr/assets/img/blog/hr-documents-desk-flatlay.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "datePublished": "2027-01-01T11:15:00+09:00",
+      "dateModified": "2027-01-01T11:15:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "인사·급여 문서 보안",
+      "keywords": "인사 문서 보안, 급여명세 보안, 이력서 보안, 채용 문서 보안, 인사평가 보안, 퇴직 서류 보안, 태그 단위 암호화, 열람 조건, AutoXML Security, ACL, KMS, 3K소프트",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://3ksoft.kr/#operator",
+        "name": "(주)에이비비",
+        "url": "https://3ksoft.kr/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://3ksoft.kr/blog/hr-payroll-recruitment-document-security-guide.html"
+      },
+      "isPartOf": {
+        "@id": "https://3ksoft.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "인사·급여·채용 문서 보안"
+        },
+        {
+          "@type": "Thing",
+          "name": "이력서·평가표·급여명세 태그 단위 암호화"
+        },
+        {
+          "@type": "Thing",
+          "name": "역할별 열람 통제·KMS"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://3ksoft.kr/blog/hr-payroll-recruitment-document-security-guide.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "급여명세에 태그 단위 암호화를 적용하면 급여 계산·이체가 어려워지지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 안내 기준 AutoXML Security는 문서 전체가 아니라 민감한 태그만 암호화하고 나머지 태그는 원문으로 두어 검색·통계·시스템 연동을 유지합니다. 예를 들어 성명·주민등록번호·계좌번호·상세 급여 항목은 암호문으로 두고, 부서 코드·지급 월·지급 합계 코드처럼 연동에 필요한 항목은 원문으로 남기는 방식입니다. 다만 암호화된 항목의 색인·검색 가능 범위는 공개 자료로 확인되지 않았으므로 상담과 POC에서 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AutoXML Security가 인사 시스템(ERP·그룹웨어)을 대체하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 공개 안내 기준 AutoXML Security는 기존 ERP·그룹웨어·전자결재는 그대로 두고, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에 덧대는 Add-on 방식입니다. 인사 시스템 직접 연동 범위·API는 공개 자료로 확인되지 않았으므로(공개 자료 미확인) 상담과 POC에서 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인사 담당자와 현업 관리자의 열람 범위를 나눌 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 안내 기준 AutoXML Security는 ACL 사용자 분류 제한, PKI 인증 기반 보안, 인증 서버 인증 옵션, 열람 조건(지역·시간·횟수)을 제공합니다. 이를 인사·급여·노무·현업 관리자·IT 등 역할별 권한표와 연결해 열람 범위를 제한하는 식으로 설계합니다. 다만 세부 권한 정책과 열람 조건 자동 만료 여부는 공개 자료로 확인되지 않았으므로 기관의 인사·개인정보 규정과 상담에서 정해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "급여 대행 업체나 채용 플랫폼에 문서를 보내면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "태그 단위 암호화로 민감 항목은 암호문으로 남고, 열람 조건(기간·시간·횟수)과 계약 종료 시 키 회수·반환·삭제 확인 절차를 함께 설계합니다. 화면 캡처·출력·사진 촬영은 암호화를 우회하므로 별도 통제와 지침이 필요합니다. 감사 로그·열람 이력의 적용 범위와 보존 기간은 공개 자료로 확인되지 않았으므로 상담에서 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공인 인증이나 양자 내성 암호(PQC), 가격은 확인되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 감사 로그의 적용 범위·보존 기간, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았습니다(공개 자료 미확인). 도입 검토 시 상담에서 최신 기술 자료와 인증 현황, 로그·키 관리 구조를 요청해 확인해 주세요."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://3ksoft.kr/blog/hr-payroll-recruitment-document-security-guide.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "3K소프트 AutoXML Security",
+          "item": "https://3ksoft.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "블로그",
+          "item": "https://3ksoft.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "인사·급여·채용 문서 보안 가이드: 이력서·평가표·급여명세·퇴직 서류의 태그 단위 암호화와 열람 통제 체크리스트 12가지",
+          "item": "https://3ksoft.kr/blog/hr-payroll-recruitment-document-security-guide.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="3K소프트 AutoXML Security 홈">
+      <img class="brand__logo" src="../assets/img/logo-3ksoft.png" alt="3K소프트" width="654" height="150">
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__product">AutoXML Security</span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../#issue">보안 이슈</a>
+      <a href="../#tech">작동 방식</a>
+      <a href="../#deploy">도입 방식</a>
+      <a href="../#industries">적용 분야</a>
+      <a href="../#references">레퍼런스</a>
+      <a href="./" aria-current="page">블로그</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--blue btn--sm" href="../#contact">도입 상담</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="post">
+  <div class="post-hero">
+    <div class="wrap">
+      <div class="post-col">
+        <p class="post-eyebrow"><a href="./">블로그</a><span aria-hidden="true">/</span>인사·급여 문서 보안</p>
+        <h1 class="post-title">인사·급여·채용 문서 보안 가이드: 이력서·평가표·급여명세·퇴직 서류의 태그 단위 암호화와 열람 통제 체크리스트 12가지</h1>
+        <div class="post-meta">
+          <time datetime="2027-01-01">2027년 1월 1일</time>
+          <span>읽는 시간 약 12분</span>
+          <span>(주)에이비비 콘텐츠팀</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="post-col">
+
+      <figure class="post-figure">
+        <img src="../assets/img/blog/hr-documents-desk-flatlay.webp" alt="자연광이 드는 밝은 흰색 우드 데스크 위 플랫레이: 크라프트 이력서 폴더 묶음, 빈 체크리스트가 끼워진 클립보드, 펜, 안경, 은색 노트북 모서리, 작은 화분, 커피잔이 놓인 모습" width="1200" height="675" fetchpriority="high">
+        <figcaption>이력서와 급여명세에는 이름·연락처·계좌·평가 등 민감한 항목이 한 문서에 섞여 있습니다. 문서 전체를 잠그면 업무가 막히고, 아무것도 잠그지 않으면 유출 시 피해가 커집니다.</figcaption>
+      </figure>
+
+      <div class="post-summary">
+        <h2>핵심 요약</h2>
+        <ul>
+          <li>인사·급여·채용 문서는 <b>채용 접수 → 면접·평가 → 입사·계약 → 급여·연말정산 → 인사평가 → 퇴직·보관</b> 단계에서 여러 부서와 외부 기관을 오가며, 민감한 항목이 한 문서에 섞여 있습니다.</li>
+          <li>AutoXML Security는 문서 전체가 아니라 <b>민감한 태그(항목)만 골라 암호화</b>하고, 암·복호화를 사용자 웹 브라우저에서 처리하며 서버·저장소에는 암호문 상태로 저장합니다. PKI 인증·인증 서버 인증 옵션·ACL 사용자 분류 제한·<b>열람 조건(지역·시간·횟수)</b>·<b>등급별 키 관리(KMS)</b>·키 전송·Meta Blockchain·Add-on을 계층으로 제공합니다.</li>
+          <li>인사 문서 보안은 <b>문서 통제</b>(태그 단위 암호화·열람 조건·권한 회수)와 <b>계정·권한 통제</b>(직무 분리, 역할별 열람 범위, 출력·캡처 관리)를 나눠 함께 설계합니다. 한쪽만으로는 내부 열람과 외부 반출을 모두 막지 못합니다.</li>
+          <li>인사 시스템 직접 연동 범위, 모바일·오프라인 열람, 감사 로그 적용 범위·보존 기간, 열람 조건 자동 만료, PQC 적용 여부, 공인 인증, 가격·성능은 <b>공개 자료로 확인되지 않았으므로</b> 상담과 POC에서 확인해야 합니다.</li>
+        </ul>
+      </div>
+
+      <p class="post-lead">회사의 인사·급여 문서는 다른 문서보다 <b>한 사람의 정보가 촘촘하게 붙어 있는</b> 자료입니다. 이력서에는 이름·연락처·학력·경력이, 평가표에는 등급과 코멘트가, 급여명세에는 계좌번호와 상세 급여 항목이, 퇴직 서류에는 사유와 정산 내역이 함께 들어 있습니다. 이 문서들은 채용 담당자, 현업 관리자, 급여 담당자, 노무·법무, 급여 대행사, 채용 플랫폼 등 여러 곳을 거칩니다. 이 글은 인사·총무·급여 담당자가 <b>이력서·평가표·급여명세·퇴직 서류</b>가 어느 단계에서 새어 나가는지 확인하고, 문서 유형별로 어떤 항목을 태그 단위로 암호화하며, 역할별 열람을 어떻게 통제하는지 정리한 안내입니다.</p>
+
+      <nav class="toc" aria-label="글 목차">
+        <h2>이 글에서 다루는 것</h2>
+        <ol>
+          <li><a href="#flow">인사·급여·채용 문서는 어느 단계에서 새어 나가나요?</a></li>
+          <li><a href="#tag">이력서·평가표·급여명세·퇴직 서류는 어떤 항목을 태그 단위로 암호화하나요?</a></li>
+          <li><a href="#access">채용·인사·급여·노무·IT 역할별 열람 통제는 어떻게 설계하나요?</a></li>
+          <li><a href="#autoxml">AutoXML Security는 인사 문서 어느 지점에 적용되나요?</a></li>
+          <li><a href="#outside">급여 대행·노무·채용 플랫폼 등 외부 기관에 보낼 때 무엇을 확인해야 하나요?</a></li>
+          <li><a href="#checklist">인사·급여 문서 보안 체크리스트 12가지는 무엇인가요?</a></li>
+        </ol>
+      </nav>
+
+      <div class="post-body">
+
+        <h2 id="flow">인사·급여·채용 문서는 어느 단계에서 새어 나가나요?</h2>
+        <p>인사 문서는 “한 번 작성해서 끝”이 아닙니다. 지원자에서 입사자로, 입사자에서 퇴직자로 바뀌는 동안 담당자와 보관 위치가 계속 바뀝니다. 단계별로 어떤 문서가 만들어지고 어디로 흐르는지 먼저 그려 보세요.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>채용·인사·급여·퇴직 단계별 문서와 흔한 유출 경로</caption>
+            <thead>
+              <tr>
+                <th scope="col">단계</th>
+                <th scope="col">다루는 문서</th>
+                <th scope="col">흔한 유출 경로</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">채용 공고·지원 접수</th>
+                <td>이력서, 자기소개서, 포트폴리오, 개인정보 동의서, 지원서 접수 목록</td>
+                <td>채용 플랫폼 다운로드 파일, 담당자 개인 메일·메신저, 공유 폴더 무권한 공유, 출력본 방치</td>
+              </tr>
+              <tr>
+                <th scope="row">서류·면접 평가</th>
+                <td>서류 평가표, 면접 평가표, 면접 기록, 추천·확인 서류</td>
+                <td>평가표를 개인 계정에 내려받아 보관, 평가 회의 자료 메일 첨부, 탈락자 자료 미삭제</td>
+              </tr>
+              <tr>
+                <th scope="row">입사·계약·증빙</th>
+                <td>근로계약서, 입사 지원서, 신분증·통장 사본, 자격·경력 증빙, 서약서</td>
+                <td>스캔 PDF의 부서별 사본, 메일 첨부, 인사 담당자 외 열람, 공용 PC 임시파일</td>
+              </tr>
+              <tr>
+                <th scope="row">급여·상여·연말정산</th>
+                <td>급여명세, 급여대장, 상여·성과급 자료, 연말정산 서류, 4대 보험 관련 자료</td>
+                <td>급여 파일 엑셀 공유, 급여 대행사 전달 메일, 개인 계정 백업, 출력물 방치</td>
+              </tr>
+              <tr>
+                <th scope="row">평가·승진·교육</th>
+                <td>인사평가표, 승진·보임 자료, 역량 진단, 교육·자격 기록</td>
+                <td>현업 관리자 공유 범위 과다, 평가 코멘트 캡처, 팀 공용 드라이브 보관</td>
+              </tr>
+              <tr>
+                <th scope="row">복리후생·경조·건강</th>
+                <td>경조·휴가 신청서, 복리후생 신청서, 건강검진·병가 서류</td>
+                <td>부서 공용 메일로 신청서 수신, 종이 서류 보관함 방치, 메신저 사진 전달</td>
+              </tr>
+              <tr>
+                <th scope="row">퇴직·인사발령</th>
+                <td>사직서, 퇴직 정산서, 인사발령문, 업무 인수인계서, 증명서 발급 기록</td>
+                <td>퇴사자 계정 회수 지연, 인수인계 파일의 개인 백업, 발령문 공유 범위 과다</td>
+              </tr>
+              <tr>
+                <th scope="row">보관·파기</th>
+                <td>보존 기간이 지난 지원서·평가표, 백업·스냅샷, 임시파일</td>
+                <td>삭제한 원본의 사본·캐시 잔존, 백업 미회수, 출력본 미파기</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 표는 인사·총무 부서에서 일반적으로 문서가 흐르는 단계를 정리한 예시입니다. 실제 흐름과 보존·파기 기준은 기관의 인사 규정, 개인정보 처리방침과 관련 법령에 따라 달라집니다.</p>
+
+        <div class="callout"><b>“어디서 새는가”를 먼저 그리면 “무엇을 잠글지”가 보입니다.</b> 단계별로 문서가 저장되는 위치(인사 시스템, 공유 폴더, 클라우드, 메일, 출력물)를 한 줄씩 적어 보세요. 그 옆에 문서를 주고받는 상대(부서·외부 기관)를 적으면 열람 통제 설계의 뼈대가 됩니다.</div>
+
+        <h2 id="tag">이력서·평가표·급여명세·퇴직 서류는 어떤 항목을 태그 단위로 암호화하나요?</h2>
+        <p><b>태그 단위 암호화</b>는 문서 전체를 암호문으로 바꾸지 않고, 성명·연락처·계좌번호·평가 등급처럼 보호가 필요한 항목에만 암호를 거는 방식입니다. 지급 월·부서 코드·문서 번호처럼 시스템 연동에 필요한 항목은 원문으로 남겨 검색·통계·집계를 유지합니다. 아래 표로 문서 유형별 암호화 대상과 원문 유지 항목을 나눠 보세요.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>인사·급여·채용 문서 유형별 태그 단위 암호화 대상과 원문 유지 항목</caption>
+            <thead>
+              <tr>
+                <th scope="col">문서 유형</th>
+                <th scope="col">태그 단위 암호화 대상(예시)</th>
+                <th scope="col">원문 유지 항목(예시)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">이력서·지원서</th>
+                <td>성명, 생년월일, 연락처, 이메일, 주소, 학력·경력 상세, 사진</td>
+                <td>지원 직무 코드, 접수 번호, 접수일, 지원 경로</td>
+              </tr>
+              <tr>
+                <th scope="row">서류·면접 평가표</th>
+                <td>지원자 성명, 평가 점수·등급, 면접 코멘트, 추천 여부</td>
+                <td>평가 항목 코드, 평가일, 평가자 역할 코드</td>
+              </tr>
+              <tr>
+                <th scope="row">근로계약서·입사 증빙</th>
+                <td>성명, 주민등록번호, 주소, 계좌번호, 급여액, 계약 조건</td>
+                <td>사업장 코드, 입사일, 계약서 서식 번호</td>
+              </tr>
+              <tr>
+                <th scope="row">급여명세·급여대장</th>
+                <td>성명, 사번·주민등록번호, 계좌번호, 기본급·수당·상여·공제 상세</td>
+                <td>지급 월, 부서 코드, 지급 합계·과세 구분 코드</td>
+              </tr>
+              <tr>
+                <th scope="row">인사평가·승진 자료</th>
+                <td>성명, 평가 등급·점수, 코멘트, 승진·보임 후보 명단</td>
+                <td>평가 제도 코드, 평가 연도, 직군 코드</td>
+              </tr>
+              <tr>
+                <th scope="row">퇴직·정산 서류</th>
+                <td>성명, 퇴직 사유, 정산 금액·계좌, 인수인계 관련 개인 정보</td>
+                <td>퇴직일, 부서 코드, 정산 항목 코드</td>
+              </tr>
+              <tr>
+                <th scope="row">증명서 발급 기록</th>
+                <td>성명, 발급 용도·제출처, 연봉·재직 확인 내용</td>
+                <td>발급 번호, 발급일, 서식 종류</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 표는 인사 문서에서 일반적으로 나누는 민감 항목과 원문 유지 항목의 예시입니다. 어떤 항목을 암호화할지와 원문 유지 범위는 기관의 개인정보 처리방침과 업무 시스템 연동 요구에 맞춰 정하세요.</p>
+
+        <div class="callout"><b>인사 문서는 “평가·급여 정보”도 개인정보입니다.</b> 이름·연락처만 암호화하면 평가 등급과 급여액이 그대로 드러납니다. 평가표의 점수·코멘트, 급여명세의 상세 항목, 퇴직 사유처럼 <b>민감도가 높은 업무 정보</b>까지 태그 단위 암호화 대상에 넣어야 합니다.</div>
+
+        <p>문서 보안 연간 점검과 담당자 인수인계 항목은 <a href="document-security-annual-review-calendar-handover-checklist.html">문서 보안 연간 점검 캘린더</a>에서, 재택·원격 근무에서 인사 문서를 다룰 때의 주의 사항은 <a href="remote-work-document-security-guide.html">재택·원격·출장 근무 문서 보안 가이드</a>에서 더 다뤘습니다.</p>
+
+        <h2 id="access">채용·인사·급여·노무·IT 역할별 열람 통제는 어떻게 설계하나요?</h2>
+        <p>인사 문서는 “볼 수 있는 사람”이 많을수록 업무가 빨라지지만, 그만큼 노출 범위도 넓어집니다. 역할별로 <b>볼 수 있는 문서와 항목, 볼 수 있는 기간</b>을 정하고, 필요할 때만 권한을 주고 회수하는 방식이 안전합니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>역할별 열람 범위와 통제 포인트</caption>
+            <thead>
+              <tr>
+                <th scope="col">역할</th>
+                <th scope="col">열람이 필요한 문서</th>
+                <th scope="col">통제 포인트</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">채용 담당자</th>
+                <td>이력서·지원서, 서류·면접 평가표</td>
+                <td>지원 건별 권한, 평가 종료 후 열람 기간 제한, 탈락자 자료 파기</td>
+              </tr>
+              <tr>
+                <th scope="row">현업 면접관·관리자</th>
+                <td>해당 직무 지원서, 소속 팀원 평가표</td>
+                <td>필요 항목만 제공(연락처·주민번호 등 제외), 소속 범위로 제한</td>
+              </tr>
+              <tr>
+                <th scope="row">인사 담당자</th>
+                <td>근로계약서, 인사평가표, 인사발령문, 증명서 발급 기록</td>
+                <td>업무별 분리, 열람 조건(시간·횟수), 출력·반출 기록</td>
+              </tr>
+              <tr>
+                <th scope="row">급여 담당자</th>
+                <td>급여명세, 급여대장, 연말정산·4대 보험 자료</td>
+                <td>급여 담당자만 접근, 정산 기간 외 열람 제한, 키 회수 절차</td>
+              </tr>
+              <tr>
+                <th scope="row">노무·법무</th>
+                <td>퇴직·정산 서류, 징계·노무 관련 문서</td>
+                <td>사건·건별 권한, 열람 사유 기록, 외부 자문사 전달 범위 최소화</td>
+              </tr>
+              <tr>
+                <th scope="row">총무·복리후생</th>
+                <td>경조·휴가·복리후생 신청서, 건강 관련 서류</td>
+                <td>신청 건별 권한, 민감 정보 최소 수집, 부서 공용함 사용 금지</td>
+              </tr>
+              <tr>
+                <th scope="row">IT·보안 담당자</th>
+                <td>시스템 접근 권한, 키·계정 관리 정보</td>
+                <td>문서 원문 열람 최소화, 관리자 권한 분리, 변경 이력 기록</td>
+              </tr>
+              <tr>
+                <th scope="row">외부 기관(급여 대행·노무·채용 플랫폼)</th>
+                <td>계약 범위의 문서와 항목</td>
+                <td>계약 범위·열람 기간·횟수 제한, 종료 시 키 회수·반환·삭제 확인</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 표는 역할별 열람 범위를 설계할 때 참고할 예시입니다. 실제 권한 체계는 기관의 인사 규정, 개인정보 처리방침과 업무 분장에 맞춰 정해야 하며, 법률·노무 자문이 아닙니다.</p>
+
+        <div class="callout callout--info"><b>권한은 “주는 것”보다 “회수하는 것”이 중요합니다.</b> 채용 담당자가 바뀌거나, 지원자 평가가 끝나거나, 급여 대행 계약이 종료되면 권한과 키를 회수해야 합니다. 입사·전보·퇴사·계약 종료 시점을 기준으로 권한 회수 담당자와 기한을 정해 두세요.</div>
+
+        <h2 id="autoxml">AutoXML Security는 인사 문서 어느 지점에 적용되나요?</h2>
+        <p>AutoXML Security는 기존 인사 시스템(ERP·그룹웨어·전자결재)을 그대로 두고, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에 덧대는 Add-on 방식입니다. 공개된 기능과 인사 문서의 적용 지점을 연결해 보면 다음과 같습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>AutoXML Security 공개 기능과 인사 문서 적용 지점</caption>
+            <thead>
+              <tr>
+                <th scope="col">공개 기능</th>
+                <th scope="col">내용</th>
+                <th scope="col">인사 문서 적용 지점(예시)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">5단계 보안</th>
+                <td>PKI 인증 기반·애플리케이션 기반 암호·인증 서버 인증 옵션·ACL 사용자 분류 제한·AutoXML 문서 기반 보안</td>
+                <td>역할별 사용자 분류, 인사·급여 시스템 인증 서버 연계</td>
+              </tr>
+              <tr>
+                <th scope="row">태그 단위 암호화</th>
+                <td>민감한 태그만 암호화, 나머지 태그는 원문 유지</td>
+                <td>이력서·급여명세·평가표의 민감 항목만 암호화</td>
+              </tr>
+              <tr>
+                <th scope="row">브라우저 암·복호화</th>
+                <td>사용자 웹 브라우저에서 암·복호화, 서버·저장소에는 암호문 저장</td>
+                <td>인사 시스템·공유 폴더·백업에 암호문 상태로 보관</td>
+              </tr>
+              <tr>
+                <th scope="row">열람 조건(지역·시간·횟수)</th>
+                <td>문서·등급별로 열람 조건을 설정</td>
+                <td>채용 평가 기간, 급여 정산 기간, 외부 기관 열람 기간 제한</td>
+              </tr>
+              <tr>
+                <th scope="row">등급별 키 관리(KMS)·키 전송</th>
+                <td>등급별 키 관리와 키 전송</td>
+                <td>역할·등급별 키 부여, 전보·퇴사·계약 종료 시 키 회수</td>
+              </tr>
+              <tr>
+                <th scope="row">Meta Blockchain</th>
+                <td>문서 관련 기록의 무결성 관리</td>
+                <td>발급·열람 기록의 위변조 방지 보조</td>
+              </tr>
+              <tr>
+                <th scope="row">Add-on 연동</th>
+                <td>PDF·오피스·RDB 데이터를 AutoXML 보안문서로 변환, 웹 폼에서 문서 생성</td>
+                <td>채용 접수 폼, 급여명세 발급, 증명서 발급 화면</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">출처: 3K소프트 공개 자료. AutoXML은 W3C XML 표준 기반의 원천기술(HL7·XBRL·ebXML·RosettaNet 등 350여 산업별 표준 영역)로 안내됩니다. 인사 시스템(ERP·그룹웨어) 직접 연동 범위·API, 모바일·오프라인 열람, 감사 로그 적용 범위·보존 기간, 열람 조건 자동 만료 여부, 키 교체 주기, PQC 적용 여부, 공인 인증, 가격·성능은 공개 자료로 확인되지 않았습니다(공개 자료 미확인).</p>
+
+        <div class="callout"><b>인사·급여 시스템을 바꾸지 않아도 됩니다.</b> 공개 안내 기준 AutoXML Security는 기존 시스템을 대체하지 않고, 문서가 만들어지거나 외부로 나가는 지점에 보안을 덧대는 방식입니다. 다만 어느 지점에 어떻게 붙일 수 있는지는 시스템 구조에 따라 달라지므로 POC로 확인해야 합니다.</div>
+
+        <h2 id="outside">급여 대행·노무·채용 플랫폼 등 외부 기관에 보낼 때 무엇을 확인해야 하나요?</h2>
+        <p>인사 문서는 외부 기관으로 나가는 순간 통제 밖으로 나갔다고 생각해야 합니다. “필요한 항목만, 필요한 기간만” 원칙으로 제공 범위와 회수 절차를 먼저 정하세요.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>외부 기관별 전송 문서·통제·기록</caption>
+            <thead>
+              <tr>
+                <th scope="col">외부 기관</th>
+                <th scope="col">전송 문서</th>
+                <th scope="col">통제</th>
+                <th scope="col">남길 기록</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">급여 대행·세무 대리</th>
+                <td>급여대장, 급여명세, 연말정산·4대 보험 자료</td>
+                <td>계약 범위·열람 기간 제한, 민감 항목 암호화, 종료 시 키 회수·반환·삭제 확인</td>
+                <td>제공 문서 목록, 제공 일시, 담당자, 회수 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">노무·법무 자문</th>
+                <td>근로계약서, 징계·퇴직·노무 관련 문서</td>
+                <td>사건·건별 권한, 필요 항목만 제공, 열람 기간 조건</td>
+                <td>제공 사유, 제공 문서, 수신 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">채용 플랫폼·헤드헌팅</th>
+                <td>이력서, 직무·연봉 조건, 후보자 평가 요약</td>
+                <td>후보자 동의 범위 확인, 연락처 등 최소 제공, 공고 종료 후 삭제 확인</td>
+                <td>제공 일시, 후보자 동의, 삭제·회수 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">교육·자격·검진 기관</th>
+                <td>교육 이수·자격 자료, 건강검진 결과</td>
+                <td>동의 범위 확인, 민감 항목 암호화, 목적 외 사용 금지</td>
+                <td>동의 기록, 제공 항목, 담당자</td>
+              </tr>
+              <tr>
+                <th scope="row">외부 심사·감사 기관</th>
+                <td>인사·급여·노무 증빙 자료</td>
+                <td>열람 기간·장소 제한, 식별 정보 최소화, 재제공 금지</td>
+                <td>제출 일시, 문서 목록, 수신 확인</td>
+              </tr>
+              <tr>
+                <th scope="row">증명서 제출처</th>
+                <td>재직·경력·연봉 증명서</td>
+                <td>발급 목적·제출처 확인, 발급 번호·유효 기간 표시</td>
+                <td>발급 기록, 발급 목적, 제출처</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">위 표는 외부 제공 시 일반적으로 확인하는 항목입니다. 개인정보의 제3자 제공·위탁 기준은 관련 법령과 기관의 개인정보 처리방침에 따르며, 이 글은 법률 자문이 아닙니다. 3K소프트 공개 구축사례(공공·국방·금융·산업·의료) 중 인사·급여 특화 공개 사례는 확인되지 않았습니다.</p>
+
+        <p>외부로 보내는 문서는 <b>“필요한 항목만, 필요한 기간만”</b> 원칙으로 다룹니다. 민감 태그가 암호문으로 남아 있으면 문서가 외부 기관이나 개인 계정으로 옮겨져도 원문 노출을 줄일 수 있습니다. 다만 화면 캡처·출력·사진 촬영처럼 암호화를 우회하는 경로는 별도 지침과 통제가 필요합니다. 기관 간 문서 교환에서 생기는 제3자 유출 경로는 <a href="multi-agency-document-exchange-third-party-leak-checklist.html">문서 교환 제3자 유출 체크리스트</a>에서, 보존 기간이 끝난 문서의 파기 절차는 <a href="document-retention-disposal-lifecycle-checklist.html">문서 보관·파기 수명주기 가이드</a>에서 더 다뤘습니다.</p>
+
+        <h2 id="checklist">인사·급여 문서 보안 체크리스트 12가지는 무엇인가요?</h2>
+        <p>이력서·평가표·급여명세·퇴직 서류의 보안 체계를 점검할 때 아래 열두 가지를 확인해 보세요.</p>
+
+        <div class="checklist">
+          <h3>인사·급여 문서 보안 체크리스트</h3>
+          <ul>
+            <li>이력서·평가표·급여명세·퇴직 서류 문서 유형별로 민감 태그(항목)를 분류했는가</li>
+            <li>문서 전체 암호화로 검색·집계가 막히지 않도록 민감 태그만 암호화하는 범위를 정했는가</li>
+            <li>채용·평가·입사·급여·퇴직·파기 단계별로 문서가 어디에 남는지 흐름을 그렸는가</li>
+            <li>역할별(채용·현업 관리자·인사·급여·노무·총무·IT·외부 기관) 열람 범위를 표로 정했는가</li>
+            <li>PKI 인증·인증 서버 옵션으로 사용자 확인을 적용했는가</li>
+            <li>ACL 사용자 분류 제한으로 부서·직무별 열람 범위를 제한했는가</li>
+            <li>열람 조건(지역·시간·횟수)을 문서·등급별로 정했는가</li>
+            <li>등급별 키 관리(KMS)·키 전송과 입사·전보·퇴사·계약 종료 시 키 회수 절차를 정했는가</li>
+            <li>브라우저 암·복호화로 서버·저장소에 암호문이 저장되는지 확인했는가</li>
+            <li>급여 대행·노무·채용 플랫폼 등 외부 기관에 제공하는 항목을 최소화하고 계약·열람 조건·반환·파기 확인 절차를 정했는가</li>
+            <li>화면 캡처·출력·반출·메신저 전달 등 암호화를 우회하는 경로의 통제와 지침을 정했는가</li>
+            <li>도입 전 POC에서 인사 시스템 연동 범위, 감사 로그, 인증 현황을 확인했는가</li>
+          </ul>
+        </div>
+
+        <div class="post-cta">
+          <h2>인사·급여 문서의 보호 범위를 함께 정리해 드립니다</h2>
+          <p>다루는 문서 유형(이력서·평가표·급여명세·퇴직 서류)과 민감 항목, 사용 중인 인사 시스템·그룹웨어, 우려되는 유출 경로를 알려 주시면 AutoXML Security 적용 범위와 열람 조건·키 관리 설계 초안을 정리해 드립니다.</p>
+          <div class="post-cta__btns">
+            <a class="btn btn--blue" href="../#contact">도입 상담 신청</a>
+            <a class="btn btn-ghost" href="mailto:info@3ksoft.kr">이메일 문의</a>
+            <a class="btn btn-ghost" href="../#tech">작동 방식 보기</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="post-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>급여명세에 태그 단위 암호화를 적용하면 급여 계산·이체가 어려워지지 않나요?</summary>
+          <div class="answer">공개 안내 기준 AutoXML Security는 문서 전체가 아니라 민감한 태그만 암호화하고 나머지 태그는 원문으로 두어 검색·통계·시스템 연동을 유지합니다. 예를 들어 성명·주민등록번호·계좌번호·상세 급여 항목은 암호문으로 두고, 부서 코드·지급 월·지급 합계 코드처럼 연동에 필요한 항목은 원문으로 남기는 방식입니다. 다만 암호화된 항목의 색인·검색 가능 범위는 공개 자료로 확인되지 않았으므로 상담과 POC에서 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>AutoXML Security가 인사 시스템(ERP·그룹웨어)을 대체하나요?</summary>
+          <div class="answer">아닙니다. 공개 안내 기준 AutoXML Security는 기존 ERP·그룹웨어·전자결재는 그대로 두고, PDF·오피스 문서·RDB 데이터를 AutoXML 보안문서로 변환하거나 웹 폼에서 새 문서를 생성하는 지점에 덧대는 Add-on 방식입니다. 인사 시스템 직접 연동 범위·API는 공개 자료로 확인되지 않았으므로(공개 자료 미확인) 상담과 POC에서 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>인사 담당자와 현업 관리자의 열람 범위를 나눌 수 있나요?</summary>
+          <div class="answer">공개 안내 기준 AutoXML Security는 ACL 사용자 분류 제한, PKI 인증 기반 보안, 인증 서버 인증 옵션, 열람 조건(지역·시간·횟수)을 제공합니다. 이를 인사·급여·노무·현업 관리자·IT 등 역할별 권한표와 연결해 열람 범위를 제한하는 식으로 설계합니다. 다만 세부 권한 정책과 열람 조건 자동 만료 여부는 공개 자료로 확인되지 않았으므로 기관의 인사·개인정보 규정과 상담에서 정해야 합니다.</div>
+        </details>
+        <details>
+          <summary>급여 대행 업체나 채용 플랫폼에 문서를 보내면 어떻게 되나요?</summary>
+          <div class="answer">태그 단위 암호화로 민감 항목은 암호문으로 남고, 열람 조건(기간·시간·횟수)과 계약 종료 시 키 회수·반환·삭제 확인 절차를 함께 설계합니다. 화면 캡처·출력·사진 촬영은 암호화를 우회하므로 별도 통제와 지침이 필요합니다. 감사 로그·열람 이력의 적용 범위와 보존 기간은 공개 자료로 확인되지 않았으므로 상담에서 확인해 주세요.</div>
+        </details>
+        <details>
+          <summary>공인 인증이나 양자 내성 암호(PQC), 가격은 확인되나요?</summary>
+          <div class="answer">공인 인증(CC·ISMS 등) 보유 여부, 양자 내성 암호(PQC) 적용 여부, 감사 로그의 적용 범위·보존 기간, 도입 가격·기간, 상세 성능·연동 범위는 공개 자료로 확인되지 않았습니다(공개 자료 미확인). 도입 검토 시 상담에서 최신 기술 자료와 인증 현황, 로그·키 관리 구조를 요청해 확인해 주세요.</div>
+        </details>
+      </section>
+
+      <div class="post-source">
+        <b>이 글의 기준</b>
+        <ul>
+          <li>3K소프트 공개 자료: AutoXML Security 5단계 보안(PKI 인증 기반·애플리케이션 기반 암호·인증 서버 인증 옵션·ACL 사용자 분류 제한·AutoXML 문서 기반 보안), 태그 단위 암호화(민감한 태그만 암호화, 나머지 태그는 원문 유지), 브라우저 암·복호화, 열람 조건(지역·시간·횟수), 등급별 키 관리(KMS), 키 전송, Meta Blockchain, Add-on 연동, W3C XML 표준 기반 AutoXML 원천기술(HL7·XBRL·ebXML·RosettaNet 등 350여 산업별 표준 영역), 공개 구축사례(공공·국방·금융·산업·의료).</li>
+          <li>인사 시스템 직접 연동 범위·API, 모바일·오프라인 열람, 감사 로그 적용 범위·보존 기간, 지역 판정 기준, 키 교체 주기, 열람 조건 자동 만료 여부, 양자 내성 암호(PQC) 적용 여부, 공인 인증(CC·ISMS 등) 보유 여부, 도입 가격·기간, 상세 성능·연동 범위, 인사·급여 특화 공개 구축 사례는 공개 자료로 확인되지 않았으므로 상담과 POC에서 확인해 주세요.</li>
+          <li>문서 유형별 암호화 대상과 역할별 열람 범위, 외부 기관별 확인 항목은 기관에서 일반적으로 검토하는 실무 기준을 정리한 예시이며, 법률·노무 자문이 아닙니다. 실제 기준은 기관의 인사 규정, 개인정보 처리방침과 관련 법령을 따르세요.</li>
+          <li>이 글에는 가상의 도입 사례나 성과 수치를 담지 않았습니다.</li>
+          <li>작성: (주)에이비비 콘텐츠팀, 2027년 1월 1일.</li>
+        </ul>
+      </div>
+
+      <nav class="post-nav" aria-label="글 이동">
+        <a href="./">블로그 목록으로</a>
+        <a href="../">3K소프트 AutoXML Security 홈으로</a>
+      </nav>
+
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="../" aria-label="3K소프트 AutoXML Security 홈">
+          <img class="brand__logo brand__logo--footer" src="../assets/img/logo-3ksoft-light.png" alt="3K소프트" width="654" height="150">
+          <span class="brand__divider" aria-hidden="true"></span>
+          <span class="brand__product">AutoXML Security</span>
+        </a>
+        <p class="footer-desc">AutoXML Security는 문서 전체가 아닌 민감한 태그만 골라 암호화하고, 암·복호화를 사용자 브라우저에서 처리하는 문서·데이터 보안 솔루션입니다.</p>
+      </div>
+      <nav class="footer-col" aria-label="바로가기">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="../#issue">보안 이슈</a></li>
+          <li><a href="../#tech">작동 방식</a></li>
+          <li><a href="../#five">5단계 보안</a></li>
+          <li><a href="../#deploy">도입 방식</a></li>
+          <li><a href="../#industries">적용 분야</a></li>
+          <li><a href="../#references">레퍼런스</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="./">블로그</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></li>
+          <li><a href="../#contact">도입 상담 신청</a></li>
+          <li><a href="../privacy/">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal"><b>(주)에이비비</b> · 대표 정주필 · 사업자등록번호 817-86-02211 · 서울특별시 서초구 강남대로 365, 17층 · 문의 <a href="mailto:info@3ksoft.kr">info@3ksoft.kr</a></p>
+      <p class="footer-legal footer-note">AutoXML과 AutoXML Security는 (주)쓰리케이소프트의 제품·기술입니다. 본 페이지는 해당 솔루션의 도입 상담 접수를 위해 (주)에이비비가 운영합니다.</p>
+      <p class="footer-copy">© 2026 (주)에이비비. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/js/main.js?v=20261218b"></script>
+
+</body>
+</html>
